@@ -15,8 +15,18 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
 | Dosya | Açıklama |
 |---|---|
 | `index.html` | Oyunun kendisi |
-| `three.module.js`, `Sky.js`, `cannon-es.js` | three.js r160 ve cannon-es 0.20.0 (yerel kopya, CDN gerekmez) |
+| `three.module.js`, `Sky.js`, `GLTFLoader.js`, `SkeletonUtils.js`, `RoundedBoxGeometry.js`, `RoomEnvironment.js`, `BufferGeometryUtils.js`, `cannon-es.js` | three.js r160 ve cannon-es 0.20.0 (yerel kopya, CDN gerekmez) |
 | `manifest.webmanifest`, `*.png` | Ana ekrana eklenebilir uygulama (PWA) ayarları |
+| `soldier.glb` | Asker modeli ve animasyonları |
 | `sw.js` | Önbellek: internet yokken antrenman modu açılır |
 
+## Neler var
+
+- **Gerçekçi asker modelleri:** iskeletli, animasyonlu askerler (bekleme, yürüme, koşma, çömelme, nişan alma); silahı iki eliyle tutar.
+- **Akıllı botlar:** haritada yol bularak dolaşır, duvarın arkasını görmez, silah sesine yönelir, vurulunca saldırgana döner.
+- **Gerçekçi ses:** silah sesinde basınç dalgası + yankı, uzaktaki atışlar boğuk ve gecikmeli, zemine göre ayak sesi, mermi isabet / sekme / vızıltı sesleri, rüzgâr.
+- **Arazi:** duvar dışında tepeler, rüzgârda sallanan çimenler, kayalar, gürültüyle şekillenmiş dağlar, yeni çam ağaçları.
+
 Çok oyunculu mod Firebase Realtime Database üzerinden çalışır.
+
+Asker modeli: three.js örneklerindeki `Soldier.glb` (Mixamo). Kütüphaneler: three.js (MIT), cannon-es (MIT).
