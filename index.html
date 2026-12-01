@@ -297,7 +297,6 @@ body.editing .tb,body.editing #hotbar{animation:wob 1.4s ease-in-out infinite}
 #buy .hint{font-size:12px;opacity:.6;letter-spacing:1.5px;margin-top:6px}
 @media (max-height:430px){#buy{padding:8px 10px;border-radius:10px}#buy .bh{margin-bottom:4px}#buy .bh h3{font-size:16px;letter-spacing:4px}#buy .bm{font-size:19px}#buy .bx{width:28px;height:28px}#buy .tabs{margin-bottom:6px}#buy .tab{padding:5px 10px;font-size:12px}#buy .bc{flex-basis:128px;padding:8px;gap:4px;min-height:130px}#buy .bn{font-size:14px}#buy .bp{font-size:13px;padding:4px}#buy .pk .pt{font-size:13px;margin:2px 0 8px}#buy .ps{padding:10px 6px}#buy .ps b{font-size:14px}#buy .pc{margin-top:8px;padding:6px}#buy .hint{display:none}}
 body.touch #hotbar .hb{width:46px}
-#tGren{right:190px!important;bottom:172px!important}
 #chatSend{position:fixed;z-index:26;display:none;border:0;border-radius:8px;background:var(--acc);color:#10141a;font:700 16px 'Rajdhani',sans-serif;letter-spacing:2px;padding:9px 16px}
 body.touch #chatIn{top:8px;bottom:auto;left:8px;width:calc(100% - 140px);font-size:16px;z-index:30}
 body.touch #chatSend:not(.hidden){display:block;top:8px;right:8px}
@@ -377,6 +376,50 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
 #bootLoad .t{font-size:54px;font-weight:700;letter-spacing:14px;padding-left:14px}
 #bootLoad .t em{font-style:normal;color:#ffb547}
 #bootMsg{font-size:14px;letter-spacing:3px;opacity:.7;line-height:1.5}
+
+/* ---- v3: menü, yardım, yeni tuşlar ---- */
+#scrMain{background:radial-gradient(ellipse at 50% 45%,rgba(6,9,14,.15),rgba(6,9,14,.82) 75%),linear-gradient(90deg,rgba(6,9,14,.7),rgba(6,9,14,.15) 60%,rgba(6,9,14,.5))}
+.menuFx{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+#scrMain .title{background:linear-gradient(180deg,#fff 30%,#c9d3de);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 28px rgba(255,150,40,.35));animation:titleIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+#scrMain .title em{font-style:normal;background:linear-gradient(180deg,#ffd27a,#ff9f2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#scrMain .tag{position:relative;padding-bottom:14px;animation:titleIn 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+#scrMain .tag:after{content:'';position:absolute;left:50%;bottom:0;width:120px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+#scrMain .mm{animation:titleIn 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes titleIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mm{width:min(400px,88vw)}.mm .btn{white-space:nowrap;letter-spacing:4px;display:flex;align-items:center;justify-content:center;gap:12px;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);position:relative;overflow:hidden}
+.mm .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#bPlay svg{fill:currentColor;stroke:none}
+.mm .btn:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .5s}
+.mm .btn:hover:after{left:120%}
+#bMusic{position:absolute;top:calc(12px + var(--st));right:calc(68px + var(--sr));z-index:3;width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,20,.65);color:#e9eef5;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#bMusic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bMusic .x{display:none} #bMusic.off .x{display:inline} #bMusic.off{opacity:.6}
+.verTag{position:absolute;right:calc(16px + var(--sr));bottom:calc(12px + var(--sb));font-size:12px;letter-spacing:3px;opacity:.45}
+#fpsBox{position:fixed;left:calc(8px + var(--sl));top:calc(6px + var(--st));z-index:40;font:700 12px 'Rajdhani',monospace;letter-spacing:1px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.45);color:#9dff9d;pointer-events:none}
+body.touch #fpsBox{top:auto;bottom:calc(4px + var(--sb));left:50%;transform:translateX(-50%)}
+.seg{flex-wrap:wrap}
+#helpBody .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#helpBody .tab{padding:7px 14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;letter-spacing:2px;font-weight:700;border-radius:6px}
+#helpBody .tab.on{background:var(--acc);color:#10141a;border-color:transparent}
+.hBody{max-height:min(56vh,520px);overflow:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
+.hTbl{width:100%;border-collapse:collapse;font-size:16px}
+.hTbl th{text-align:left;font-size:12px;letter-spacing:3px;opacity:.6;padding:4px 8px;border-bottom:1px solid var(--line)}
+.hTbl td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.hTbl td:first-child{white-space:nowrap;width:1%}
+kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;margin:1px 2px;border-radius:6px;border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));font:700 14px 'Rajdhani',sans-serif;letter-spacing:1px;color:#fff}
+.hTbl .sep{opacity:.5;margin:0 2px;font-weight:700}
+.hMode{display:flex;flex-direction:column;gap:3px;padding:9px 10px;margin-bottom:8px;border-left:3px solid var(--acc);background:rgba(255,255,255,.04)}
+.hMode b{letter-spacing:3px}.hMode span{opacity:.85;font-size:15px}
+.hTips{margin:0;padding-left:20px;font-size:16px;line-height:1.5}.hTips li{margin-bottom:6px}
+@media (max-height:540px){.hTbl{font-size:13px}.hTbl td{padding:3px 6px}kbd{font-size:12px;padding:1px 6px;min-width:20px}.hBody{max-height:52vh}.hMode span,.hTips{font-size:13px}#helpBody .tab{padding:4px 10px;font-size:12px}}
+@media (max-height:400px){#scrHelp .panel h2{display:none}.hBody{max-height:60vh}}
+#tSprint{left:176px;bottom:198px;width:54px;height:54px}
+#tGren{right:134px;bottom:204px;width:52px;height:52px}
+#tFlash{right:194px;bottom:116px;width:50px;height:50px}
+#tSwap{right:214px;bottom:30px;width:50px;height:50px}
+body.touch #killfeed{top:calc(6px + var(--st));right:calc(118px + var(--sr));width:220px}
+body.touch #killfeed div{font-size:11px;padding:2px 7px;margin-top:2px}
+@media (max-height:400px){#tSprint{bottom:176px;left:168px;width:48px;height:48px}#tGren{bottom:186px;width:46px;height:46px}#tFlash{bottom:110px;right:188px;width:44px;height:44px}#tSwap{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -414,6 +457,7 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
 <div id="sb"><div class="box" id="sbBox"></div></div>
 <div id="buy"></div>
 <div id="toast"></div>
+<div id="fpsBox" class="hidden">-- FPS</div>
 
 <div id="touchui">
   <div id="tJoy"></div>
@@ -427,6 +471,10 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
   <button class="tb mini" id="tPause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
   <button class="tb " id="tBuy"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.6 9.5H6.6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span>SATIN</span></button>
   <button class="tb mini" id="tSb"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+  <button class="tb " id="tSprint"><svg viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 11l3-3 4 1 3 4 3 1M11 15l-1-5"/></svg><span>KOŞ</span></button>
+  <button class="tb " id="tGren"><svg viewBox="0 0 24 24"><circle cx="11" cy="14" r="6"/><path d="M11 8V5.5h4M15 5.5l3-2"/></svg><span>BOMBA</span></button>
+  <button class="tb " id="tFlash"><svg viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6z"/></svg><span>FLAŞ</span></button>
+  <button class="tb " id="tSwap"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><span>DEĞİŞ</span></button>
   <button class="tb mini" id="tChat"><svg viewBox="0 0 24 24"><path d="M5 6h14v9.5h-8.5L6.5 19v-3.5H5z"/></svg></button>
 </div>
 <div id="layEdit" class="hidden">
@@ -459,10 +507,14 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
     <div class="tag">ÇOK OYUNCULU TAKTİK NİŞANCI</div>
     <div class="field" style="align-items:center"><label>OYUNCU ADI</label><input class="in" id="inName" maxlength="14" placeholder="Takma adın" style="text-align:center"></div>
     <div class="mm">
-      <button class="btn" id="bPlay">OYNA</button>
-      <button class="btn ghost" id="bSettings">AYARLAR</button>
+      <button class="btn" id="bPlay"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>OYNA</button>
+      <button class="btn ghost" id="bHelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/></svg>NASIL OYNANIR</button>
+      <button class="btn ghost" id="bSettings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>AYARLAR</button>
     </div>
   </div>
+  <div class="menuFx"></div>
+  <button id="bMusic" title="Müzik" aria-label="Müzik"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
+  <div class="verTag">v3.0</div>
   <div class="net" id="netStat"><i></i><span>Bağlantı kontrol ediliyor...</span></div>
   <button id="fsBtn" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path class="a" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="b" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 </div>
@@ -541,15 +593,28 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
 <div id="scrSet" class="screen solid hidden">
   <div class="panel" style="max-width:640px">
     <h2>AYARLAR</h2>
+    <div class="field"><label>DİL / LANGUAGE</label><div class="seg" id="stLang"><button data-v="auto">OTOMATİK</button><button data-v="tr">TÜRKÇE</button><button data-v="en">ENGLISH</button></div></div>
+    <div class="field"><label>GRAFİK KALİTESİ</label><div class="seg" id="stGq"><button data-v="auto">OTOMATİK</button><button data-v="low">DÜŞÜK</button><button data-v="med">ORTA</button><button data-v="high">YÜKSEK</button><button data-v="ultra">ULTRA</button></div><div class="hint" id="stGqInfo" style="display:block"></div></div>
     <div class="field"><label>FARE HASSASİYETİ</label><div class="rng"><input type="range" id="stSens" min="10" max="300"><b id="stSensV"></b></div></div>
     <div class="field"><label>DOKUNMA HASSASİYETİ</label><div class="rng"><input type="range" id="stTSens" min="20" max="300"><b id="stTSensV"></b></div></div>
     <div class="field"><label>NİŞAN ALIRKEN HASSASİYET (%)</label><div class="rng"><input type="range" id="stAds" min="30" max="150"><b id="stAdsV"></b></div></div>
     <div class="field"><label>KİMLİK KODU (YENİ DOSYADA AYNI KİMLİK İÇİN ESKİSİNİ YAPIŞTIR)</label><div style="display:flex;gap:8px"><input class="in" id="stUid" autocomplete="off" style="flex:1"><button class="btn ghost" id="stUidGo">UYGULA</button></div><div class="hint" id="stAdm" style="user-select:text"></div></div>
     <div class="field"><label>SES SEVİYESİ</label><div class="rng"><input type="range" id="stVol" min="0" max="100"><b id="stVolV"></b></div></div>
+    <div class="field"><label>MÜZİK SESİ</label><div class="rng"><input type="range" id="stMusic" min="0" max="100"><b id="stMusicV"></b></div></div>
     <div class="field"><label>GÖRÜŞ ALANI (FOV)</label><div class="rng"><input type="range" id="stFov" min="65" max="100"><b id="stFovV"></b></div></div>
     <div class="field"><label class="chk"><input type="checkbox" id="stShadow"> GÖLGELER (kapatırsan FPS artar)</label></div>
+    <div class="field"><label class="chk"><input type="checkbox" id="stFps"> FPS GÖSTER</label></div>
     <div class="field" id="fLay" style="display:none"><button class="btn ghost" id="bLayout" style="font-size:18px;letter-spacing:3px">TUŞ DÜZENİNİ ÖZELLEŞTİR</button></div>
     <div class="btns"><button class="btn" id="bStBack">KAYDET VE GERİ</button></div>
+  </div>
+</div>
+
+<!-- NASIL OYNANIR -->
+<div id="scrHelp" class="screen solid hidden">
+  <div class="panel" style="max-width:860px;width:min(860px,96vw)">
+    <h2>NASIL OYNANIR</h2>
+    <div id="helpBody"></div>
+    <div class="btns"><button class="btn" id="bHelpBack">GERİ</button></div>
   </div>
 </div>
 
@@ -561,6 +626,7 @@ body.touch #chatSend:not(.hidden){right:calc(8px + var(--sr))}
     <div class="list" id="pList" style="margin-top:8px"></div>
     <div class="btns">
       <button class="btn ghost" id="bPSet">AYARLAR</button>
+      <button class="btn ghost" id="bPHelp">KONTROLLER</button>
       <button class="btn ghost" id="bPTeam">TAKIM DEĞİŞTİR</button>
       <button class="btn red" id="bPEnd" style="display:none">MAÇI BİTİR</button>
       <button class="btn red" id="bPLeave">ODADAN AYRIL</button>
@@ -629,6 +695,81 @@ const saveSet = () => lsSet('cephe_set', JSON.stringify(SET));
 let MY_ID = lsGet('cephe_uid'); if (!MY_ID) { MY_ID = 'p' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); lsSet('cephe_uid', MY_ID); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT = 0;
+/* ============================== DİL (cihaz diline göre otomatik: Türkçe / English) ==============================
+   Arayüz metinleri Türkçe yazılır; dil İngilizce ise ekrana gelen her metin anında çevrilir. */
+const I18N={lang:'tr'};
+function pickLang(){ const s=SET.lang||'auto'; if(s==='tr'||s==='en') return s; let l='tr'; try{ l=(navigator.languages&&navigator.languages[0])||navigator.language||'tr'; }catch(e){} return /^tr\b/i.test(l)?'tr':'en'; }
+const EN=new Map(Object.entries({
+'OYNA':'PLAY','AYARLAR':'SETTINGS','NASIL OYNANIR':'HOW TO PLAY','ÇOK OYUNCULU TAKTİK NİŞANCI':'MULTIPLAYER TACTICAL SHOOTER','OYUNCU ADI':'PLAYER NAME','Takma adın':'Your nickname',
+'Bağlantı kontrol ediliyor...':'Checking connection...','Sunucuya bağlanılıyor...':'Connecting to server...','Sunucuya bağlı':'Connected to server','Çevrimdışı — antrenman modu çalışır':'Offline — training mode works','Sunucuya bağlanılamadı — internetini kontrol et':'Could not connect — check your internet',
+'Tam ekran':'Fullscreen','Tam ekrandan çık':'Exit fullscreen','TAM EKRAN':'FULLSCREEN','TAMAM':'OK','YÜKLENİYOR...':'LOADING...','TELEFONU YATAY ÇEVİR':'ROTATE YOUR PHONE',
+"iPhone'da Safari web sayfalarının tam ekran olmasına izin vermiyor. Oyunu ana ekrana eklersen tarayıcı çubukları olmadan tam ekran açılır:":'Safari on iPhone does not allow web pages to go fullscreen. Add the game to your Home Screen and it opens fullscreen without browser bars:',
+'Paylaş':'Share','düğmesine dokun':'button — tap it','(□↑ — görünmüyorsa önce ••• menüsünü aç)':'(□↑ — if hidden, open the ••• menu first)','Ana Ekrana Ekle':'Add to Home Screen',"'yi seç":' — choose it','Oyunu ana ekrandaki':'Open the game from the','simgesinden aç':'icon on your Home Screen',
+'SUNUCULAR':'SERVERS','ODA KODU İLE KATIL':'JOIN WITH ROOM CODE','6 haneli kod':'6-digit code','KODLA GİR':'JOIN','GERİ':'BACK','ANTRENMAN':'TRAINING','ODA KUR':'CREATE ROOM','HIZLI OYNA':'QUICK PLAY',
+'HARİTA':'MAP','OYUN MODU':'GAME MODE','ODA ADI':'ROOM NAME','Oda adı':'Room name','GÖRÜNÜRLÜK':'VISIBILITY','AÇIK':'PUBLIC','GİZLİ (KODLA)':'PRIVATE (CODE)','OYUNCU SAYISI':'PLAYERS','SİLAHLAR':'WEAPONS','PARALI':'PAID','PARASIZ':'FREE','HEDEF':'GOAL','SÜRE':'TIME','DEVAM ›':'NEXT ›','ODAYI OLUŞTUR':'CREATE ROOM','HEDEF (ÖLDÜRME)':'GOAL (KILLS)','HEDEF (TUR)':'GOAL (ROUNDS)','SINIRSIZ':'UNLIMITED','SÜRESİZ':'NO LIMIT',
+'BOT SAYISI (DÜŞMAN)':'BOTS (ENEMIES)','BAŞLA':'START','İnternet gerekmez. Botlara karşı takım ölüm maçı; kasalar ve variller fizikle hareket eder, variller patlar.':'No internet needed. Team deathmatch against bots; crates and barrels move with physics, barrels explode.',
+'ODA KODU':'ROOM CODE','KODU KOPYALA':'COPY CODE','TAKIM DEĞİŞTİR':'SWITCH TEAM','AYRIL':'LEAVE','OYUNU BAŞLAT':'START GAME','SAHİP':'HOST','Odada başka oyuncu yok.':'No other players in the room.','Oda sahibinin oyunu başlatması bekleniyor...':'Waiting for the host to start the game...','Herkes hazır olunca oyunu başlat. Yanlışlıkla gelen birini AT veya BANLA ile çıkarabilirsin.':'Start when everyone is ready. You can remove someone with KICK or BAN.','AT':'KICK','BANLA':'BAN','RAKİP BEKLENİYOR':'WAITING FOR OPPONENTS',
+'FARE HASSASİYETİ':'MOUSE SENSITIVITY','DOKUNMA HASSASİYETİ':'TOUCH SENSITIVITY','NİŞAN ALIRKEN HASSASİYET (%)':'AIMING SENSITIVITY (%)','KİMLİK KODU (YENİ DOSYADA AYNI KİMLİK İÇİN ESKİSİNİ YAPIŞTIR)':'ID CODE (PASTE YOUR OLD ONE TO KEEP THE SAME IDENTITY)','UYGULA':'APPLY','SES SEVİYESİ':'SOUND VOLUME','MÜZİK SESİ':'MUSIC VOLUME','GÖRÜŞ ALANI (FOV)':'FIELD OF VIEW (FOV)','GÖLGELER (kapatırsan FPS artar)':'SHADOWS (turn off for more FPS)','TUŞ DÜZENİNİ ÖZELLEŞTİR':'CUSTOMIZE BUTTON LAYOUT','KAYDET VE GERİ':'SAVE AND BACK',
+'DİL / LANGUAGE':'LANGUAGE / DİL','OTOMATİK':'AUTO','TÜRKÇE':'TÜRKÇE','GRAFİK KALİTESİ':'GRAPHICS QUALITY','DÜŞÜK':'LOW','ORTA':'MEDIUM','YÜKSEK':'HIGH','ULTRA':'ULTRA','FPS GÖSTER':'SHOW FPS','Dil değişti, sayfa yenileniyor...':'Language changed, reloading...','Dil, oyundan çıkınca değişecek':'Language will change after you leave the game',
+'Kalite düşürüldü (akıcılık için)':'Quality lowered (for smoothness)',
+'DURAKLATILDI':'PAUSED','ANTRENMAN MODU':'TRAINING MODE','MAÇI BİTİR':'END MATCH','ODADAN AYRIL':'LEAVE ROOM','DEVAM ET':'RESUME','KONTROLLER':'CONTROLS',
+'SAĞLIK':'HEALTH','ZIRH':'ARMOR','ATEŞ':'FIRE','NİŞAN':'AIM','ZIPLA':'JUMP','ŞARJ':'RELOAD','EĞİL':'CROUCH','SATIN':'BUY','KOŞ':'RUN','BOMBA':'GRENADE','FLAŞ':'FLASH','DEĞİŞ':'SWAP','KORUMA AKTİF':'SPAWN PROTECTION','ÖLDÜN':'YOU DIED','TUR BİTİNCE YENİDEN DOĞARSIN':'YOU RESPAWN WHEN THE ROUND ENDS',
+'Bir tuşa dokun':'Tap a button','BOYUT':'SIZE','SAYDAMLIK':'OPACITY','SIFIRLA':'RESET','İPTAL':'CANCEL','KAYDET':'SAVE','Tuşları parmağınla sürükle. Seçince boyutunu değiştir.':'Drag buttons with your finger. Select one to change its size.','Tuş düzeni kaydedildi':'Button layout saved',
+'Mesaj yaz ve Enter\'a bas...':'Type a message and press Enter...','Takım mesajı...':'Team message...','GÖNDER':'SEND','(TAKIM)':'(TEAM)','Antrenmanda sohbet yok':'No chat in training',
+'ASKERİ ÜS':'MILITARY BASE','ÇÖL KASABASI':'DESERT TOWN','KIŞ DEPOSU':'WINTER DEPOT',
+'Büyük açık alan, depo, gözetleme kulesi ve konteyner sahası. Keskin nişancılar için ideal.':'Large open area, warehouse, watchtower and container yard. Ideal for snipers.',
+'Dar sokaklar, kerpiç evler ve orta meydan. Yakın dövüş ve SMG için birebir.':'Narrow streets, adobe houses and a central square. Perfect for close combat and SMGs.',
+'Gece, kar yağışı ve konteyner labirenti. Orta depo kritik nokta.':'Night, snowfall and a container maze. The central depot is the key point.',
+'TAKIM ÖLÜM MAÇI':'TEAM DEATHMATCH','HERKES TEK':'FREE FOR ALL','ELEMELİ':'ELIMINATION',
+'Takım ölüm maçı. Silahlar kill parasıyla alınır (B).':'Team deathmatch. Buy weapons with kill money (B).','Herkes tek başına. Silahlar kill parasıyla alınır (B).':'Every player for themselves. Buy weapons with kill money (B).','Elemeli turlar: ölen tur bitene kadar bekler, tur başında para ve silah alırsın (B).':'Elimination rounds: if you die you wait for the round to end; buy money and weapons at round start (B).',
+'TABANCALAR':'PISTOLS','SMG / POMPALI':'SMG / SHOTGUN','TÜFEKLER':'RIFLES','KESKİN NİŞANCI':'SNIPER','EKİPMAN':'EQUIPMENT','ZIRH + KASK':'ARMOR + HELMET','MERMİ':'AMMO','EL BOMBASI':'GRENADE','FLAŞ BOMBASI':'FLASHBANG','BIÇAK':'KNIFE','POMPALI':'SHOTGUN','OTOMATİK POMPALI':'AUTO SHOTGUN','USP TABANCA':'USP PISTOL','TABANCA':'PISTOL','TÜFEK':'RIFLE','SİLAH':'WEAPON','ŞARJÖR':'MAGAZINE','BOŞ':'EMPTY','ÜZERİNE YAZ':'REPLACE','YERLEŞTİR':'PLACE','— HANGİ SLOTA YERLEŞSİN?':'— WHICH SLOT?','Bedava — elindeki slota yerleşir.':'Free — goes into your current slot.','HASAR':'DAMAGE','HIZ':'RATE','İSABET':'ACCURACY','MENZİL':'RANGE','HAREKET':'MOBILITY',
+'Tüm silahların yedek mermisini doldurur.':'Refills reserve ammo for all weapons.','Gelen hasarı azaltır. Ölünce gider.':'Reduces incoming damage. Lost when you die.','Alan hasarı veren bomba. En fazla 2.':'Area-damage grenade. Max 2.','Düşmanı geçici kör eder. En fazla 2.':'Temporarily blinds enemies. Max 2.',
+'Şu an satın alamazsın':'You cannot buy right now','Yetersiz para':'Not enough money','Mermin zaten dolu':'Your ammo is already full','Zaten zırhın dolu':'Your armor is already full','En fazla 2 el bombası':'Max 2 grenades','En fazla 2 flaş':'Max 2 flashbangs','Bu silah zaten bu slotta':'This weapon is already in this slot','Bu silaha zaten sahipsin':'You already own this weapon','Satın alma süresi bitti':'Buy time is over','Ölüyken satın alamazsın':'You cannot buy while dead','Satın alma süresi — B tuşu':'Buy time — press B',
+'Sunucuya bağlı değilsin. İnternetini kontrol edip sayfayı yenile.':'You are not connected. Check your internet and reload the page.','Odadan yasaklandın':'You were banned from the room','Odadan atıldın':'You were kicked from the room','Oyuncu yasaklandı':'Player banned','Oyuncu atıldı':'Player kicked','İşlem başarısız':'Action failed','Katılınamadı':'Could not join','Oda kurulamadı':'Could not create room','Oda bulunamadı':'Room not found','Katılınıyor...':'Joining...','Sunucu yanıt vermedi':'Server did not respond','Zaman aşımı':'Timed out','Kod üretilemedi':'Could not generate a code','Geçersiz kimlik kodu':'Invalid ID code','Zaten bu kimliktesin':'You already use this ID','Kimlik uygulandı, yeniden başlıyor...':'ID applied, restarting...','6 haneli kodu gir':'Enter the 6-digit code','Oda farklı sürümde':'Room is on a different version',
+'Sunucular yükleniyor...':'Loading servers...','SUNUCU':'SERVER','MOD':'MODE','OYUNCU':'PLAYER','ÖLDÜRME':'KILLS','ÖLÜM':'DEATHS',
+'MAÇ BİTTİ':'MATCH OVER','MAÇI KAZANDIN':'YOU WON THE MATCH','MAÇI KAZANDINIZ':'YOUR TEAM WON','MAÇI KAYBETTİNİZ':'YOUR TEAM LOST','TURU KAZANDIN':'ROUND WON','TURU KAYBETTİN':'ROUND LOST','TUR BİTTİ':'ROUND OVER','Yeni maç birazdan başlıyor':'A new match starts soon','KAFA ATIŞI':'HEADSHOT','İKİLİ ÖLDÜRME':'DOUBLE KILL','ÜÇLÜ ÖLDÜRME':'TRIPLE KILL','DÖRTLÜ ÖLDÜRME':'QUAD KILL','SERİ KATİL':'RAMPAGE',
+'AÇIK ODA':'PUBLIC ROOM','GİZLİ ODA':'PRIVATE ROOM','SÜRE SINIRSIZ':'NO TIME LIMIT','YÖNETİM':'ADMIN',
+'Bilgisayar':'Computer','Dokunmatik':'Touch','Oyun modları':'Game modes','İpuçları':'Tips','KAPAT':'CLOSE','veya':'or','OYUNA GİR':'ENTER GAME','MAKS':'MAX','SENDE':'OWNED','MARKET':'SHOP','KONTROLLER':'CONTROLS','Müzik':'Music','El bomban yok — marketten al':'No grenades — buy in the shop','Flaşın yok — marketten al':'No flashbangs — buy in the shop','EYLEM':'ACTION','TUŞ':'KEY',
+}));
+const EN_RX=[
+ [/^YENİDEN DOĞMA: (\d+)$/,'RESPAWN: $1'],[/^TUR (\d+)$/,'ROUND $1'],[/^(\d+) TUR$/,'$1 ROUNDS'],[/^(\d+) KILL$/,'$1 KILLS'],[/^(\d+) DK$/,'$1 MIN'],[/^(\d+)\/(\d+) oyuncu$/,'$1/$2 players'],
+ [/^HEDEF: (.+)$/,(m,a)=>'GOAL: '+(trPiece(a)||a)],[/^KATİL: (.+)$/,'KILLER: $1'],[/^İZLENEN: (.+)$/,'SPECTATING: $1'],[/^CAN (\d+)$/,'HP $1'],[/^ZIRH (\d+)$/,'ARMOR $1'],[/^\+(\d+) CAN$/,'+$1 HP'],
+ [/^Kod kopyalandı: (.*)$/,'Code copied: $1'],[/^Kod: (.*)$/,'Code: $1'],[/^Takım değişti: (.*)$/,'Team changed: $1'],[/^(.+) ayrıldı$/,'$1 left'],[/^(.+) katıldı$/,'$1 joined'],[/^(.+) verildi$/,'$1 given'],
+ [/^\[4\] EL BOMBASI x(\d+)\s+\[5\] FLAŞ x(\d+)$/,'[4] GRENADE x$1   [5] FLASH x$2'],[/^ODA KUR · (.+)$/,'CREATE ROOM · $1'],[/^ODA KODU: (.+)$/,(m,a)=>'ROOM CODE: '+(trText(a)||a)],[/^(.+) ODASI$/,"$1'S ROOM"],
+ [/^\[(.+)\]$/,(m,a)=>'['+(trPiece(a)||a)+']'],[/^(.+) \(BOT\)$/,'$1 (BOT)'],[/^Kill: \+\$300 · Bıçakla kill: \+\$1500 · (.*)$/,(m,a)=>'Kill: +$300 · Knife kill: +$1500 · '+(a==='Dokunarak seç'?'Tap to choose':'← → tabs · number: choose · B/ESC: close')],
+ [/^İPTAL(.*)$/,'CANCEL$1'],[/^(.+) \(sen\)$/,'$1 (you)'],[/^Yönetici: (.*)$/,'Admin: $1'],[/^(\d+) oyuncu öldürüldü$/,'$1 players killed'],
+];
+function trPiece(p){
+  const k=p.trim(); if(!k) return null; let v=EN.get(k);
+  if(v===undefined){ for(const [rx,rep] of EN_RX){ if(rx.test(k)){ v=k.replace(rx,rep); break; } } }
+  if(v===undefined) return null;
+  return p.slice(0,p.length-p.trimStart().length)+v+p.slice(p.trimEnd().length);
+}
+function trText(t,depth=0){
+  const r=trPiece(t); if(r!==null) return r; if(depth>2) return null;
+  for(const sep of ['  ·  ',' · ','  —  ',' — ','   ','  ']){
+    if(!t.includes(sep)) continue;
+    let any=false; const out=t.split(sep).map(p=>{ const x=trText(p,depth+1); if(x!==null){ any=true; return x; } return p; });
+    if(any) return out.join(sep);
+  }
+  return null;
+}
+const T=s=>I18N.lang==='en'?(trText(s)||s):s;
+function trNode(n){
+  if(n.nodeType===3){ const v=n.nodeValue; if(!v||!/[A-Za-zÇĞİÖŞÜçğıöşü]/.test(v)) return; const r=trText(v); if(r!==null&&r!==v) n.nodeValue=r; return; }
+  if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
+  for(const a of ['placeholder','title','aria-label']){ if(n.hasAttribute(a)){ const v=n.getAttribute(a), r=trText(v); if(r!==null&&r!==v) n.setAttribute(a,r); } }
+  for(let c=n.firstChild;c;c=c.nextSibling) trNode(c);
+}
+function i18nStart(){
+  I18N.lang=pickLang(); document.documentElement.lang=I18N.lang;
+  if(I18N.lang==='tr') return;
+  document.title='CEPHE — Multiplayer Tactical Shooter';
+  trNode(document.body);
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='childList'){ for(const a of m.addedNodes) trNode(a); } else trNode(m.target); } })
+    .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
+}
+
 function toast(msg, ms=2600){ const t=$('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>{ t.style.display='none'; },ms); }
 
 /* ============================== renderer / scenes ============================== */
@@ -678,6 +819,72 @@ sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05;
 scene.add(sun); scene.add(sun.target);
 const sunDir = V3(0.5,0.4,0.7).normalize();
 let stars = null;
+/* ============================== GRAFİK KALİTESİ + CİHAZA GÖRE OTOMATİK AYAR ============================== */
+const QLEV=['low','med','high','ultra'];
+const QP_T={ // telefon / tablet
+  low:{pr:.75,sh:0,smap:512,grass:0,solSh:0},
+  med:{pr:1.1,sh:0,smap:1024,grass:.6,solSh:0},
+  high:{pr:1.5,sh:1,smap:1024,grass:1,solSh:0},
+  ultra:{pr:2,sh:1,smap:2048,grass:1.3,solSh:1},
+};
+const QP_D={ // bilgisayar
+  low:{pr:.85,sh:0,smap:1024,grass:.25,solSh:0},
+  med:{pr:1,sh:1,smap:1024,grass:.6,solSh:0},
+  high:{pr:1.5,sh:1,smap:2048,grass:1,solSh:1},
+  ultra:{pr:2,sh:1,smap:4096,grass:1.4,solSh:1},
+};
+const QUAL={auto:'med',cur:'med',gpu:'',solShadow:false,drops:0};
+function detectTier(){
+  let gpu=''; try{ const gl=renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info'); gpu=String(ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)||'').toLowerCase(); }catch(e){}
+  QUAL.gpu=gpu;
+  const mem=navigator.deviceMemory||0, cores=navigator.hardwareConcurrency||4;
+  if(/swiftshader|llvmpipe|software|microsoft basic/.test(gpu)) return 'low';
+  if(IS_TOUCH){
+    if((mem&&mem<=3)||cores<=4||/adreno[^0-9]*[2-5]\d\d\b|adreno[^0-9]*6[0-1]\d\b|mali-[4t]|mali-g[3-5]\d\b|powervr|sgx/.test(gpu)) return 'low';
+    if(/adreno[^0-9]*(7[3-9]\d|8\d\d)|mali-g7[1-9]\d|immortalis|xclipse/.test(gpu)&&(mem===0||mem>=6)) return 'high';
+    return 'med';
+  }
+  if(/rtx|gtx 1[6-9]|gtx 10[6-8]0|radeon rx [5-9]\d\d\d|radeon rx [5-7]\d\d\b|rx [67]\d\d\d|arc a[57]|apple m\d (pro|max|ultra)/.test(gpu)) return 'ultra';
+  if(/nvidia|geforce|radeon rx|radeon pro|apple m\d|apple gpu/.test(gpu)) return 'high';
+  if(/intel|uhd|iris|radeon\(tm\) graphics|radeon graphics|vega/.test(gpu)) return (mem&&mem<4)?'low':'med';
+  return 'med';
+}
+function qualP(){ return (IS_TOUCH?QP_T:QP_D)[QUAL.cur]||QP_D.med; }
+function applyQuality(fromUser){
+  QUAL.cur=(SET.gq&&SET.gq!=='auto')?SET.gq:QUAL.auto;
+  const p=qualP();
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,p.pr)); onResize();
+  if(fromUser||!SET.shManual) SET.shadows=!!p.sh;
+  const n=p.smap; if(sun.shadow.mapSize.x!==n){ sun.shadow.mapSize.set(n,n); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
+  setShadows(SET.shadows);
+  QUAL.solShadow=!!p.solSh&&SET.shadows;
+  for(const a of actors.values()) if(a.sol) a.sol.vis.traverse(o=>{ if(o.isMesh) o.castShadow=QUAL.solShadow; });
+  if(SOLDIER.scene) SOLDIER.scene.traverse(o=>{ if(o.isMesh) o.castShadow=QUAL.solShadow; });
+  grassApply();
+}
+function setShadows(on){
+  SET.shadows=!!on;
+  if(renderer.shadowMap.enabled!==SET.shadows||sun.castShadow!==SET.shadows){
+    renderer.shadowMap.enabled=SET.shadows; sun.castShadow=SET.shadows; scene.traverse(o=>{ if(o.material){ if(Array.isArray(o.material)) o.material.forEach(m=>m.needsUpdate=true); else o.material.needsUpdate=true; } });
+  }
+}
+let GRASS_IM=null, GRASS_N=0;
+function grassApply(){ if(GRASS_IM){ GRASS_IM.count=Math.round(GRASS_N*clamp(qualP().grass/1.4,0,1)); GRASS_IM.visible=GRASS_IM.count>0; } }
+/* akıcılık bekçisi: otomatik moddayken oyun yavaşsa kaliteyi kendiliğinden düşürür */
+const QWATCH={t:0,n:0,warm:0};
+function qualWatch(dt){
+  const fpsEl=$('fpsBox');
+  QWATCH.t+=dt; QWATCH.n++;
+  if(QWATCH.t>=1){ const f=QWATCH.n/QWATCH.t; QWATCH.t=0; QWATCH.n=0; if(fpsEl){ fpsEl.textContent=Math.round(f)+' FPS'; }
+    if(state.running&&!state.paused&&!document.hidden&&(!SET.gq||SET.gq==='auto')){
+      QWATCH.warm++;
+      if(QWATCH.warm>6){ QWATCH.hist=(QWATCH.hist||[]); QWATCH.hist.push(f); if(QWATCH.hist.length>6) QWATCH.hist.shift();
+        const avg=QWATCH.hist.reduce((x,y)=>x+y,0)/QWATCH.hist.length;
+        if(QWATCH.hist.length>=6&&avg<34&&QUAL.drops<2){ const i=QLEV.indexOf(QUAL.auto); if(i>0){ QUAL.auto=QLEV[i-1]; QUAL.drops++; applyQuality(false); QWATCH.hist=[]; toast('Kalite düşürüldü (akıcılık için)'); } }
+      }
+    } else QWATCH.warm=Math.min(QWATCH.warm,3);
+  }
+}
 
 /* ============================== physics ============================== */
 const world = new CANNON.World({gravity:new CANNON.Vec3(0,-22,0)});
@@ -1330,16 +1537,20 @@ function rockGeo(){
   g.computeVertexNormals(); return ROCK_GEO=g;
 }
 function scatterNature(id){
+  GRASS_IM=null; GRASS_N=0;
   const half=MAP_HALF, mob=IS_TOUCH, M4=new THREE.Matrix4(), Q=new THREE.Quaternion(), S=V3(), Pp=V3(), C=new THREE.Color();
   if(id==='us'||id==='desert'){
     const dry=id==='desert';
-    const N1=dry?(mob?200:520):(mob?1500:5200), N2=dry?(mob?220:620):(mob?550:2400);
+    const MX=mob?1.3:1.4, N1=Math.round((dry?(mob?200:520):(mob?1500:5200))*MX), N2=Math.round((dry?(mob?220:620):(mob?550:2400))*MX);
     const im=new THREE.InstancedMesh(grassGeo(),grassMat(dry),N1+N2); let c=0;
     const put=(x,z,y,sc)=>{ Q.setFromAxisAngle(AX_Y,rand(0,6.28)); S.set(sc,sc*rand(.7,1.35),sc); Pp.set(x,y,z); M4.compose(Pp,Q,S); im.setMatrixAt(c,M4);
       if(dry) C.setHSL(rand(.08,.12),rand(.22,.4),rand(.36,.5)); else C.setHSL(rand(.2,.27),rand(.35,.55),rand(.24,.37)); im.setColorAt(c,C); c++; };
     for(let t=0;t<N1*4&&c<N1;t++){ const x=rand(-half+1.5,half-1.5), z=rand(-half+1.5,half-1.5); if(onPad(x,z)||blockedAt(x,z,.35)) continue; if(fbm2(x*.08+3,z*.08+7,0,2,3)<(dry?.56:.4)) continue; put(x,z,0,rand(.7,1.4)*(dry?1.5:1)); }
     for(let t=0;t<N2*4&&c<N1+N2;t++){ const x=rand(-half-70,half+70), z=rand(-half-70,half+70); if(Math.max(Math.abs(x),Math.abs(z))<half+1.6) continue; put(x,z,terrainH(x,z)-.05,rand(.9,1.8)*(dry?1.5:1)); }
+    { const A=new THREE.Matrix4(), B=new THREE.Matrix4(), CA=new THREE.Color(), CB=new THREE.Color(); // karıştır: kalite düşünce her yerden eşit seyrelsin
+      for(let i=c-1;i>0;i--){ const j=(Math.random()*(i+1))|0; im.getMatrixAt(i,A); im.getMatrixAt(j,B); im.setMatrixAt(i,B); im.setMatrixAt(j,A); im.getColorAt(i,CA); im.getColorAt(j,CB); im.setColorAt(i,CB); im.setColorAt(j,CA); } }
     im.count=c; im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true; im.frustumCulled=false; mapRoot.add(im);
+    GRASS_IM=im; GRASS_N=c; grassApply();
   }
   // kayalar
   const tint=id==='desert'?0xc9a27a:id==='snow'?0xe4ebf3:0x9a968c;
@@ -2200,19 +2411,26 @@ const boomLight=new THREE.PointLight(0xffa04a,0,32,1.6); scene.add(boomLight); l
    Görsel: soldier.glb (Mixamo "Vanguard", three.js örneklerinden; Idle/Walk/Run animasyonları)
    Vuruş kutuları: eski kutu iskelet görünmez olarak kalır (isabet hesapları değişmez). */
 const SOLDIER={ready:false,scene:null,clips:{}};
-const SOL_TINT={CT:0xa9bad6,T:0xcdbb98,N:0xc4c4c4};
+const SOL_TINT={CT:0x7ea6ee,T:0xe8a95e};
 const SOL_MATS={};
-function solMats(key){
-  if(SOL_MATS[key]) return SOL_MATS[key];
-  const mp=new Map();
-  SOLDIER.scene.traverse(o=>{ if(o.isMesh&&!mp.has(o.material)){ const c=o.material.clone(); if(/body/i.test(o.material.name||'')) c.color.setHex(SOL_TINT[key]||0xffffff); mp.set(o.material,c); } });
-  return SOL_MATS[key]=mp;
+function solColor(a){ if(a.team==='CT'||a.team==='T') return SOL_TINT[a.team]; let h=0; for(let i=0;i<a.id.length;i++) h=(h*31+a.id.charCodeAt(i))|0; return new THREE.Color().setHSL(((h>>>0)%360)/360,.62,.6).getHex(); }
+function solMats(hex){
+  if(SOL_MATS[hex]) return SOL_MATS[hex];
+  const mp=new Map(), col=new THREE.Color(hex);
+  SOLDIER.scene.traverse(o=>{ if(o.isMesh&&!mp.has(o.material)){ const c=o.material.clone();
+    if(/visor/i.test(o.material.name||'')){ c.emissive=col.clone(); c.emissiveIntensity=.55; c.metalness=.6; c.roughness=.25; }
+    else c.color.copy(col).lerp(new THREE.Color(1,1,1),.18);
+    mp.set(o.material,c); } });
+  return SOL_MATS[hex]=mp;
 }
 function loadSoldier(){
   try{
     new GLTFLoader().load('soldier.glb',g=>{
-      g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow=!IS_TOUCH; o.receiveShadow=true; o.frustumCulled=false; const m=o.material; if(m){ m.roughness=.8; m.metalness=.05; } } });
-      SOLDIER.scene=g.scene; for(const c of g.animations) SOLDIER.clips[c.name]=c; SOLDIER.ready=true;
+      g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow=QUAL.solShadow; o.receiveShadow=true; o.frustumCulled=false; const m=o.material; if(m){ m.roughness=.8; m.metalness=.05; } } });
+      SOLDIER.scene=g.scene; for(const c of g.animations) SOLDIER.clips[c.name]=c;
+      g.scene.updateMatrixWorld(true); SOLDIER.hand={};
+      for(const [k,n,fx] of [['r','mixamorigRightHand',1],['l','mixamorigLeftHand',-1]]){ const b=g.scene.getObjectByName(n); if(!b) continue; const qi=b.getWorldQuaternion(new THREE.Quaternion()).invert(); SOLDIER.hand[k]={f:V3(fx,0,0).applyQuaternion(qi).normalize(),n:V3(0,-1,0).applyQuaternion(qi).normalize()}; }
+      SOLDIER.ready=true;
       for(const a of actors.values()) attachSoldier(a);
     },undefined,e=>console.warn('asker modeli yüklenemedi',e));
   }catch(e){ console.warn('asker modeli',e); }
@@ -2248,7 +2466,7 @@ function ik2(up,lo,hand,target,pole){ // iki kemikli kol IK (omuz-dirsek-el)
 function attachSoldier(a){
   if(!SOLDIER.ready||!a.group||a.sol) return;
   const vis=SkeletonUtils.clone(SOLDIER.scene);
-  const mp=solMats((a.team==='CT'||a.team==='T')?a.team:'N');
+  const mp=solMats(solColor(a));
   vis.traverse(o=>{ if(o.isMesh&&mp.has(o.material)) o.material=mp.get(o.material); });
   vis.rotation.y=Math.PI; // model -z'ye bakıyor; aktör +z'ye bakar
   const root=new THREE.Group(); root.add(vis); a.group.add(root);
@@ -2271,6 +2489,30 @@ function solGunPose(a){
   const len=t==='knife'?.3:t==='pistol'?.27:t==='smg'?.62:t==='sniper'?1.35:t==='shotgun'?1.05:.98;
   a.muzzle.position.set(0,.02,len);
   s.fg=t==='pistol'?0:t==='smg'?.3:t==='sniper'?.55:t==='shotgun'?.5:(t==='knife'||t==='gren')?-1:.45;
+}
+/* duruşlar: [x,y,z (göğüse göre), eğim, sapma, yuvarlanma]  (sağ el tarafı -x) */
+const SOL_POSE={
+  rifle:{ready:[-.11,.05,.19,-.22,0,0],aim:[-.075,.2,.13,0,0,0],run:[-.05,.0,.17,-.6,.6,.35]},
+  pistol:{ready:[-.05,.03,.3,-.38,0,0],aim:[-.025,.19,.43,0,0,0],run:[-.13,-.05,.2,-1.0,.15,0]},
+  one:{ready:[-.2,-.1,.26,-.2,0,0],aim:[-.18,.02,.32,0,0,0],run:[-.22,-.12,.18,-.6,0,0]},
+};
+const _sp6=[0,0,0,0,0,0];
+/* el yönleri silah uzayında: f = parmak yönü (bilekten parmağa), n = avuç içi yönü */
+const HAND_DIR={
+  rGrip:{f:V3(.25,-.72,.62),n:V3(1,.05,.1)},
+  rOne:{f:V3(.15,-.55,.8),n:V3(1,0,0)},
+  lFore:{f:V3(-.3,.18,.94),n:V3(-.3,.95,0)},
+  lCup:{f:V3(-.45,-.45,.75),n:V3(-.95,.2,0)},
+};
+const _hm1=new THREE.Matrix4(),_hm2=new THREE.Matrix4(),_hq=new THREE.Quaternion(),_hq2=new THREE.Quaternion(),_hf=V3(),_hn=V3(),_hc=V3(),_hf2=V3(),_hn2=V3(),_hc2=V3();
+function solHand(bone,side,gp,dir){
+  const H=SOLDIER.hand&&SOLDIER.hand[side]; if(!H||!bone) return;
+  gp.getWorldQuaternion(_hq);
+  _hf.copy(dir.f).applyQuaternion(_hq).normalize(); _hn.copy(dir.n).applyQuaternion(_hq); _hn.addScaledVector(_hf,-_hn.dot(_hf)).normalize(); _hc.crossVectors(_hf,_hn);
+  _hf2.copy(H.f); _hn2.copy(H.n).addScaledVector(_hf2,-H.n.dot(_hf2)).normalize(); _hc2.crossVectors(_hf2,_hn2);
+  _hm1.makeBasis(_hf,_hn,_hc); _hm2.makeBasis(_hf2,_hn2,_hc2).transpose(); _hm1.multiply(_hm2);
+  _hq.setFromRotationMatrix(_hm1);
+  bone.parent.getWorldQuaternion(_hq2); bone.quaternion.copy(_hq2.invert().multiply(_hq)); bone.updateMatrixWorld(true);
 }
 const _gq=new THREE.Quaternion(),_gx=V3(),_gy=V3(),_gz=V3(),_st1=V3(),_st2=V3(),_pl=V3();
 function updateSoldier(a,dt){
@@ -2321,12 +2563,17 @@ function updateSoldier(a,dt){
   }
   const pit=clamp(a.pitch||0,-1.1,1.1);
   boneAxisW(b.sp,_gx,-pit*.22); boneAxisW(b.sp1,_gx,-pit*.22); boneAxisW(b.sp2,_gx,-pit*.22); boneAxisW(b.neck,_gx,-pit*.2);
-  // silah pivotu: göğüs + nişan yönü
+  // silah pivotu: göğüs + duruşa göre (alçak hazır / omuzda nişan / koşarken göğüste çapraz)
   b.sp2.getWorldPosition(_st1); s.root.worldToLocal(_st1);
   const t=a.htype, pistol=t==='pistol', one=t==='knife'||t==='gren';
-  if(pistol) _st2.set(-.05,.11,.38); else if(one) _st2.set(-.2,-.1,.26); else _st2.set(-.11,.11,.17);
-  _st2.applyAxisAngle(AX_X,-pit);
-  s.gp.position.copy(_st1).add(_st2); s.gp.rotation.set(-pit,0,0);
+  if(a.fireT>0||(a.isBot&&a.los)) s.aimT=a.isBot?.4:1.4; else s.aimT=Math.max(0,(s.aimT||0)-dt);
+  s.aimB=(s.aimB||0)+(((s.aimT>0)?1:0)-(s.aimB||0))*Math.min(1,dt*9);
+  const aimB=s.aimB, runB=sm(3.6,5.4,sp)*(1-aimB);
+  const P=one?SOL_POSE.one:pistol?SOL_POSE.pistol:SOL_POSE.rifle;
+  for(let i=0;i<6;i++) _sp6[i]=lerp(lerp(P.ready[i],P.aim[i],aimB),P.run[i],runB);
+  _st2.set(_sp6[0],_sp6[1],_sp6[2]).applyAxisAngle(AX_X,-pit*(1-runB));
+  s.gp.position.copy(_st1).add(_st2);
+  s.gp.rotation.set(-pit*(1-runB)+_sp6[3],_sp6[4],_sp6[5],'YXZ');
   s.gp.updateMatrixWorld(true);
   // eller: sağ el kabzaya, sol el ön tutamağa (IK)
   const throwing=a.throwT>0;
@@ -2334,11 +2581,13 @@ function updateSoldier(a,dt){
   else { _st1.set(0,-.07,.05); s.gp.localToWorld(_st1); }
   b.rArm.getWorldPosition(_pl); _pl.addScaledVector(_gy,-.6).addScaledVector(_gx,-.45).addScaledVector(_gz,-.15);
   ik2(b.rArm,b.rFore,b.rHand,_st1,_pl);
+  if(!throwing) solHand(b.rHand,'r',s.gp,one?HAND_DIR.rOne:HAND_DIR.rGrip);
   if(s.fg>=0&&!throwing){
     if(pistol) _st1.set(.03,-.085,.0); else _st1.set(0,-.045,s.fg);
     s.gp.localToWorld(_st1);
     b.lArm.getWorldPosition(_pl); _pl.addScaledVector(_gy,-.6).addScaledVector(_gx,.4).addScaledVector(_gz,-.1);
     ik2(b.lArm,b.lFore,b.lHand,_st1,_pl);
+    solHand(b.lHand,'l',s.gp,pistol?HAND_DIR.lCup:HAND_DIR.lFore);
   }
 }
 
@@ -3235,7 +3484,7 @@ function sendChat(msg,teamOnly){
   emitEvent({t:'chat',u:MY_ID,n:SET.name,tm:player.team,m:msg,to:(teamOnly&&teamMode())?player.team:0});
 }
 function clearInput(){
-  mouse.l=mouse.r=false; for(const k in keys) keys[k]=false; touchMove.x=touchMove.y=0;
+  mouse.l=mouse.r=false; for(const k in keys) keys[k]=false; touchMove.x=touchMove.y=0; UI.runLock=false;
   document.querySelectorAll('.tb.active,.tb.on').forEach(b=>b.classList.remove('active','on'));
 }
 function applyHudMode(){
@@ -3324,7 +3573,7 @@ function movement(dt){
     const l=Math.max(.01,player.speed); startSlide(v.x/l,v.z/l);
   }
   player.crouch=crouchKey&&!player.slide;
-  player.sprint=on&&!!keys.ShiftLeft&&iz>0&&!crouchKey&&!mouse.r&&!W.rel&&!player.slide&&!(state.time<(player.shootT||0));
+  player.sprint=on&&(!!keys.ShiftLeft||!!UI.runLock)&&iz>0&&!crouchKey&&!mouse.r&&!W.rel&&!player.slide&&!(state.time<(player.shootT||0));
   prevSprint=player.sprint;
   player.jumpT-=dt;
   if(player.grounded) player.groundT=.12; else player.groundT-=dt;
@@ -3761,7 +4010,7 @@ function admClick(e){
 addEventListener('keydown',e=>{ if(e.code==='F2'&&ADM.on){ e.preventDefault(); admToggle(); } });
 
 /* ============================== MENÜLER ============================== */
-const SCREENS=['scrMain','scrServers','scrCreate','scrTrain','scrLobby','scrSet','pause'];
+const SCREENS=['scrMain','scrServers','scrCreate','scrTrain','scrLobby','scrSet','scrHelp','pause'];
 function showScreen(id){ for(const s of SCREENS) $(s).classList.toggle('hidden',s!==id); UI.screen=id; }
 function hideScreens(){ for(const s of SCREENS) $(s).classList.add('hidden'); UI.screen=''; }
 function showPause(){
@@ -3910,6 +4159,7 @@ function openSettings(from){
   $('stUid').value=MY_ID; $('stAdm').textContent=admDbgText(); $('stTSens').value=SET.tsens; $('stAds').value=SET.ads; $('stTSensV').textContent=SET.tsens; $('stAdsV').textContent=SET.ads;
   $('stSens').value=SET.sens; $('stVol').value=SET.vol; $('stFov').value=SET.fov; $('stShadow').checked=!!SET.shadows;
   $('stSensV').textContent=SET.sens; $('stVolV').textContent=SET.vol; $('stFovV').textContent=SET.fov;
+  settingsExtra();
 }
 $('stSens').oninput=e=>{ SET.sens=+e.target.value; $('stSensV').textContent=SET.sens; };
 $('stTSens').oninput=e=>{ SET.tsens=+e.target.value; $('stTSensV').textContent=SET.tsens; };
@@ -3917,7 +4167,7 @@ $('stUidGo').onclick=()=>{ const v=$('stUid').value.trim(); if(!/^p[a-z0-9]{6,24
 $('stAds').oninput=e=>{ SET.ads=+e.target.value; $('stAdsV').textContent=SET.ads; };
 $('stVol').oninput=e=>{ SET.vol=+e.target.value; $('stVolV').textContent=SET.vol; setMasterVol(); };
 $('stFov').oninput=e=>{ SET.fov=+e.target.value; $('stFovV').textContent=SET.fov; };
-$('stShadow').onchange=e=>{ SET.shadows=e.target.checked; renderer.shadowMap.enabled=SET.shadows; sun.castShadow=SET.shadows; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
+$('stShadow').onchange=e=>{ SET.shManual=true; setShadows(e.target.checked); QUAL.solShadow=!!qualP().solSh&&SET.shadows; saveSet(); };
 $('bStBack').onclick=()=>{ saveSet(); if(UI.setFrom==='pause'){ showScreen('pause'); renderPause(); } else showScreen('scrMain'); };
 /* bağlama */
 $('inName').addEventListener('input',e=>{ SET.name=e.target.value.trim().slice(0,14); saveSet(); });
@@ -3966,7 +4216,7 @@ hotbarEl.addEventListener('pointerdown',e=>{
 });
 
 /* ============================== TUŞ DÜZENİ ÖZELLEŞTİRME ============================== */
-const LAYOUT_IDS=['tFire','tAds','tJump','tReload','tCrouch','tPause','tBuy','tSb','tChat','tJoyBase','hotbar'];
+const LAYOUT_IDS=['tFire','tAds','tJump','tReload','tCrouch','tSprint','tGren','tFlash','tSwap','tPause','tBuy','tSb','tChat','tJoyBase','hotbar'];
 const LE_NAMES={tFire:'ATEŞ',tAds:'NİŞAN',tJump:'ZIPLA',tReload:'ŞARJ',tGren:'BOMBA',tCrouch:'EĞİL',tPause:'DURAKLAT',tBuy:'SATIN AL',tSb:'SKOR',tChat:'SOHBET',tJoyBase:'JOYSTICK',hotbar:'EŞYA ÇUBUĞU'};
 function applyLayout(){
   const L=SET.layout||{};
@@ -4109,6 +4359,7 @@ $('fsBtn').addEventListener('click',e=>{
   if(fsEl()){ FS.off=true; exitFull(); } else { FS.off=false; goFull(true); }
 });
 function onGesture(e){
+  initAudio();
   const t=e.target;
   if(t&&t.closest&&t.closest('#fsBtn,#iosFs,#chatIn,#chatSend,#layEdit')) return;
   if(UI.chatOpen) return;
@@ -4182,6 +4433,114 @@ if(IS_TOUCH){
   document.addEventListener('touchmove',e=>{ if(state.running&&!state.paused&&!UI.chatOpen) e.preventDefault(); },{passive:false});
 }
 
+/* ============================== MENÜ MÜZİĞİ (tarayıcıda üretilir, dosya gerekmez) ============================== */
+const MUS={on:false,bus:null,next:0,step:0,dly:null,lastVol:-1};
+const musVol=()=>clamp((SET.music===undefined?55:SET.music)/100,0,1);
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+// La minör: Am – F – C – G (her akor 1 ölçü = 8 sekizlik)
+const MUS_CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]], MUS_BASS=[33,29,36,31], MUS_ARP=[0,1,2,1,0,2,1,2];
+function musVoice(type,f,t,dur,vol,att,dest,detune){
+  const o=AC.createOscillator(); o.type=type; o.frequency.setValueAtTime(f,t); if(detune) o.detune.setValueAtTime(detune,t);
+  const g=AC.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol,t+att); g.gain.setTargetAtTime(.0001,t+Math.max(att,dur*.6),dur*.25);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+1.2);
+}
+function musStep(i,t,beat){
+  const bar=((i/8)|0)%4, st=i%8, loop=(i/32)|0, ch=MUS_CH[bar], B=MUS.bus;
+  if(st===0){ // pad: iki hafif kaydırılmış testere, yumuşak filtre
+    const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(700,t); lp.frequency.linearRampToValueAtTime(1300,t+beat*4); lp.frequency.linearRampToValueAtTime(650,t+beat*8); lp.connect(B);
+    for(const n of ch){ musVoice('sawtooth',NOTE(n-12),t,beat*8,.022,beat*2.5,lp,-7); musVoice('sawtooth',NOTE(n-12),t,beat*8,.022,beat*2.5,lp,7); }
+  }
+  if(st%2===0){ // bas
+    const acc=st===0||st===6; musVoice('triangle',NOTE(MUS_BASS[bar]),t,beat*(acc?1.6:.8),acc?.16:.1,.01,B);
+    musVoice('sine',NOTE(MUS_BASS[bar]-12),t,beat*1.2,acc?.12:.06,.01,B);
+  }
+  if(loop>=1){ // arpej (yankılı)
+    const n=ch[MUS_ARP[st]]+12; musVoice('triangle',NOTE(n),t,beat*.9,.03,.005,MUS.dly);
+  }
+  if(loop>=1){ // davul: kick 1 ve 5, trampet 5'te hafif, hi-hat tek sayılarda
+    if(st===0||st===4||(st===7&&bar===3)){ const o=AC.createOscillator(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(42,t+.14); const g=AC.createGain(); g.gain.setValueAtTime(.32,t); g.gain.exponentialRampToValueAtTime(.001,t+.3); o.connect(g); g.connect(B); o.start(t); o.stop(t+.32); }
+    const hat=(vol,dur,f,type)=>{ const s=AC.createBufferSource(); s.buffer=noiseBuf; const fl=AC.createBiquadFilter(); fl.type=type; fl.frequency.value=f; const g=AC.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); s.connect(fl); fl.connect(g); g.connect(B); s.start(t,Math.random()*2); s.stop(t+dur+.02); };
+    if(st%2===1) hat(.035,.05,7500,'highpass');
+    if(st===4) hat(.09,.16,1700,'bandpass');
+    if(bar===3&&st>=6) hat(.05,.08,2200,'bandpass');
+  }
+}
+function musicTick(){
+  if(!AC||!master||!noiseBuf) return;
+  const want=!state.running&&musVol()>0&&!document.hidden&&AC.state==='running';
+  if(want&&!MUS.on){
+    try{
+      MUS.bus=AC.createGain(); MUS.bus.gain.value=0; MUS.bus.connect(master);
+      const d=AC.createDelay(2); d.delayTime.value=60/88/2*3; const fb=AC.createGain(); fb.gain.value=.32; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2600;
+      MUS.dly=AC.createGain(); MUS.dly.connect(MUS.bus); MUS.dly.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(MUS.bus);
+      MUS.next=AC.currentTime+.15; MUS.step=0; MUS.on=true; MUS.lastVol=-1;
+    }catch(e){ return; }
+  }
+  if(!want&&MUS.on){ const b=MUS.bus; try{ b.gain.setTargetAtTime(0,AC.currentTime,.35); setTimeout(()=>{ try{ b.disconnect(); }catch(_){} },2500); }catch(e){} MUS.on=false; return; }
+  if(!MUS.on) return;
+  const v=musVol(); if(v!==MUS.lastVol){ MUS.lastVol=v; MUS.bus.gain.setTargetAtTime(v*.9,AC.currentTime,.8); }
+  const beat=60/88/2;
+  while(MUS.next<AC.currentTime+.5){ try{ musStep(MUS.step,MUS.next,beat); }catch(e){} MUS.step++; MUS.next+=beat; }
+}
+
+/* ============================== NASIL OYNANIR ============================== */
+const HELP={
+ tr:{tabs:['Bilgisayar','Dokunmatik','Oyun modları','İpuçları'],key:'TUŞ',act:'EYLEM',
+  pc:[['[W] [A] [S] [D]','Hareket'],['[Fare]','Etrafa bak'],['[Sol tık]','Ateş et (otomatik silahlarda basılı tut)'],['[Sağ tık]','Nişan al / dürbün'],['[Shift] + [W]','Koş'],['[C] veya [Ctrl]','Eğil'],['Koşarken [C]','Kayma'],['Kayarken [Space]','Kayma zıplaması (hız kazandırır)'],['[Space]','Zıpla'],['[R]','Şarjör değiştir'],['[1] [2] [3]','Silah slotları'],['[4]','Bıçak'],['[5] [6]','El bombası · Flaş bombası'],['[Q]','Önceki silaha dön'],['[Fare tekerleği]','Silah değiştir'],['[G]','Hızlı el bombası at'],['[F]','Hızlı flaş at'],['Bomba elde: [Sol tık] / [Sağ tık]','Uzağa at / yakına at'],['Bıçak elde: [Sol tık] / [Sağ tık]','Hızlı darbe / güçlü darbe'],['[B]','Market (silah ve ekipman al)'],['Market: [1]–[5] · [←] [→]','Ürün seç · sekme değiştir'],['[Tab] basılı','Skor tablosu'],['[Enter]','Sohbet'],['[T]','Takım sohbeti'],['[H]','Bu kontroller ekranı'],['[Esc]','Duraklat']],
+  touch:[['[Sol yarı] sürükle','Hareket — joystiği en üste itersen koşarsın'],['[Sağ yarı] sürükle','Etrafa bak'],['[ATEŞ]','Basılı tut; basılıyken parmağını kaydırıp nişanı da çevirebilirsin'],['[NİŞAN]','Dürbünü aç / kapat'],['[ZIPLA]','Zıpla'],['[EĞİL]','Eğilmeyi aç / kapat'],['Koşarken [EĞİL]','Kayma'],['[KOŞ]','Sürekli koşmayı aç / kapat'],['[ŞARJ]','Şarjör değiştir'],['[BOMBA] [FLAŞ]','Hızlı el bombası · flaş at'],['[DEĞİŞ]','Önceki silaha dön'],['[Alttaki çubuk]','Silah seç (1–6)'],['[SATIN]','Market'],['[≡] [💬] [⏸]','Skor tablosu · sohbet · duraklat'],['Ayarlar › Tuş düzeni','Tuşları taşı, büyüt, saydamlaştır']],
+  modes:[['TAKIM ÖLÜM MAÇI','İki takım (T ve CT). Ölünce birkaç saniye sonra yeniden doğarsın. Hedef öldürme sayısına ilk ulaşan takım kazanır.'],['HERKES TEK','Herkes herkese karşı. Her oyuncunun rengi farklıdır.'],['ELEMELİ','Turlu mod: ölen, tur bitene kadar izler. Tur başında para ve silah alırsın.'],['ANTRENMAN','İnternet gerekmez; botlara karşı oyna. Botlar yol bulur, sesini duyar, duvarın arkasını göremez.'],['TAKIM RENKLERİ','CT mavi, T turuncu. Takım arkadaşlarının başında adı yazar.']],
+  tips:['Hareket ederken ve zıplarken isabet düşer; ateş etmeden önce dur veya eğil.','Kafa vuruşu çok daha fazla hasar verir.','Koşarken eğilerek kayabilir, kayarken zıplayarak hız kazanabilirsin.','Silah sesleri düşmanlara yerini belli eder; botlar sesin geldiği yöne gelir.','Variller vurulunca patlar — yakınında durma.','Flaş patlarken ona bakma, kör olursun.','Ayarlar › Grafik kalitesi “Otomatik” ise oyun cihazına göre ayarlanır ve yavaşlarsa kendini düşürür.']},
+ en:{tabs:['Computer','Touch','Game modes','Tips'],key:'KEY',act:'ACTION',
+  pc:[['[W] [A] [S] [D]','Move'],['[Mouse]','Look around'],['[Left click]','Fire (hold for automatic weapons)'],['[Right click]','Aim / scope'],['[Shift] + [W]','Sprint'],['[C] or [Ctrl]','Crouch'],['[C] while sprinting','Slide'],['[Space] while sliding','Slide jump (speed boost)'],['[Space]','Jump'],['[R]','Reload'],['[1] [2] [3]','Weapon slots'],['[4]','Knife'],['[5] [6]','Grenade · Flashbang'],['[Q]','Previous weapon'],['[Mouse wheel]','Switch weapon'],['[G]','Quick grenade'],['[F]','Quick flashbang'],['Grenade in hand: [Left] / [Right] click','Throw far / throw near'],['Knife in hand: [Left] / [Right] click','Quick slash / heavy stab'],['[B]','Shop (buy weapons and gear)'],['Shop: [1]–[5] · [←] [→]','Pick item · change tab'],['[Tab] hold','Scoreboard'],['[Enter]','Chat'],['[T]','Team chat'],['[H]','This controls screen'],['[Esc]','Pause']],
+  touch:[['[Left half] drag','Move — push the stick all the way up to sprint'],['[Right half] drag','Look around'],['[FIRE]','Hold; while holding you can slide your finger to aim'],['[AIM]','Toggle scope'],['[JUMP]','Jump'],['[CROUCH]','Toggle crouch'],['[CROUCH] while sprinting','Slide'],['[RUN]','Toggle auto-sprint'],['[RELOAD]','Reload'],['[GRENADE] [FLASH]','Quick grenade · flashbang'],['[SWAP]','Previous weapon'],['[Bottom bar]','Choose weapon (1–6)'],['[BUY]','Shop'],['[≡] [💬] [⏸]','Scoreboard · chat · pause'],['Settings › Button layout','Move, resize and fade buttons']],
+  modes:[['TEAM DEATHMATCH','Two teams (T and CT). You respawn a few seconds after dying. First team to the kill goal wins.'],['FREE FOR ALL','Everyone against everyone. Every player has a different color.'],['ELIMINATION','Round based: if you die you spectate until the round ends. Buy money and weapons at round start.'],['TRAINING','No internet needed; play against bots. Bots find paths, hear your shots and cannot see through walls.'],['TEAM COLORS','CT is blue, T is orange. Teammates have their name above their head.']],
+  tips:['Moving and jumping reduce accuracy; stop or crouch before shooting.','Headshots deal much more damage.','Crouch while sprinting to slide, jump while sliding to gain speed.','Gunshots give away your position; bots move toward the sound.','Barrels explode when shot — keep your distance.','Do not look at a flashbang when it pops or you will be blinded.','With Settings › Graphics quality on “Auto”, the game tunes itself to your device and lowers quality if it slows down.']},
+};
+function renderHelp(tab){
+  const H=HELP[I18N.lang]||HELP.tr; if(tab==null) tab=UI.helpTab!=null?UI.helpTab:(IS_TOUCH?1:0); UI.helpTab=tab;
+  const kb=s=>esc(s).replace(/\[([^\]]+)\]/g,'<kbd>$1</kbd>');
+  let h=`<div class="tabs hTabs">`+H.tabs.map((t,i)=>`<div class="tab ${i===tab?'on':''}" data-ht="${i}">${t}</div>`).join('')+`</div><div class="hBody">`;
+  if(tab===0||tab===1){ const L=tab===0?H.pc:H.touch; h+=`<table class="hTbl"><tr><th>${H.key}</th><th>${H.act}</th></tr>`+L.map(([k,a])=>`<tr><td>${kb(k)}</td><td>${esc(a)}</td></tr>`).join('')+`</table>`; }
+  else if(tab===2) h+=H.modes.map(([m,d])=>`<div class="hMode"><b>${esc(m)}</b><span>${esc(d)}</span></div>`).join('');
+  else h+=`<ul class="hTips">`+H.tips.map(t=>`<li>${esc(t)}</li>`).join('')+`</ul>`;
+  $('helpBody').innerHTML=h+`</div>`;
+}
+function openHelp(from){ UI.helpFrom=from; showScreen('scrHelp'); renderHelp(); }
+$('helpBody').addEventListener('click',e=>{ const t=e.target.closest('[data-ht]'); if(t) renderHelp(+t.dataset.ht); });
+$('bHelpBack').onclick=()=>{ if(UI.helpFrom==='pause'){ showScreen('pause'); renderPause(); } else showScreen('scrMain'); };
+$('bHelp').onclick=()=>{ initAudio(); openHelp('main'); };
+$('bPHelp').onclick=()=>openHelp('pause');
+addEventListener('keydown',e=>{ if(e.code!=='KeyH'||UI.chatOpen||e.repeat) return; const tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA')) return;
+  if(UI.screen==='scrHelp'){ $('bHelpBack').click(); return; }
+  if(state.running){ if(!state.paused){ if(!IS_TOUCH&&document.pointerLockElement) { UI.ignoreUnlock=true; document.exitPointerLock(); setTimeout(()=>UI.ignoreUnlock=false,200); } showPause(); } openHelp('pause'); }
+  else if(UI.screen==='scrMain') openHelp('main');
+});
+
+/* ============================== AYARLAR: dil, grafik, müzik, FPS ============================== */
+function segSet(id,val){ const el=$(id); if(!el) return; for(const b of el.querySelectorAll('button')) b.classList.toggle('on',b.dataset.v===String(val)); }
+function settingsExtra(){
+  segSet('stLang',SET.lang||'auto'); segSet('stGq',SET.gq||'auto');
+  const nm={low:'DÜŞÜK',med:'ORTA',high:'YÜKSEK',ultra:'ULTRA'};
+  $('stGqInfo').textContent=(I18N.lang==='en'?'Detected for this device: ':'Bu cihaz için algılanan: ')+T(nm[QUAL.auto]||'ORTA')+(QUAL.cur!==QUAL.auto?(I18N.lang==='en'?' · in use: ':' · kullanılan: ')+T(nm[QUAL.cur]):'');
+  $('stMusic').value=musVol()*100; $('stMusicV').textContent=Math.round(musVol()*100); $('stFps').checked=!!SET.showFps;
+}
+$('stLang').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; SET.lang=b.dataset.v; saveSet(); segSet('stLang',SET.lang);
+  if(pickLang()!==I18N.lang){ if(state.running) toast('Dil, oyundan çıkınca değişecek'); else { toast('Dil değişti, sayfa yenileniyor...'); setTimeout(()=>location.reload(),600); } } });
+$('stGq').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; SET.gq=b.dataset.v; SET.shManual=false; saveSet(); applyQuality(true); $('stShadow').checked=!!SET.shadows; settingsExtra(); });
+$('stMusic').addEventListener('input',e=>{ SET.music=+e.target.value; $('stMusicV').textContent=SET.music; saveSet(); initAudio(); });
+$('stFps').addEventListener('change',e=>{ SET.showFps=e.target.checked; saveSet(); $('fpsBox').classList.toggle('hidden',!SET.showFps); });
+$('bMusic').addEventListener('click',e=>{ e.stopPropagation(); initAudio(); SET.music=musVol()>0?0:55; saveSet(); musSync(); });
+function musSync(){ const b=$('bMusic'); if(b) b.classList.toggle('off',musVol()<=0); }
+
+/* ============================== DOKUNMATİK: her eylemin bir tuşu ============================== */
+if(IS_TOUCH){
+  const tap=(id,fn)=>{ const b=$(id); if(!b) return; b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('on'); if(state.running&&!state.paused&&player.alive) fn(b); }); const u=()=>b.classList.remove('on'); b.addEventListener('pointerup',u); b.addEventListener('pointercancel',u); b.addEventListener('contextmenu',e=>e.preventDefault()); };
+  tap('tSprint',b=>{ UI.runLock=!UI.runLock; b.classList.toggle('active',UI.runLock); });
+  tap('tGren',()=>{ if(inv.he>0) quickGrenade('he'); else toast(I18N.lang==='en'?'No grenades — buy in the shop':'El bomban yok — marketten al'); });
+  tap('tFlash',()=>{ if(inv.flash>0) quickGrenade('flash'); else toast(I18N.lang==='en'?'No flashbangs — buy in the shop':'Flaşın yok — marketten al'); });
+  tap('tSwap',()=>{ if(inv.last) selectKey(inv.last); });
+}
+
 /* ============================== ANA DÖNGÜ ============================== */
 let last=performance.now(), menuT=0, errShown=0;
 function showErr(err){
@@ -4192,7 +4551,7 @@ function showErr(err){
 function frame(nowT){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,(nowT-last)/1000); last=nowT;
-  GRASS_U.time.value+=dt; try{ ambTick(dt); }catch(_){}
+  GRASS_U.time.value+=dt; try{ ambTick(dt); musicTick(); qualWatch(dt); }catch(_){}
   if(state.running){
     if(IS_TOUCH&&innerHeight>innerWidth&&!state.paused) showPause();
     try{ if(!(CFG.training&&state.paused)) update(dt); else poseVM(0); }catch(err){ showErr(err); }
@@ -4210,6 +4569,9 @@ function frame(nowT){
 }
 /* ============================== AÇILIŞ ============================== */
 function boot(){
+  i18nStart();
+  QUAL.auto=detectTier(); applyQuality(false);
+  $('fpsBox').classList.toggle('hidden',!SET.showFps); musSync();
   if(!SET.name) SET.name='Oyuncu'+(1000+Math.floor(Math.random()*9000));
   $('inName').value=SET.name; applyLayout();
   loadMap(pick(['us','desert','snow']),false);
