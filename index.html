@@ -1804,7 +1804,7 @@ function resetParts(vm){
 }
 /* şarjör değiştirme pozu: k 0..1 */
 function magPose(vm,k,out){
-  const u=vm.userData, mr=u.magRest, lr=u.lhRest, big=u.kind==='pistol'?.7:1;
+  const u=vm.userData, mr=u.magRest||V3(0,-.08,.05), lr=u.lhRest, big=u.kind==='pistol'?.7:1;
   const grip=V3(mr.x,mr.y-.05,mr.z+.03), pulled=grip.clone().add(V3(0,-.2*big,0)), below=V3(mr.x-.05,mr.y-.46,mr.z+.12), raise=grip.clone().add(V3(0,-.12*big,0));
   const wp=[[0,lr],[.16,grip],[.32,pulled],[.45,below],[.58,below],[.74,raise],[.84,grip],[1,lr]];
   let i=0; while(i<wp.length-2&&k>wp[i+1][0]) i++;
