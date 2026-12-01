@@ -18,9 +18,19 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
 | `three.module.js`, `Sky.js`, `GLTFLoader.js`, `SkeletonUtils.js`, `RoundedBoxGeometry.js`, `RoomEnvironment.js`, `BufferGeometryUtils.js`, `cannon-es.js` | three.js r160 ve cannon-es 0.20.0 (yerel kopya, CDN gerekmez) |
 | `manifest.webmanifest`, `*.png` | Ana ekrana eklenebilir uygulama (PWA) ayarları |
 | `soldier.glb` | Asker modeli ve animasyonları |
+| `w_*.glb` | Ateşli silah ve patlayıcı modelleri (CC0) |
+| `m_*.glb` | Yakın dövüş silahı modelleri (CC0) |
 | `sw.js` | Önbellek: internet yokken antrenman modu açılır |
 
 ## Neler var
+
+- **Gerçek silah modelleri (v4):** tüm silahlar açık kaynak (CC0) 3B modeller. Modeli olmayan silahlar çıkarıldı.
+  - Tabancalar: Luger P08, Makarov PM, İşaret tabancası
+  - SMG / pompalı: M3 Grease Gun, Suomi KP/-31, Pompalı tüfek
+  - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
+  - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
+  - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **Yükleme ekranı:** tüm modeller oyun açılmadan önce yüklenir; oyuna girince bekleme olmaz.
 
 - **Gerçekçi asker modelleri:** iskeletli, animasyonlu askerler (bekleme, yürüme, koşma, çömelme, nişan alma); silahı iki eliyle tutar.
 - **Akıllı botlar:** haritada yol bularak dolaşır, duvarın arkasını görmez, silah sesine yönelir, vurulunca saldırgana döner.
@@ -29,4 +39,6 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
 
 Çok oyunculu mod Firebase Realtime Database üzerinden çalışır.
 
-Asker modeli: three.js örneklerindeki `Soldier.glb` (Mixamo). Kütüphaneler: three.js (MIT), cannon-es (MIT).
+Asker modeli: three.js örneklerindeki `Soldier.glb` (Mixamo).
+
+Silah modelleri: [cc0-guns-explosives-pack-glb](https://github.com/BoQsc/cc0-guns-explosives-pack-glb) ve [cc0-melee-weapons-pack-glb](https://github.com/BoQsc/cc0-melee-weapons-pack-glb) — CC0 1.0 (kamu malı). Dokular web için küçültüldü. Kütüphaneler: three.js (MIT), cannon-es (MIT).

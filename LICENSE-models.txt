@@ -1,0 +1,6 @@
+Weapon models (w_*.glb, m_*.glb)
+Source: https://github.com/BoQsc/cc0-guns-explosives-pack-glb
+        https://github.com/BoQsc/cc0-melee-weapons-pack-glb
+License: CC0 1.0 Universal (public domain dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+Changes: textures resized/compressed for the web, tangents removed.

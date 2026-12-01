@@ -420,6 +420,22 @@ kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;margin
 body.touch #killfeed{top:calc(6px + var(--st));right:calc(118px + var(--sr));width:220px}
 body.touch #killfeed div{font-size:11px;padding:2px 7px;margin-top:2px}
 @media (max-height:400px){#tSprint{bottom:176px;left:168px;width:48px;height:48px}#tGren{bottom:186px;width:46px;height:46px}#tFlash{bottom:110px;right:188px;width:44px;height:44px}#tSwap{width:44px;height:44px}}
+/* v4: mobile layout — fewer buttons, wider spacing */
+body.touch #tFlash,body.touch #tSwap{display:none!important}
+#tFire{right:22px;bottom:124px;width:96px;height:96px}
+#tJump{right:26px;bottom:18px;width:66px;height:66px}
+#tAds{right:132px;bottom:22px;width:68px;height:68px}
+#tReload{right:136px;bottom:118px;width:60px;height:60px}
+#tGren{right:140px;bottom:196px;width:54px;height:54px}
+#tCrouch{left:26px;bottom:176px;width:62px;height:62px}
+#tSprint{left:102px;bottom:204px;width:54px;height:54px}
+@media (max-height:400px){
+#tFire{right:18px;bottom:104px;width:86px;height:86px}#tJump{right:22px;bottom:14px;width:60px;height:60px}#tAds{right:118px;bottom:16px;width:60px;height:60px}
+#tReload{right:122px;bottom:100px;width:54px;height:54px}#tGren{right:124px;bottom:168px;width:48px;height:48px}
+#tCrouch{left:22px;bottom:160px;width:56px;height:56px}#tSprint{left:92px;bottom:186px;width:48px;height:48px}}
+#bootBar{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+#bootBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb547,#ff8a2a);transition:width .2s}
+#bootSub{font-size:13px;letter-spacing:2px;opacity:.6}
 </style>
 </head>
 <body>
@@ -486,7 +502,7 @@ body.touch #killfeed div{font-size:11px;padding:2px 7px;margin-top:2px}
 </div>
 <div id="rotate" class="screen"><div class="title" style="font-size:30px;letter-spacing:4px;padding:0">TELEFONU YATAY ÇEVİR</div></div>
 
-<div id="bootLoad"><div class="t">CEP<em>H</em>E</div><div id="bootMsg">YÜKLENİYOR...</div></div>
+<div id="bootLoad"><div class="t">CEP<em>H</em>E</div><div id="bootMsg">YÜKLENİYOR...</div><div id="bootBar"><i></i></div><div id="bootSub"></div></div>
 <div id="iosFs" class="screen solid hidden">
   <div class="panel">
     <h2>TAM EKRAN</h2>
@@ -729,14 +745,14 @@ const EN=new Map(Object.entries({
 'Sunucular yükleniyor...':'Loading servers...','SUNUCU':'SERVER','MOD':'MODE','OYUNCU':'PLAYER','ÖLDÜRME':'KILLS','ÖLÜM':'DEATHS',
 'MAÇ BİTTİ':'MATCH OVER','MAÇI KAZANDIN':'YOU WON THE MATCH','MAÇI KAZANDINIZ':'YOUR TEAM WON','MAÇI KAYBETTİNİZ':'YOUR TEAM LOST','TURU KAZANDIN':'ROUND WON','TURU KAYBETTİN':'ROUND LOST','TUR BİTTİ':'ROUND OVER','Yeni maç birazdan başlıyor':'A new match starts soon','KAFA ATIŞI':'HEADSHOT','İKİLİ ÖLDÜRME':'DOUBLE KILL','ÜÇLÜ ÖLDÜRME':'TRIPLE KILL','DÖRTLÜ ÖLDÜRME':'QUAD KILL','SERİ KATİL':'RAMPAGE',
 'AÇIK ODA':'PUBLIC ROOM','GİZLİ ODA':'PRIVATE ROOM','SÜRE SINIRSIZ':'NO TIME LIMIT','YÖNETİM':'ADMIN',
-'Bilgisayar':'Computer','Dokunmatik':'Touch','Oyun modları':'Game modes','İpuçları':'Tips','KAPAT':'CLOSE','veya':'or','OYUNA GİR':'ENTER GAME','MAKS':'MAX','SENDE':'OWNED','MARKET':'SHOP','KONTROLLER':'CONTROLS','Müzik':'Music','El bomban yok — marketten al':'No grenades — buy in the shop','Flaşın yok — marketten al':'No flashbangs — buy in the shop','EYLEM':'ACTION','TUŞ':'KEY',
+'Bilgisayar':'Computer','Dokunmatik':'Touch','Oyun modları':'Game modes','İpuçları':'Tips','KAPAT':'CLOSE',"SAVAŞ BIÇAĞI":"COMBAT KNIFE","HANÇER":"DAGGER","MUTFAK BIÇAĞI":"KITCHEN KNIFE","KUNAİ":"KUNAI","PALA":"MACHETE","YANGIN BALTASI":"FIRE AXE","TAKTİK TOMAHAWK":"TACTICAL TOMAHAWK","SAVAŞ BALTASI":"BATTLE AXE","KÜREK":"SHOVEL","MIZRAK":"SPEAR","COP":"BATON","LEVYE":"CROWBAR","BİJON ANAHTARI":"TIRE IRON","ÇEKİÇ":"HAMMER","PASLI BORU":"RUSTY PIPE","ÇİVİLİ SOPA":"NAIL BAT","GÜRZ":"MACE","SAVAŞ ÇEKİCİ":"WAR HAMMER","BALYOZ":"SLEDGEHAMMER","EL BOMBASI":"FRAG GRENADE","SAPLI EL BOMBASI":"STICK GRENADE","BORU BOMBASI":"PIPE BOMB","MOLOTOF":"MOLOTOV","C4 PATLAYICI":"C4 EXPLOSIVE","KLEYMOR MAYINI":"CLAYMORE MINE","TANKSAVAR MAYINI":"ANTI-TANK MINE","FLAŞ BOMBASI":"FLASHBANG","SİS BOMBASI":"SMOKE GRENADE","İŞARET TABANCASI":"FLARE GUN","POMPALI TÜFEK":"PUMP SHOTGUN","KESKİN NİŞANCI TÜFEĞİ":"SNIPER RIFLE","SAPLI":"STICK","BORU":"PIPE","KLEYMOR":"CLAYMORE","MAYIN":"MINE","SİS":"SMOKE","FİŞEK":"FLARE","MUTFAK":"KITCHEN","BALTA":"AXE","S.BALTA":"B.AXE","BİJON":"T.IRON","SOPA":"BAT","S.ÇEKİÇ":"W.HAMMER","T.HAWK":"T.HAWK","BIÇAKLAR":"KNIVES","BALTA / KÜREK":"AXES / SHOVEL","SOPALAR":"BLUNT","BOMBALAR":"GRENADES","YAKIN DÖVÜŞ":"MELEE","PATLAYICI":"EXPLOSIVE","TAKTİK":"TACTICAL","MENZİL":"RANGE","SİLAHLAR VE ASKERLER YÜKLENİYOR...":"LOADING WEAPONS AND SOLDIERS...","HAZIRLANIYOR...":"PREPARING...","Patlayıcın yok — marketten al":"No explosives — buy in the shop","Taktik bomban yok — marketten al":"No tactical grenades — buy in the shop","En fazla 5 patlayıcı taşıyabilirsin":"You can carry at most 5 explosives","Klasik parça tesirli bomba. En fazla 2.":"Classic fragmentation grenade. Max 2.","Uzağa atılır, geniş patlama alanı.":"Throws far, large blast radius.","Kısa fitilli, hızlı patlar.":"Short fuse, explodes fast.","Çarptığı yerde 7 saniye yanan alev alanı.":"Burns for 7 seconds where it lands.","Düşmanı geçici kör eder. En fazla 2.":"Temporarily blinds enemies. Max 2.","Görüşü kapatan sis bulutu (botlar da göremez).":"Smoke cloud that blocks vision (bots too).","Yere yerleştir, 5 saniye sonra büyük patlama.":"Place it; big blast after 5 seconds.","Baktığın yöne kurulur; önünden düşman geçince patlar.":"Faces where you look; explodes when an enemy passes in front.","Yere gömülür; üstüne basan düşmanı patlatır.":"Explodes when an enemy steps on it.",'veya':'or','OYUNA GİR':'ENTER GAME','MAKS':'MAX','SENDE':'OWNED','MARKET':'SHOP','KONTROLLER':'CONTROLS','Müzik':'Music','El bomban yok — marketten al':'No grenades — buy in the shop','Flaşın yok — marketten al':'No flashbangs — buy in the shop','EYLEM':'ACTION','TUŞ':'KEY',
 }));
 const EN_RX=[
  [/^YENİDEN DOĞMA: (\d+)$/,'RESPAWN: $1'],[/^TUR (\d+)$/,'ROUND $1'],[/^(\d+) TUR$/,'$1 ROUNDS'],[/^(\d+) KILL$/,'$1 KILLS'],[/^(\d+) DK$/,'$1 MIN'],[/^(\d+)\/(\d+) oyuncu$/,'$1/$2 players'],
  [/^HEDEF: (.+)$/,(m,a)=>'GOAL: '+(trPiece(a)||a)],[/^KATİL: (.+)$/,'KILLER: $1'],[/^İZLENEN: (.+)$/,'SPECTATING: $1'],[/^CAN (\d+)$/,'HP $1'],[/^ZIRH (\d+)$/,'ARMOR $1'],[/^\+(\d+) CAN$/,'+$1 HP'],
  [/^Kod kopyalandı: (.*)$/,'Code copied: $1'],[/^Kod: (.*)$/,'Code: $1'],[/^Takım değişti: (.*)$/,'Team changed: $1'],[/^(.+) ayrıldı$/,'$1 left'],[/^(.+) katıldı$/,'$1 joined'],[/^(.+) verildi$/,'$1 given'],
  [/^\[4\] EL BOMBASI x(\d+)\s+\[5\] FLAŞ x(\d+)$/,'[4] GRENADE x$1   [5] FLASH x$2'],[/^ODA KUR · (.+)$/,'CREATE ROOM · $1'],[/^ODA KODU: (.+)$/,(m,a)=>'ROOM CODE: '+(trText(a)||a)],[/^(.+) ODASI$/,"$1'S ROOM"],
- [/^\[(.+)\]$/,(m,a)=>'['+(trPiece(a)||a)+']'],[/^(.+) \(BOT\)$/,'$1 (BOT)'],[/^Kill: \+\$300 · Bıçakla kill: \+\$1500 · (.*)$/,(m,a)=>'Kill: +$300 · Knife kill: +$1500 · '+(a==='Dokunarak seç'?'Tap to choose':'← → tabs · number: choose · B/ESC: close')],
+ [/^\[(.+)\]$/,(m,a)=>'['+(trPiece(a)||a)+']'],[/^(.+) \(BOT\)$/,'$1 (BOT)'],[/^Bundan en fazla (\d+) tane taşıyabilirsin$/,'You can carry at most $1 of these'],[/^Kill: \+\$300 · Bıçakla kill: \+\$1500 · (.*)$/,(m,a)=>'Kill: +$300 · Knife kill: +$1500 · '+(a==='Dokunarak seç'?'Tap to choose':'← → tabs · number: choose · B/ESC: close')],
  [/^İPTAL(.*)$/,'CANCEL$1'],[/^(.+) \(sen\)$/,'$1 (you)'],[/^Yönetici: (.*)$/,'Admin: $1'],[/^(\d+) oyuncu öldürüldü$/,'$1 players killed'],
 ];
 function trPiece(p){
@@ -1729,34 +1745,77 @@ const keys = {}, mouse = {l:false,r:false}, touchMove = {x:0,y:0};
 }
 const teamMode = () => CFG.mode !== 'ffa';
 
-/* ============================== WEAPON DEFS ============================== */
-const WIDX = ['knife','usp','deagle','mp5','ak','m4','shotgun','awp','he','flash','glock','revolver','uzi','p90','famas','scar','m249','xm','scout','g3'];
+/* ============================== WEAPON DEFS (v4: only weapons with real CC0 models) ============================== */
+/* models: BoQsc cc0-guns-explosives-pack-glb + cc0-melee-weapons-pack-glb (CC0 1.0) */
+const MELEE_DEFS=[
+  // id, file, name, hold, light dmg, heavy dmg, light rate, heavy rate, range, move speed, price, category(0 knife,1 axe/spade,2 blunt)
+  ['knife','m_combatknife','SAVAŞ BIÇAĞI','knife',40,90,.5,1.0,2.5,1.22,0,0],
+  ['dagger','m_dagger','HANÇER','knife',44,95,.5,1.0,2.4,1.22,200,0],
+  ['kitchenknife','m_kitchenknife','MUTFAK BIÇAĞI','knife',38,85,.45,.95,2.3,1.24,100,0],
+  ['kunai','m_kunai','KUNAİ','knife',36,82,.4,.9,2.3,1.25,250,0],
+  ['machete','m_machete','PALA','one',55,110,.62,1.15,2.8,1.15,400,0],
+  ['katana','m_katana','KATANA','two',62,130,.65,1.2,3.1,1.12,900,0],
+  ['fireaxe','m_fireaxe','YANGIN BALTASI','one',65,140,.8,1.35,2.8,1.05,600,1],
+  ['tomahawk','m_tomahawk','TOMAHAWK','one',55,115,.62,1.1,2.7,1.15,450,1],
+  ['tomahawk2','m_tomahawkmodern','TAKTİK TOMAHAWK','one',58,120,.62,1.1,2.7,1.15,550,1],
+  ['bigaxe','m_twohandedaxe','SAVAŞ BALTASI','two',80,170,1.0,1.6,3.1,.98,900,1],
+  ['spade','m_spade','KÜREK','two',60,125,.85,1.4,3.0,1.02,300,1],
+  ['spear','m_spear','MIZRAK','spear',60,135,.8,1.3,3.7,1.04,700,1],
+  ['baton','m_policebaton','COP','one',35,80,.45,.9,2.5,1.2,150,2],
+  ['crowbar','m_crowbar','LEVYE','one',48,100,.58,1.05,2.7,1.15,250,2],
+  ['tireiron','m_tireiron','BİJON ANAHTARI','one',45,95,.55,1.0,2.6,1.16,200,2],
+  ['hammer','m_hammer','ÇEKİÇ','one',45,100,.55,1.0,2.4,1.18,150,2],
+  ['pipe2','m_rustypipe','PASLI BORU','one',46,98,.58,1.05,2.7,1.15,100,2],
+  ['nailbat','m_nailbat','ÇİVİLİ SOPA','one',58,120,.7,1.2,2.8,1.1,400,2],
+  ['mace','m_medievalmace','GÜRZ','one',62,130,.75,1.3,2.8,1.08,600,2],
+  ['warhammer','m_medievalwarhammer','SAVAŞ ÇEKİCİ','one',66,140,.8,1.35,2.9,1.05,700,2],
+  ['sledge','m_sledgehammer','BALYOZ','two',85,180,1.05,1.7,3.0,.95,800,2],
+];
+const NADE_DEFS=[
+  // id, file, name, short, slot(L=lethal, T=tactical), price, max count, extra
+  ['he','w_he','EL BOMBASI','BOMBA','L',300,2,{R:9,MAX:160,fuse:2.4}],
+  ['m24','w_m24','SAPLI EL BOMBASI','SAPLI','L',350,1,{R:10.5,MAX:175,fuse:3.0,thr:1.12}],
+  ['pipe','w_pipe','BORU BOMBASI','BORU','L',250,1,{R:8,MAX:150,fuse:2.0}],
+  ['molotov','w_molotov','MOLOTOF','MOLOTOF','L',400,1,{fire:1,fuse:2.2}],
+  ['c4','w_c4','C4 PATLAYICI','C4','L',650,1,{R:12,MAX:230,fuse:5,place:1}],
+  ['claymore','w_claymore','KLEYMOR MAYINI','KLEYMOR','L',500,1,{R:8,MAX:200,trap:'cone',place:1}],
+  ['mine','w_mine','TANKSAVAR MAYINI','MAYIN','L',600,1,{R:6,MAX:260,trap:'step',place:1}],
+  ['flash','w_flash','FLAŞ BOMBASI','FLAŞ','T',200,2,{fuse:1.6}],
+  ['smoke','w_smoke','SİS BOMBASI','SİS','T',300,1,{smoke:1,fuse:1.8}],
+];
 const WDEF = {
-  knife:  {id:'knife',name:'BIÇAK',type:'knife',slot:'knife',speed:1.22,dmg:40,dmg2:90,rate:.5,rate2:1.0,range:2.5,idx:0},
-  usp:    {id:'usp',name:'USP TABANCA',type:'pistol',slot:'secondary',price:0,dmg:24,rate:.15,auto:false,mag:12,res:36,spread:.011,ads:.002,kick:.022,hs:3,speed:1.06,snd:'pi',pitch:1,vol:.95,rel:'pi_reload',relRate:1,adsFov:66,idx:1},
-  deagle: {id:'deagle',name:'DESERT EAGLE',type:'pistol',slot:'secondary',price:700,dmg:54,rate:.3,auto:false,mag:7,res:28,spread:.014,ads:.0025,kick:.06,hs:3,speed:1.0,snd:'pi',pitch:.78,vol:1.1,rel:'pi_reload',relRate:.85,adsFov:66,idx:2},
-  mp5:    {id:'mp5',name:'MP5 SMG',type:'smg',slot:'primary',price:1500,dmg:14,rate:.09,auto:true,mag:30,res:120,spread:.018,ads:.0045,kick:.0095,hs:2,speed:1.02,snd:'ak',pitch:1.22,vol:.85,rel:'ak_reload',relRate:1.25,adsFov:62,idx:3},
-  ak:     {id:'ak',name:'AK-47',type:'rifle',slot:'primary',price:2500,dmg:26,rate:.12,auto:true,mag:30,res:90,spread:.017,ads:.003,kick:.013,hs:2.6,speed:.95,snd:'ak',pitch:1,vol:1,rel:'ak_reload',relRate:1,adsFov:58,idx:4},
-  m4:     {id:'m4',name:'M4A1',type:'rifle',slot:'primary',price:3100,dmg:22,rate:.105,auto:true,mag:30,res:90,spread:.015,ads:.003,kick:.009,hs:2.4,speed:.96,snd:'ak',pitch:1.1,vol:.95,rel:'ak_reload',relRate:1.04,adsFov:58,idx:5},
-  shotgun:{id:'shotgun',name:'POMPALI',type:'shotgun',slot:'primary',price:1200,dmg:14,pellets:9,rate:1.07,auto:false,mag:6,res:30,spread:.055,ads:.04,kick:.06,hs:1.6,speed:.97,snd:'sg',pitch:1,vol:1,adsFov:62,idx:6},
-  awp:    {id:'awp',name:'KESKİN NİŞANCI',type:'sniper',slot:'primary',price:4750,dmg:118,rate:1.45,auto:false,mag:5,res:25,spread:.03,ads:.0003,kick:.08,hs:3,speed:.88,scope:true,snd:'sn',pitch:1,vol:1.05,rel:'sn_reload',relRate:1,adsFov:13,idx:7},
-  he:     {id:'he',name:'EL BOMBASI',type:'gren',slot:'he',price:300,speed:1,idx:8},
-  flash:  {id:'flash',name:'FLAŞ BOMBASI',type:'gren',slot:'flash',price:200,speed:1,idx:9},
-  glock:  {id:'glock',name:'GLOCK-18',type:'pistol',slot:'secondary',price:250,dmg:19,rate:.1,auto:false,mag:20,res:60,spread:.013,ads:.0025,kick:.016,hs:3,speed:1.05,snd:'pi',pitch:1.18,vol:.85,rel:'pi_reload',relRate:1.1,adsFov:66,idx:10},
-  revolver:{id:'revolver',name:'REVOLVER .44',type:'pistol',slot:'secondary',price:900,dmg:86,rate:.75,auto:false,mag:6,res:24,spread:.012,ads:.002,kick:.09,hs:2.6,speed:1.0,snd:'pi',pitch:.62,vol:1.2,rel:'pi_reload',relRate:.7,adsFov:66,idx:11},
-  uzi:    {id:'uzi',name:'UZI',type:'smg',slot:'primary',price:1100,dmg:11,rate:.06,auto:true,mag:32,res:128,spread:.03,ads:.01,kick:.008,hs:2,speed:1.04,snd:'ak',pitch:1.4,vol:.8,rel:'ak_reload',relRate:1.35,adsFov:64,idx:12},
-  p90:    {id:'p90',name:'P90',type:'smg',slot:'primary',price:2350,dmg:13,rate:.07,auto:true,mag:50,res:150,spread:.02,ads:.0045,kick:.007,hs:2,speed:1.0,snd:'ak',pitch:1.3,vol:.85,rel:'ak_reload',relRate:1.0,adsFov:62,idx:13},
-  famas:  {id:'famas',name:'FAMAS',type:'rifle',slot:'primary',price:2050,dmg:20,rate:.095,auto:true,mag:25,res:100,spread:.016,ads:.003,kick:.01,hs:2.4,speed:.96,snd:'ak',pitch:1.15,vol:.95,rel:'ak_reload',relRate:1.1,adsFov:58,idx:14},
-  scar:   {id:'scar',name:'SCAR-H',type:'rifle',slot:'primary',price:4200,dmg:31,rate:.13,auto:true,mag:20,res:80,spread:.014,ads:.0025,kick:.016,hs:2.6,speed:.93,snd:'ak',pitch:.9,vol:1.05,rel:'ak_reload',relRate:.95,adsFov:56,idx:15},
-  m249:   {id:'m249',name:'M249 LMG',type:'rifle',slot:'primary',price:5200,dmg:24,rate:.085,auto:true,mag:100,res:200,spread:.026,ads:.008,kick:.012,hs:2,speed:.84,snd:'ak',pitch:.85,vol:1.0,rel:'ak_reload',relRate:.6,adsFov:62,idx:16},
-  xm:     {id:'xm',name:'OTOMATİK POMPALI',type:'shotgun',slot:'primary',price:2000,dmg:11,pellets:7,rate:.32,auto:true,mag:7,res:35,spread:.06,ads:.045,kick:.05,hs:1.5,speed:.96,snd:'sg',pitch:1.1,vol:1,adsFov:62,idx:17},
-  scout:  {id:'scout',name:'SCOUT',type:'sniper',slot:'primary',price:2750,dmg:80,rate:1.0,auto:false,mag:10,res:30,spread:.02,ads:.0003,kick:.05,hs:3,speed:.96,scope:true,snd:'sn',pitch:1.2,vol:.9,rel:'sn_reload',relRate:1.2,adsFov:18,idx:18},
-  g3:     {id:'g3',name:'G3 DMR',type:'sniper',slot:'primary',price:5000,dmg:60,rate:.4,auto:false,mag:10,res:30,spread:.025,ads:.0004,kick:.06,hs:2.6,speed:.9,scope:true,snd:'sn',pitch:.95,vol:1,rel:'sn_reload',relRate:.9,adsFov:15,idx:19},
+  luger:  {id:'luger',name:'LUGER P08',type:'pistol',slot:'secondary',price:200,dmg:25,rate:.15,auto:false,mag:8,res:32,spread:.011,ads:.002,kick:.024,hs:3,speed:1.06,snd:'pi',pitch:1.05,vol:.95,rel:'pi_reload',relRate:1,adsFov:66},
+  makarov:{id:'makarov',name:'MAKAROV PM',type:'pistol',slot:'secondary',price:300,dmg:23,rate:.12,auto:false,mag:8,res:40,spread:.012,ads:.0022,kick:.02,hs:3,speed:1.06,snd:'pi',pitch:1.16,vol:.9,rel:'pi_reload',relRate:1.1,adsFov:66},
+  flare:  {id:'flare',name:'İŞARET TABANCASI',type:'pistol',slot:'secondary',price:650,dmg:95,rate:.9,auto:false,mag:1,res:10,spread:.008,ads:.0015,kick:.1,hs:2,speed:1.0,snd:'pi',pitch:.55,vol:1.2,rel:'pi_reload',relRate:.9,adsFov:66,flare:1},
+  grease: {id:'grease',name:'M3 GREASE GUN',type:'smg',slot:'primary',price:1250,dmg:19,rate:.13,auto:true,mag:30,res:120,spread:.02,ads:.005,kick:.011,hs:2,speed:1.02,snd:'ak',pitch:1.05,vol:.9,rel:'ak_reload',relRate:1.15,adsFov:62},
+  suomi:  {id:'suomi',name:'SUOMI KP/-31',type:'smg',slot:'primary',price:1650,dmg:14,rate:.068,auto:true,mag:50,res:150,spread:.022,ads:.005,kick:.008,hs:2,speed:1.0,snd:'ak',pitch:1.3,vol:.85,rel:'ak_reload',relRate:.95,adsFov:62},
+  shotgun:{id:'shotgun',name:'POMPALI TÜFEK',type:'shotgun',slot:'primary',price:1200,dmg:14,pellets:9,rate:1.07,auto:false,mag:6,res:30,spread:.055,ads:.04,kick:.06,hs:1.6,speed:.97,snd:'sg',pitch:1,vol:1,adsFov:62},
+  ak:     {id:'ak',name:'AK-47',type:'rifle',slot:'primary',price:2500,dmg:26,rate:.12,auto:true,mag:30,res:90,spread:.017,ads:.003,kick:.013,hs:2.6,speed:.95,snd:'ak',pitch:1,vol:1,rel:'ak_reload',relRate:1,adsFov:58},
+  m4:     {id:'m4',name:'M4A1',type:'rifle',slot:'primary',price:3100,dmg:22,rate:.105,auto:true,mag:30,res:90,spread:.015,ads:.003,kick:.009,hs:2.4,speed:.96,snd:'ak',pitch:1.1,vol:.95,rel:'ak_reload',relRate:1.04,adsFov:58},
+  sniper: {id:'sniper',name:'KESKİN NİŞANCI TÜFEĞİ',type:'sniper',slot:'primary',price:4750,dmg:118,rate:1.45,auto:false,mag:5,res:25,spread:.03,ads:.0003,kick:.08,hs:3,speed:.88,scope:true,snd:'sn',pitch:1,vol:1.05,rel:'sn_reload',relRate:1,adsFov:13},
 };
+for(const [id,f,name,hold,dmg,dmg2,rate,rate2,range,speed,price,cat] of MELEE_DEFS) WDEF[id]={id,name,type:'knife',slot:'knife',hold,dmg,dmg2,rate,rate2,range,speed,price,cat,model:f};
+for(const [id,f,name,short,cls,price,max,ex] of NADE_DEFS) WDEF[id]=Object.assign({id,name,short,type:'gren',slot:cls==='L'?'he':'flash',cls,price,max,speed:1,model:f},ex);
+const GUN_IDS=['luger','makarov','flare','grease','suomi','shotgun','ak','m4','sniper'];
+const NADE_IDS=NADE_DEFS.map(n=>n[0]), MELEE_IDS=MELEE_DEFS.map(m=>m[0]);
+const WIDX=['knife',...GUN_IDS,...NADE_IDS,...MELEE_IDS.filter(x=>x!=='knife')];
+WIDX.forEach((id,i)=>{ WDEF[id].idx=i; });
 const GS=['primary','secondary','tertiary'];
-const inv = {primary:'usp', secondary:null, tertiary:null, he:0, flash:0, ammo:{}, cur:'secondary', last:'secondary'};
+const inv = {primary:'luger', secondary:null, tertiary:null, melee:'knife', n:{}, lt:'he', tt:'flash', ammo:{}, cur:'secondary', last:'secondary'};
 const W = {next:0, held:false, rel:null, relH:null, swap:null, drawH:null, thr:null, atk:null, pump:null, kick:0, flashT:0, qt:null, side:0, side2:0, spray:0};
-const keyId = k => (k==='primary'||k==='secondary'||k==='tertiary')?inv[k] : k==='knife'?'knife' : k;
+const NADE_SLOT = k => k==='he'||k==='flash';
+const slotIds = k => NADE_IDS.filter(id=>WDEF[id].slot===k);
+const keyId = k => (k==='primary'||k==='secondary'||k==='tertiary')?inv[k] : k==='knife'?inv.melee : k==='he'?inv.lt : k==='flash'?inv.tt : k;
+const slotN = k => NADE_SLOT(k) ? (inv.n[keyId(k)]||0) : 0;
+const nadeTotal = () => NADE_IDS.reduce((s,id)=>s+(inv.n[id]||0),0);
+function nadeFix(k){ // if the selected type in the slot ran out, switch to another type that's still available
+  const cur=k==='he'?'lt':'tt'; if((inv.n[inv[cur]]||0)>0) return;
+  const nx=slotIds(k).find(id=>(inv.n[id]||0)>0); if(nx) inv[cur]=nx;
+}
+function nadeCycle(k){ // pressing the same slot again moves to the next type
+  const ids=slotIds(k).filter(id=>(inv.n[id]||0)>0); if(ids.length<2) return false;
+  const cur=k==='he'?'lt':'tt'; const i=ids.indexOf(inv[cur]); inv[cur]=ids[(i+1)%ids.length]; SND.click(); hbSig=''; return true;
+}
 const firstGun = () => GS.find(k=>inv[k])||'knife';
 const curId = () => keyId(inv.cur);
 const curDef = () => WDEF[curId()] || WDEF.knife;
@@ -1769,8 +1828,8 @@ function giveWeapon(id,slot){
   return slot;
 }
 function resetInventory(){
-  inv.primary=inv.secondary=inv.tertiary=null; inv.he=0; inv.flash=0; inv.ammo={};
-  giveWeapon('usp','primary');
+  inv.primary=inv.secondary=inv.tertiary=null; inv.n={}; inv.lt='he'; inv.tt='flash'; inv.ammo={};
+  giveWeapon('luger','primary');
   inv.cur='primary'; inv.last='primary';
   cancelAll(); W.swap = {from:inv.cur,to:inv.cur,t:0,dur:.5,flipped:true,quick:true};
 }
@@ -1816,190 +1875,210 @@ function handG(parent,x,y,z,left){
 }
 const HIDDEN = V3(-.2,-.42,.1);
 function finish(g,o){ g.userData=Object.assign({lhRest:o.lh.position.clone(),magRest:o.mag?o.mag.position.clone():null,hip:o.hip,ads:o.ads},o); g.visible=false; wScene.add(g); return g; }
-function vmRifle(ak){
-  const g=new THREE.Group();
-  bx(g,.08,.11,.42,0,0,-.05); bx(g,.05,.03,.4,0,.07,-.05,gm2); bx(g,.075,.085,.3,0,-.005,-.4,ak?wd:gm2);
-  cyl(g,.014,.24,0,.012,-.66); cyl(g,.022,.06,0,.012,-.8,gm2); bx(g,.06,.1,.22,0,-.02,.27,ak?wd:gm2,-.08);
-  bx(g,.045,.12,.06,0,-.12,.1,gm,.3); bx(g,.04,.03,.05,0,.095,-.05,gm2); bx(g,.03,.02,.006,0,.098,-.088,lensM);
-  const mag=bx(g,.05,.17,.08,0,-.13,-.06,ak?gm:gm2,ak?-.3:-.12);
-  bx(g,.03,.03,.1,0,.045,-.3,gm2);
-  // detay: ön/arka namlu, gaz borusu, dipçik pedi, tetik koruması
-  bx(g,.012,.04,.012,0,.04,-.82,gm); bx(g,.03,.03,.012,0,.075,.02,gm); bx(g,.012,.03,.012,.014,.075,.02,gm); bx(g,.012,.03,.012,-.014,.075,.02,gm);
-  bx(g,.065,.12,.02,0,-.02,.385,gm); bx(g,.02,.02,.1,0,-.075,-.02,gm2);
-  if(ak){ cyl(g,.01,.34,0,.045,-.5,gm2); bx(g,.07,.02,.3,0,.045,-.42,wd); bx(g,.02,.03,.02,0,-.04,-.67,gm); }
-  else { bx(g,.04,.03,.3,0,.085,-.2,gm2); bx(g,.035,.05,.03,0,.07,.02,gm); bx(g,.07,.04,.1,0,-.06,-.22,gm2); bx(g,.025,.035,.08,0,-.09,-.32,gm2); cyl(g,.026,.1,0,.012,-.9,gm); }
-  const rh=handG(g,.01,-.17,.12), lh=handG(g,-.005,-.075,-.4,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.012,-.86),ej:V3(.05,.03,-.12),kind:'mag',hip:[.2,-.19,-.42],ads:[0,-.15,-.3]});
+/* ============================== REAL WEAPON MODELS (GLB) ============================== */
+/* measurements: real meters, frame after rot (muzzle -Z, top +Y). bore=[x,y] barrel axis, muz=muzzle z, grip/fore=[z,y], sight=[y,z] */
+const GUNM={
+  ak:{f:'w_ak',keep:['Magazine'],bore:[-.0025,-.008],muz:-.316,grip:[.29,-.085],fore:[-.03,-.035],sight:[.040,.06],t:'rifle'},
+  m4:{f:'w_m4',keep:['Magazine'],bore:[-.0007,.0205],muz:-.536,grip:[.09,-.07],fore:[-.2,-.005],sight:[.082,.07],t:'rifle'},
+  grease:{f:'w_grease',keep:['Magazine'],bore:[0,.006],muz:-.338,grip:[.165,-.09],fore:[-.087,-.078],sight:[.058,.177],t:'smg'},
+  suomi:{f:'w_suomi',keep:['Magazine'],bore:[-.0043,.031],muz:-.449,grip:[.13,-.02],fore:[-.19,0],sight:[.072,.01],t:'smg'},
+  shotgun:{f:'w_shotgun',keep:['Fore_Stock'],pump:'Fore_Stock',bore:[-.0014,.029],muz:-.405,grip:[.46,-.042],fore:[-.055,-.03],sight:[.056,.42],t:'shotgun'},
+  sniper:{f:'w_sniper',rot:[-10.4,0,0],keep:['Magazine'],partOff:{Magazine:[0,.012,0]},bore:[-.004,.036],muz:-.523,grip:[.30,-.03],fore:[-.08,-.005],sight:[.074,.327],t:'sniper'},
+  luger:{f:'w_luger',rot:[0,180,0],keep:['Clip'],mag:'Clip',partOff:{Clip:[.03,0,-.068]},bore:[.028,.057],muz:-.174,grip:[0,-.005],sight:[.066,.06],t:'pistol'},
+  makarov:{f:'w_makarov',keep:['Magazine'],partOff:{Magazine:[0,.004,-.098]},bore:[.005,.05],muz:-.13,grip:[0,-.01],sight:[.062,.03],t:'pistol'},
+  flare:{f:'w_flare',nodeFix:{Barrel:{q:[0,0,0,1]}},bore:[0,.0335],muz:-.131,grip:[.075,-.015],sight:[.052,.03],t:'pistol'},
+};
+/* melee: rot = long axis +Y (head/blade up) */
+const MELM={m_crowbar:{rot:[-90,0,0]},m_spade:{rot:[-90,0,0]},m_kitchenknife:{rot:[0,0,90]},m_kunai:{rot:[0,0,-90]},m_machete:{rot:[0,0,90]},m_katana:{rot:[0,90,0]}};
+const NADEM={w_molotov:{rot:[-22,0,0]}};
+const MODEL_FILES=[...new Set([...Object.values(GUNM).map(g=>g.f),...MELEE_DEFS.map(m=>m[1]),...NADE_DEFS.map(n=>n[1])])];
+const MODELS={};
+function loadModels(onProg){
+  const L=new GLTFLoader(); let done=0;
+  return Promise.all(MODEL_FILES.map(f=>new Promise(res=>{
+    L.load(f+'.glb',g=>{ MODELS[f]=g.scene; g.scene.traverse(o=>{ if(o.isMesh&&o.material){ o.material.envMapIntensity=.9; } }); done++; onProg&&onProg(done,MODEL_FILES.length); res(); },
+      undefined,e=>{ console.warn('model yüklenemedi',f,e); done++; onProg&&onProg(done,MODEL_FILES.length); res(); });
+  })));
 }
-function vmSmg(){
-  const g=new THREE.Group();
-  bx(g,.07,.1,.34,0,0,-.04); bx(g,.05,.03,.32,0,.065,-.04,gm2); bx(g,.065,.075,.22,0,-.005,-.32,gm2);
-  cyl(g,.015,.2,0,.01,-.55); cyl(g,.026,.08,0,.01,-.68,gm2); bx(g,.05,.08,.2,0,-.02,.22,gm2,-.05);
-  bx(g,.045,.11,.06,0,-.11,.08,gm,.3); bx(g,.035,.03,.05,0,.09,-.04,gm2); bx(g,.026,.02,.006,0,.093,-.075,lensM);
-  const mag=bx(g,.045,.16,.07,0,-.12,-.1,gm2,.08);
-  bx(g,.03,.05,.1,0,-.06,-.34,gm); bx(g,.012,.03,.012,0,.055,-.62,gm); bx(g,.05,.02,.06,0,.085,.0,gm); bx(g,.065,.04,.02,0,-.0,.33,gm2); cyl(g,.03,.14,0,.01,-.75,gm);
-  const rh=handG(g,.01,-.16,.1), lh=handG(g,-.005,-.07,-.34,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.01,-.72),ej:V3(.05,.03,-.1),kind:'mag',hip:[.2,-.18,-.4],ads:[0,-.14,-.28]});
+/* GLB → flat group in the final frame. Named parts (magazine, pump) stay as separate meshes whose origin is their own center */
+function bakeModel(file,cfg){
+  const src=MODELS[file]; const out=new THREE.Group(); out.userData.parts={};
+  if(!src){ const m=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.3),gm); out.add(m); out.userData.box=new THREE.Box3().setFromObject(m); return out; }
+  const root=src.clone(true);
+  if(cfg.nodeFix) for(const n in cfg.nodeFix){ const o=root.getObjectByName(n); if(o&&cfg.nodeFix[n].q) o.quaternion.fromArray(cfg.nodeFix[n].q); }
+  root.updateMatrixWorld(true);
+  const R=new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...(cfg.rot||[0,0,0]).map(v=>v*Math.PI/180),'YXZ'));
+  const post=cfg.post||new THREE.Matrix4(), S=cfg.scale||1, O=cfg.origin||V3(), groups=new Map(), keep=new Set(cfg.keep||[]), parts={};
+  root.traverse(o=>{
+    if(!o.isMesh) return;
+    const g=o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.applyMatrix4(R);
+    const pf=cfg.partOff&&cfg.partOff[o.name]; if(pf) g.translate(pf[0],pf[1],pf[2]);
+    g.translate(-O.x,-O.y,-O.z); g.scale(S,S,S); g.applyMatrix4(post);
+    for(const a of Object.keys(g.attributes)) if(!['position','normal','uv'].includes(a)) g.deleteAttribute(a);
+    if(keep.has(o.name)){ parts[o.name]={g,m:o.material}; return; }
+    const k=o.material.uuid; if(!groups.has(k)) groups.set(k,{m:o.material,gs:[]}); groups.get(k).gs.push(g);
+  });
+  const box=new THREE.Box3();
+  for(const {m,gs} of groups.values()){
+    const g=gs.length>1?(mergeGeometries(gs,false)||gs[0]):gs[0];
+    const me=new THREE.Mesh(g,m); g.computeBoundingBox(); box.union(g.boundingBox); out.add(me);
+  }
+  for(const n in parts){
+    const {g,m}=parts[n]; g.computeBoundingBox(); box.union(g.boundingBox);
+    const c=g.boundingBox.getCenter(V3()); g.translate(-c.x,-c.y,-c.z);
+    const me=new THREE.Mesh(g,m); me.position.copy(c); me.name=n; out.add(me); out.userData.parts[n]=me;
+  }
+  out.userData.box=box; return out;
 }
-function vmUzi(){
-  const g=new THREE.Group();
-  bx(g,.06,.09,.3,0,0,-.02); bx(g,.05,.02,.28,0,.055,-.03,gm2); bx(g,.045,.05,.13,0,.01,-.23,gm2); cyl(g,.012,.07,0,.012,-.33);
-  bx(g,.01,.025,.012,0,.0775,-.16); bx(g,.03,.02,.012,0,.075,.08);
-  bx(g,.05,.14,.08,0,-.115,.03,gm,.1); bx(g,.01,.03,.08,0,-.06,-.07,gm);
-  const mag=bx(g,.04,.2,.06,0,-.14,.03,gm2,.1);
-  bx(g,.05,.06,.04,0,0,.15,gm2); bx(g,.012,.012,.2,0,.01,.25,gmL); bx(g,.04,.07,.012,0,.01,.35,gm2);
-  const rh=handG(g,.01,-.15,.06), lh=handG(g,-.005,-.02,-.22,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.012,-.37),ej:V3(.04,.03,-.05),kind:'mag',hip:[.2,-.18,-.4],ads:[0,-.125,-.26]});
+const VMK=1.4;
+const VM_BASE={rifle:[.21,-.36,-.30],smg:[.21,-.34,-.30],shotgun:[.21,-.35,-.27],sniper:[.21,-.37,-.30],pistol:[.175,-.25,-.24]};
+function vmGunGLB(id){
+  const c=GUNM[id], O=V3(c.bore[0],c.grip[1],c.grip[0]), P=(x,y,z)=>V3((x-O.x)*VMK,(y-O.y)*VMK,(z-O.z)*VMK);
+  const g=new THREE.Group(), m=bakeModel(c.f,{rot:c.rot,nodeFix:c.nodeFix,keep:c.keep,partOff:c.partOff,origin:O,scale:VMK});
+  g.add(m); m.traverse(o=>{ if(o.isMesh){ o.frustumCulled=false; } });
+  const pistol=c.t==='pistol';
+  const rh=handG(g,0,-.04,.03);
+  const lh=pistol?handG(g,0,-.42,.1,true):(()=>{ const f=P(0,c.fore[1],c.fore[0]); return handG(g,-.005,f.y-.035,f.z,true); })();
+  if(pistol) lh.position.copy(HIDDEN);
+  const magName=c.mag||'Magazine', mp=m.userData.parts[magName];
+  let mag=null; if(mp){ m.remove(mp); g.add(mp); mag=mp; }
+  let pump=null, shell=null;
+  if(c.pump){ const pp=m.userData.parts[c.pump]; if(pp){ m.remove(pp); g.add(pp); pump=pp; } }
+  const muz=P(c.bore[0],c.bore[1],c.muz), s=P(c.bore[0],c.sight[0],c.sight[1]);
+  const base=VM_BASE[c.t], hip=[base[0]-rh.position.x,base[1]-rh.position.y,base[2]-rh.position.z];
+  const ads=[-s.x,-s.y,(pistol?-.45:-.22)-s.z];
+  const o={mag,lh,rh,muz,ej:V3(.05,P(0,c.bore[1],0).y+.01,-.15),kind:pistol?'pistol':'mag',hip,ads};
+  if(id==='shotgun'){
+    o.kind='shell'; o.pump=pump; shell=bx(g,.03,.03,.07,0,0,0,shellRedM); shell.visible=false; lh.add(shell); shell.position.set(0,.04,-.05); o.shell=shell;
+    o.pumpZ=pump?pump.position.z:-.42; o.lhZ=lh.position.z; o.lhY=lh.position.y; o.port=P(c.bore[0],-.035,.30);
+  }
+  return finish(g,o);
 }
-function vmPistol(big){
-  const g=new THREE.Group(), s=big?1.2:1;
-  bx(g,.04*s,.035,.23*s,0,.0,-.04*s,gm);                 // çerçeve
-  bx(g,.043*s,.034*s,.27*s,0,.035,-.05*s,big?gmL:gm2);   // sürgü
-  cyl(g,.011*s,.05,0,.036,-.185*s-.02,gm);                 // namlu ucu
-  bx(g,.04*s,.115*s,.065*s,0,-.07,.05,gm,.18);           // kabza
-  bx(g,.01,.03,.06,0,-.028,-.03,gm);                     // tetik koruması
-  bx(g,.008,.01,.012,0,.035+.017*s+.005,-.17*s,gm2);                // arpacık (küçük)
-  bx(g,.024,.01,.012,0,.035+.017*s+.005,.06,gm2);                  // arka gez
-  if(big) bx(g,.018,.008,.17*s,0,.035+.017*s+.004,-.05*s,gm2);      // Deagle üst ray
-  const mag=bx(g,.036*s,.11*s,.06*s,0,-.07,.052,gm2,.18);
-  const rh=handG(g,.005,-.1,.1), lh=handG(g,0,-.42,.1,true); lh.position.copy(HIDDEN);
-  return finish(g,{mag,lh,rh,muz:V3(0,.036,-.23*s-.03),ej:V3(.03,.05,-.04),kind:'pistol',hip:[.17,-.15,-.34],ads:[0,-.118,-.26]});
+/* melee: holding poses. hold: knife | one | two | spear */
+const MEL_HOLD={knife:{r:[-.32,0,.06],hip:[.2,-.2,-.38],k:1.05},one:{r:[-.62,.1,.32],hip:[.24,-.26,-.42],k:1.0},two:{r:[-.62,.18,.42],hip:[.22,-.3,-.46],k:.9,lh:.3},spear:{r:[-1.42,.05,.08],hip:[.16,-.2,-.25],k:.9,lh:.45}};
+function meleeModel(id,k){
+  const d=WDEF[id], c=MELM[d.model]||{};
+  const raw=bakeModel(d.model,{rot:c.rot}); const b=raw.userData.box;
+  // handle: centroid of the lowest 10cm → grip
+  let sx=0,sz=0,n=0; const lim=b.min.y+.1;
+  raw.traverse(o=>{ if(o.isMesh){ const p=o.geometry.attributes.position, op=o.position; for(let i=0;i<p.count;i++){ const y=p.getY(i)+op.y; if(y<lim){ sx+=p.getX(i)+op.x; sz+=p.getZ(i)+op.z; n++; } } } });
+  const gy=d.hold==='knife'?b.min.y+Math.min(.055,(b.max.y-b.min.y)*.2):b.min.y+.075;
+  const O=V3(n?sx/n:0,gy,n?sz/n:0);
+  const m=bakeModel(d.model,{rot:c.rot,origin:O,scale:k}); m.userData.len=(b.max.y-gy)*k;
+  return m;
 }
-function vmShotgun(){
-  const g=new THREE.Group();
-  bx(g,.08,.1,.36,0,0,0); cyl(g,.02,.75,0,.03,-.5); cyl(g,.018,.62,0,-.03,-.46,gm2);
-  bx(g,.06,.11,.32,0,-.03,.3,wd,-.06); bx(g,.03,.03,.03,0,.062,-.86,gm2); bx(g,.04,.12,.06,0,-.1,.05,gm,.3);
-  const pump=bx(g,.09,.07,.2,0,-.04,-.42,wd);
-  for(let i=0;i<5;i++) bx(g,.092,.074,.008,0,-.04,-.5+i*.04,gm2);
-  cyl(g,.024,.03,0,-.03,-.8,gm); bx(g,.065,.025,.1,0,.058,.0,gm2); bx(g,.065,.02,.02,0,-.02,.46,gm);
-  const shell=bx(g,.03,.03,.07,0,0,0,shellRedM); shell.visible=false;
-  const rh=handG(g,.01,-.15,.14), lh=handG(g,0,-.09,-.42,true); lh.add(shell); shell.position.set(0,.04,-.05);
-  return finish(g,{lh,rh,pump,shell,muz:V3(0,.03,-.9),ej:V3(.06,.03,0),kind:'shell',hip:[.2,-.2,-.4],ads:[0,-.095,-.3]});
+function vmMelee(id){
+  const d=WDEF[id], H=MEL_HOLD[d.hold], g=new THREE.Group(), kg=new THREE.Group(); g.add(kg); kg.rotation.set(...H.r);
+  const m=meleeModel(id,H.k); kg.add(m); m.traverse(o=>{ if(o.isMesh) o.frustumCulled=false; });
+  const rh=handG(g,0,-.01,.03), lh=handG(g,0,-.4,.1,true);
+  if(H.lh){ kg.updateMatrix(); const p=V3(0,H.lh*H.k,0).applyMatrix4(kg.matrix); lh.position.set(p.x-.01,p.y-.02,p.z); }
+  else lh.position.copy(HIDDEN);
+  const tip=V3(0,m.userData.len,0).applyEuler(kg.rotation);
+  return finish(g,{lh,rh,muz:tip,kind:'knife',hip:H.hip,ads:H.hip,hold:d.hold});
 }
-function vmSniper(){
-  const g=new THREE.Group();
-  bx(g,.07,.1,.5,0,0,-.05); cyl(g,.016,.95,0,.015,-.75); cyl(g,.024,.08,0,.015,-1.25,gm2);
-  cyl(g,.036,.34,0,.095,-.1,gm2); cyl(g,.045,.06,0,.095,-.28,gm2); cyl(g,.04,.05,0,.095,.08,gm2);
-  bx(g,.06,.12,.3,0,-.02,.33,wd,-.05); bx(g,.045,.12,.06,0,-.12,.1,gm,.3); bx(g,.03,.03,.1,.06,.03,.0,gm2);
-  const mag=bx(g,.05,.12,.07,0,-.1,-.08,gm2);
-  cyl(g,.03,.07,0,.015,-1.3,gm);
-  const rh=handG(g,.01,-.17,.12), lh=handG(g,-.005,-.075,-.35,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.015,-1.34),ej:V3(.05,.05,-.05),kind:'mag',hip:[.2,-.2,-.42],ads:[0,-.12,-.34]});
-}
-/* klasik savaş bıçağı: bıçak yukarı bakar (dik tutuş). place(w,h,d,x,y,z,malzeme,rotZ) */
-function knifeBuild(place){
-  place(.034,.125,.032,0,0,0,gm);                                    // kabza
-  for(const y of [-.04,0,.04]) place(.038,.011,.036,0,y,0,gm2);        // halkalar
-  place(.044,.022,.04,0,-.072,0,gmL);                                  // kabza başı
-  place(.082,.014,.034,0,.07,0,gm2);                                   // siper
-  place(.046,.16,.008,0,.157,0,gmL);                                   // bıçak gövdesi
-  place(.0325,.0325,.008,0,.237,0,gmL,Math.PI/4);                      // sivri uç (eşkenar)
-  place(.009,.16,.012,.0215,.157,0,gm2);                               // sırt
-  place(.007,.12,.0095,.002,.15,0,gm2);                                // kan oluğu
-  place(.004,.16,.0095,-.0215,.157,0,gmL);                             // keskin kenar parlaması
-}
-function vmKnife(){
-  const g=new THREE.Group(), kg=new THREE.Group(); g.add(kg); kg.rotation.set(-.32,0,.06);
-  knifeBuild((w,h,d,x,y,z,m,rz)=>bx(kg,w,h,d,x,y,z,m,0,0,rz||0));
-  const rh=handG(g,0,0,.03), lh=handG(g,0,-.4,.1,true); lh.position.copy(HIDDEN);
-  return finish(g,{lh,rh,muz:V3(0,.2,-.1),kind:'knife',hip:[.2,-.2,-.38],ads:[.2,-.2,-.38]});
-}
-function vmGren(mat,flash){
-  const g=new THREE.Group();
-  const body=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),mat); body.scale.set(1,1.15,1); g.add(body);
-  cyl(g,.016,.03,0,.07,0,gm2).rotation.x=0; bx(g,.012,.05,.03,.02,.075,0,gm2); bx(g,.006,.04,.006,.035,.06,0,gmL);
-  if(flash){ bx(g,.104,.02,.104,0,0,0,gm2); }
-  const lever=bx(g,.01,.06,.012,.025,.045,0,gmL);
+function vmNade(id){
+  const d=WDEF[id], g=new THREE.Group(), body=new THREE.Group(); g.add(body);
+  const raw=bakeModel(d.model,{rot:(NADEM[d.model]||{}).rot}), b=raw.userData.box, c=b.getCenter(V3()), sz=b.getSize(V3());
+  const k=d.place?(.17/Math.max(sz.x,sz.y,sz.z)):Math.min(1.3,.19/Math.max(sz.x,sz.y,sz.z));
+  const m=bakeModel(d.model,{rot:(NADEM[d.model]||{}).rot,origin:c,scale:k}); body.add(m); m.traverse(o=>{ if(o.isMesh) o.frustumCulled=false; });
+  if(d.place) body.rotation.set(-.3,.4,0);
+  const lever=new THREE.Group(); g.add(lever);
   const rh=handG(g,0,-.07,.04), lh=handG(g,0,-.4,.1,true); lh.position.copy(HIDDEN); rh.rotation.x=-.5;
   return finish(g,{body,lever,lh,rh,muz:V3(0,0,-.1),kind:'gren',hip:[.17,-.15,-.34],ads:[.17,-.15,-.34]});
 }
-/* yeni silahlar: mevcut, sağlam modellerin renk/ek parça varyantları (ek parçalar gövdeye değerek eklenir: havada uçan parça yok) */
-const mkM=(c,m=.5,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
-function tintG(g,map){ for(const o of g.children){ if(o.material&&map.has(o.material)) o.material=map.get(o.material); if(o.children&&o.children.length) tintG(o,map); } return g; }
-function vmVar(g,pairs,extra){ const mp=new Map(pairs); tintG(g,mp); if(extra) extra(g); return g; }
-function vmGlock(){
-  const g=new THREE.Group(), bk=mkM(0x15181c), gr=mkM(0x2a2d31,.3,.7);
-  bx(g,.04,.04,.22,0,.035,-.05,bk); bx(g,.038,.03,.2,0,.002,-.04,gr); bx(g,.03,.012,.07,0,-.02,-.11,gr); bx(g,.01,.03,.07,0,-.028,-.03,bk);
-  bx(g,.04,.115,.06,0,-.07,.05,gr,.18); for(let i=0;i<3;i++) bx(g,.042,.03,.006,0,.036,.03+i*.012,gr);
-  bx(g,.008,.01,.012,0,.059,-.15,bk); bx(g,.022,.01,.012,0,.059,.05,bk); cyl(g,.01,.04,0,.035,-.17,bk);
-  const mag=bx(g,.034,.15,.055,0,-.09,.052,bk,.18);
-  const rh=handG(g,.005,-.1,.1), lh=handG(g,0,-.42,.1,true); lh.position.copy(HIDDEN);
-  return finish(g,{mag,lh,rh,muz:V3(0,.036,-.2),ej:V3(.03,.05,-.04),kind:'pistol',hip:[.17,-.15,-.34],ads:[0,-.11,-.26]});
+const VM={};
+function buildVMs(){
+  for(const id of GUN_IDS) VM[id]=vmGunGLB(id);
+  for(const id of MELEE_IDS) VM[id]=vmMelee(id);
+  for(const id of NADE_IDS) VM[id]=vmNade(id);
 }
-function vmRevolver(){
-  const g=new THREE.Group(), st=mkM(0x9aa0a8,.9,.25), wk=mkM(0x6b3f1f,.1,.7);
-  bx(g,.034,.07,.13,0,0,.02,st); cyl(g,.034,.09,0,.008,-.07,st); cyl(g,.011,.3,0,.028,-.21,st); cyl(g,.009,.26,0,0,-.2,st);
-  bx(g,.02,.02,.02,0,.045,.07,st); bx(g,.008,.018,.012,0,.047,-.34,st); bx(g,.012,.035,.025,0,.04,.09,st,-.5);
-  bx(g,.04,.12,.07,0,-.08,.075,wk,.28); bx(g,.008,.03,.012,0,-.045,0,st);
-  const rh=handG(g,.005,-.11,.12), lh=handG(g,0,-.42,.1,true); lh.position.copy(HIDDEN);
-  return finish(g,{lh,rh,muz:V3(0,.028,-.37),ej:V3(.03,.03,0),kind:'pistol',hip:[.17,-.15,-.34],ads:[0,-.105,-.26]});
+/* third person: muzzle +Z, origin at the grip (right hand) */
+const TP_CACHE={};
+const ROT_Y180=new THREE.Matrix4().makeRotationY(Math.PI);
+function tpTemplate(id){
+  if(TP_CACHE[id]) return TP_CACHE[id];
+  const d=WDEF[id]; let g;
+  if(GUNM[id]){
+    const c=GUNM[id], O=V3(c.bore[0],c.grip[1],c.grip[0]);
+    g=bakeModel(c.f,{rot:c.rot,nodeFix:c.nodeFix,partOff:c.partOff,origin:O,scale:1,post:ROT_Y180});
+    g.userData.len=(c.grip[0]-c.muz); g.userData.my=c.bore[1]-c.grip[1]; g.userData.fg=c.t==='pistol'?0:(c.grip[0]-c.fore[0]);
+  } else if(d.type==='knife'){ g=meleeModel(id,1); g.userData.fg=-1; }
+  else { const raw=bakeModel(d.model,{rot:(NADEM[d.model]||{}).rot}); const c=raw.userData.box.getCenter(V3()); g=bakeModel(d.model,{rot:(NADEM[d.model]||{}).rot,origin:c,scale:1}); g.userData.len=.1; g.userData.fg=-1; }
+  g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; } });
+  return TP_CACHE[id]=g;
 }
-function vmP90(){
-  const g=new THREE.Group(), wt=mkM(0xd5d8dc,.3,.5), bk=mkM(0x2a2d31), tp=mkM(0x3a3f46,.2,.4);
-  bx(g,.07,.11,.38,0,0,-.02,wt); bx(g,.055,.03,.34,0,.07,-.04,tp); bx(g,.06,.1,.12,0,-.01,.2,wt); bx(g,.065,.11,.015,0,-.01,.265,bk);
-  cyl(g,.012,.18,0,.012,-.29,bk); cyl(g,.02,.05,0,.012,-.4,bk);
-  bx(g,.04,.1,.05,0,-.1,0,bk,.15); bx(g,.05,.07,.1,0,-.085,-.13,wt); bx(g,.03,.03,.1,0,.1,0,bk);
-  const rh=handG(g,.01,-.16,0), lh=handG(g,-.005,-.1,-.13,true);
-  return finish(g,{lh,rh,muz:V3(0,.012,-.42),ej:V3(.04,.03,-.05),kind:'mag',hip:[.2,-.18,-.4],ads:[0,-.15,-.28]});
+function avGun(idx){ const id=WIDX[idx]; const t=tpTemplate(id); const g=t.clone(); g.userData=Object.assign({},t.userData); return g; }
+/* the thrown/placed explosive object (in the world) */
+function nadeWorldMesh(kind){
+  const d=WDEF[kind]||WDEF.he, t=tpTemplate(kind), g=t.clone(); g.traverse(o=>{ if(o.isMesh) o.castShadow=true; });
+  return g;
 }
-function vmFamas(){
-  const g=new THREE.Group(), bl=mkM(0x4a5a6a,.4,.5), dk=mkM(0x2a323a);
-  bx(g,.075,.11,.5,0,0,0,bl); bx(g,.04,.05,.38,0,.08,0,bl); bx(g,.012,.03,.012,0,.11,-.2,dk); bx(g,.03,.02,.012,0,.115,.1,dk);
-  cyl(g,.014,.22,0,.015,-.36,dk); cyl(g,.02,.06,0,.015,-.5,dk); bx(g,.07,.07,.14,0,-.01,-.3,bl);
-  bx(g,.04,.1,.05,0,-.09,-.1,dk,.2); const mag=bx(g,.05,.15,.08,0,-.115,.12,dk,-.08);
-  bx(g,.06,.1,.09,0,0,.29,bl); bx(g,.065,.11,.012,0,0,.337,dk);
-  const rh=handG(g,.01,-.16,.1), lh=handG(g,-.005,-.07,-.28,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.015,-.53),ej:V3(.05,.03,-.05),kind:'mag',hip:[.2,-.19,-.42],ads:[0,-.165,-.3]});
+/* ---------- smoke clouds ---------- */
+const SMOKES=[];
+let smokeTex=null;
+function getSmokeTex(){
+  if(smokeTex) return smokeTex;
+  smokeTex=canvasTex(128,128,(c,w,h)=>{ const gr=c.createRadialGradient(64,64,4,64,64,62); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.5,'rgba(255,255,255,.65)'); gr.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=gr; c.fillRect(0,0,w,h);
+    for(let i=0;i<60;i++){ c.fillStyle=`rgba(255,255,255,${rand(.02,.08)})`; c.beginPath(); c.arc(rand(20,108),rand(20,108),rand(6,20),0,7); c.fill(); } });
+  return smokeTex;
 }
-function vmScar(){
-  const g=new THREE.Group(), tn=mkM(0xb59d6e,.4,.55), bk=mkM(0x3a3428,.5,.5);
-  bx(g,.085,.12,.46,0,0,0,tn); bx(g,.05,.018,.58,0,.07,-.06,bk); bx(g,.085,.09,.3,0,-.005,-.38,tn);
-  cyl(g,.015,.16,0,.012,-.6,bk); cyl(g,.026,.07,0,.012,-.71,bk);
-  bx(g,.05,.1,.28,0,-.01,.37,tn); bx(g,.045,.03,.14,0,.05,.32,tn); bx(g,.055,.12,.015,0,-.01,.515,bk);
-  bx(g,.045,.12,.06,0,-.11,.12,bk,.3); const mag=bx(g,.055,.19,.085,0,-.15,-.04,bk,-.05);
-  bx(g,.012,.03,.012,0,.055,-.5,bk); bx(g,.03,.025,.014,0,.0925,.2,bk);
-  const rh=handG(g,.01,-.17,.14), lh=handG(g,-.005,-.08,-.4,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.012,-.76),ej:V3(.05,.03,-.1),kind:'mag',hip:[.2,-.2,-.44],ads:[0,-.155,-.32]});
+function spawnSmoke(p){
+  const s={p:p.clone(),t:0,life:17,r:4.6,parts:[]};
+  for(let i=0;i<26;i++){
+    const mat=new THREE.SpriteMaterial({map:getSmokeTex(),color:new THREE.Color().setHSL(0,0,rand(.72,.86)),transparent:true,opacity:0,depthWrite:false});
+    const sp=new THREE.Sprite(mat); const a=rand(0,6.28), r=Math.sqrt(Math.random())*3.4;
+    sp.userData={o:V3(Math.cos(a)*r,rand(.3,2.6),Math.sin(a)*r),sz:rand(3.2,4.6),ph:rand(0,6)};
+    sp.position.copy(s.p).add(sp.userData.o); sp.scale.setScalar(.5); scene.add(sp); s.parts.push(sp);
+  }
+  SMOKES.push(s); SND.whoosh&&SND.whoosh();
 }
-function vmM249(){
-  const g=new THREE.Group(), gn=mkM(0x2f3a2a,.3,.6), bk=mkM(0x1c211a), bm=mkM(0x3a4630,.4,.5);
-  bx(g,.09,.12,.5,0,0,0,gn); bx(g,.1,.04,.24,0,.08,0,bk); const mag=bx(g,.11,.13,.17,0,-.12,-.02,bm);
-  cyl(g,.016,.5,0,.015,-.5,bk); bx(g,.05,.04,.3,0,.04,-.42,bk); cyl(g,.026,.08,0,.015,-.785,bk);
-  bx(g,.06,.11,.3,0,-.02,.4,gn); bx(g,.065,.12,.015,0,-.02,.555,bk); bx(g,.045,.12,.06,0,-.11,.14,bk,.3);
-  const rh=handG(g,.01,-.17,.14), lh=handG(g,-.005,-.09,-.38,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.015,-.84),ej:V3(.05,.03,-.1),kind:'mag',hip:[.2,-.2,-.44],ads:[0,-.15,-.32]});
+function updateSmokes(dt){
+  for(let i=SMOKES.length-1;i>=0;i--){
+    const s=SMOKES[i]; s.t+=dt;
+    const grow=Math.min(1,s.t/2.2), fade=s.t>s.life-3?Math.max(0,(s.life-s.t)/3):1;
+    for(const sp of s.parts){ const u=sp.userData; sp.scale.setScalar(u.sz*(.35+.65*grow)); sp.material.opacity=.92*grow*fade; sp.position.set(s.p.x+u.o.x*(.4+.6*grow)+Math.sin(s.t*.3+u.ph)*.25,s.p.y+u.o.y+s.t*.02,s.p.z+u.o.z*(.4+.6*grow)+Math.cos(s.t*.27+u.ph)*.25); }
+    s.r=4.6*grow*Math.max(.2,fade);
+    if(s.t>=s.life){ for(const sp of s.parts){ scene.remove(sp); sp.material.dispose(); } SMOKES.splice(i,1); }
+  }
 }
-function vmXm(){
-  const g=new THREE.Group(), bk=mkM(0x23272d,.5,.5), gr=mkM(0x2e3238,.3,.6);
-  bx(g,.08,.1,.36,0,0,0,bk); cyl(g,.022,.5,0,.03,-.4,bk); cyl(g,.018,.42,0,-.03,-.36,gr);
-  for(const z of [-.3,-.4,-.5,-.6]) cyl(g,.03,.012,0,.03,z,gr);
-  bx(g,.05,.025,.4,0,.062,-.02,gr); bx(g,.04,.09,.3,0,-.01,.33,gr); bx(g,.05,.1,.014,0,-.01,.487,bk); bx(g,.04,.12,.06,0,-.1,.05,bk,.3);
-  cyl(g,.024,.03,0,.03,-.66,bk);
-  const pump=bx(g,.09,.07,.2,0,-.04,-.42,gr), shell=bx(g,.03,.03,.07,0,0,0,shellRedM); shell.visible=false;
-  const rh=handG(g,.01,-.15,.14), lh=handG(g,0,-.09,-.42,true); lh.add(shell); shell.position.set(0,.04,-.05);
-  return finish(g,{lh,rh,pump,shell,muz:V3(0,.03,-.7),ej:V3(.06,.03,0),kind:'shell',hip:[.2,-.2,-.4],ads:[0,-.11,-.3]});
+function clearSmokes(){ for(const s of SMOKES) for(const sp of s.parts){ scene.remove(sp); sp.material.dispose(); } SMOKES.length=0; }
+/* does the segment pass through smoke? (blocks bot vision) */
+function smokeBlock(a,b){
+  for(const s of SMOKES){ if(s.r<1) continue;
+    const c=V3(s.p.x,s.p.y+1.3,s.p.z), ab=b.clone().sub(a), t=clamp(c.clone().sub(a).dot(ab)/Math.max(ab.lengthSq(),1e-6),0,1);
+    if(a.clone().addScaledVector(ab,t).distanceTo(c)<s.r*.85) return true; }
+  return false;
 }
-function vmScout(){
-  const g=new THREE.Group(), wk=mkM(0x6b5238,.1,.7);
-  bx(g,.06,.09,.46,0,0,-.05); cyl(g,.013,.7,0,.012,-.63); cyl(g,.02,.04,0,.012,-1.0,gm2);
-  cyl(g,.022,.2,0,.085,-.08,gm2); bx(g,.02,.03,.02,0,.06,0,gm2); bx(g,.02,.03,.02,0,.06,-.16,gm2);
-  bx(g,.04,.012,.012,.04,.025,.08,gm2); bx(g,.02,.02,.02,.062,.025,.08,gmL);
-  bx(g,.055,.11,.34,0,-.03,.32,wk,-.05); bx(g,.05,.05,.3,0,-.045,-.35,wk); bx(g,.04,.1,.06,0,-.085,.1,wk,.3);
-  const mag=bx(g,.045,.1,.07,0,-.09,-.06,gm2);
-  const rh=handG(g,.01,-.16,.12), lh=handG(g,-.005,-.08,-.38,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.012,-1.04),ej:V3(.05,.05,-.05),kind:'mag',hip:[.2,-.2,-.42],ads:[0,-.11,-.34]});
+/* ---------- molotov fire ---------- */
+const FIRES=[];
+function spawnFire(p,by){
+  const f={p:p.clone(),by,t:0,life:7,r:3.1,acc:0,em:0,light:new THREE.PointLight(0xff7a2a,0,12,1.6)};
+  f.light.position.copy(p).add(V3(0,1,0)); scene.add(f.light); FIRES.push(f);
+  SND.boom&&SND.boom(p);
+  for(let i=0;i<10;i++) puff(p.clone().add(V3(rand(-1,1),rand(0,.6),rand(-1,1))),V3(rand(-2,2),rand(1,3),rand(-2,2)),rand(.4,.7),rand(1,1.8),rand(1.5,2.5),0xff8a30,.85,true);
 }
-function vmG3(){
-  const g=new THREE.Group(), bk=mkM(0x23272d,.5,.5), tn=mkM(0xb59d6e,.4,.55);
-  bx(g,.075,.11,.5,0,0,0,bk); bx(g,.08,.085,.36,0,-.005,-.43,bk); cyl(g,.014,.4,0,.015,-.8,bk); cyl(g,.022,.07,0,.015,-1.03,bk);
-  cyl(g,.03,.28,0,.1,-.05,gm2); cyl(g,.04,.06,0,.1,-.22,gm2); cyl(g,.035,.05,0,.1,.1,gm2); bx(g,.03,.04,.04,0,.07,-.1,gm2); bx(g,.03,.04,.04,0,.07,0,gm2);
-  bx(g,.05,.1,.3,0,-.02,.4,tn); bx(g,.045,.04,.16,0,.045,.38,tn); bx(g,.045,.12,.06,0,-.11,.12,bk,.3);
-  const mag=bx(g,.05,.17,.07,0,-.135,-.03,bk,.05);
-  const rh=handG(g,.01,-.17,.14), lh=handG(g,-.005,-.07,-.42,true);
-  return finish(g,{mag,lh,rh,muz:V3(0,.015,-1.07),ej:V3(.05,.03,-.1),kind:'mag',hip:[.2,-.2,-.44],ads:[0,-.13,-.34]});
+function updateFires(dt){
+  for(let i=FIRES.length-1;i>=0;i--){
+    const f=FIRES[i]; f.t+=dt; f.em+=dt;
+    const k=f.t>f.life-1.2?Math.max(0,(f.life-f.t)/1.2):1;
+    while(f.em>.022){ f.em-=.022; const a=rand(0,6.28), r=Math.sqrt(Math.random())*f.r;
+      puff(V3(f.p.x+Math.cos(a)*r,f.p.y+.1,f.p.z+Math.sin(a)*r),V3(rand(-.2,.2),rand(1.4,2.6),rand(-.2,.2)),rand(.35,.65),rand(.8,1.4)*k,rand(.8,1.5),Math.random()<.5?0xff7a20:0xffb040,.8*k,true);
+      if(Math.random()<.15) puff(V3(f.p.x+Math.cos(a)*r,f.p.y+1.2,f.p.z+Math.sin(a)*r),V3(rand(-.3,.3),rand(1,2),rand(-.3,.3)),rand(1.2,2),rand(1,1.6),rand(2,3),0x2a2624,.35*k,false); }
+    f.light.intensity=(28+Math.sin(f.t*23)*6+Math.sin(f.t*37)*4)*k;
+    // damage: each client applies it to itself; bots are handled by the local client
+    f.acc+=dt;
+    if(f.acc>=.25){ f.acc-=.25; const dmg=9;
+      if(player.alive){ const pb=player.body.position, dx=pb.x-f.p.x, dz=pb.z-f.p.z;
+        if(Math.hypot(dx,dz)<f.r&&Math.abs(pb.y-.9-f.p.y)<1.6&&(f.by===MY_ID||!sameTeam(teamOf(f.by),player.team))) damagePlayer(dmg*(f.by===MY_ID?.5:1),f.by,WDEF.molotov.idx,false,f.p); }
+      if(CFG.training) for(const a of Array.from(actors.values())){ if(!a.isBot||!a.alive) continue; const c=a.body.position;
+        if(Math.hypot(c.x-f.p.x,c.z-f.p.z)<f.r&&Math.abs(c.y-1-f.p.y)<1.6&&(!sameTeam(a.team,teamOf(f.by))||f.by===a.id)) botDamage(a,dmg,false,f.by,WDEF.molotov.idx); }
+    }
+    if(f.t>=f.life){ scene.remove(f.light); FIRES.splice(i,1); }
+  }
 }
-const VM2={glock:vmGlock,revolver:vmRevolver,uzi:()=>vmVar(vmUzi(),[[gm2,mkM(0x2e3238)],[gm,mkM(0x14171a)]]),p90:vmP90,famas:vmFamas,scar:vmScar,m249:vmM249,xm:vmXm,scout:vmScout,g3:vmG3};
-const VM = {knife:vmKnife(), usp:vmPistol(false), deagle:vmPistol(true), mp5:vmSmg(), ak:vmRifle(true), m4:vmRifle(false), shotgun:vmShotgun(), awp:vmSniper(), he:vmGren(gOlive,false), flash:vmGren(gGrey,true), ...Object.fromEntries(Object.entries(VM2).map(([k,f])=>[k,f()]))};
+function clearFires(){ for(const f of FIRES) scene.remove(f.light); FIRES.length=0; }
+function inFire(x,z){ for(const f of FIRES) if(Math.hypot(x-f.p.x,z-f.p.z)<f.r+.6) return true; return false; }
+
 const flashMat = new THREE.MeshBasicMaterial({map:flashTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const flashMesh = new THREE.Mesh(new THREE.PlaneGeometry(.4,.4),flashMat); flashMesh.visible=false; wScene.add(flashMesh);
 const flashL = new THREE.PointLight(0xffb060,0,3,1.5); wScene.add(flashL);
@@ -2009,7 +2088,7 @@ function resetParts(vm){
   const u=vm.userData;
   u.lh.position.copy(u.lhRest); u.lh.rotation.set(0,0,0);
   if(u.mag){ u.mag.position.copy(u.magRest); u.mag.visible=true; }
-  if(u.pump){ u.pump.position.z=-.42; u.shell.visible=false; }
+  if(u.pump){ u.pump.position.z=u.pumpZ; u.shell.visible=false; }
   if(u.lever){ u.lever.rotation.set(0,0,0); u.lever.position.set(.025,.045,0); u.body.visible=true; u.lever.visible=true; u.rh.visible=true; }
   if(u.rh) u.rh.position.y = u.kind==='gren'?-.07:u.rh.position.y;
 }
@@ -2037,7 +2116,7 @@ function shellPose(vm,r,out){
   const u=vm.userData;
   if(r.phase==='load'){
     const c=((r.t%.5)/.5);
-    const low=V3(0,-.3,-.25), port=V3(0,-.13,.04), rest=u.lhRest;
+    const port=u.port||V3(0,-.13,.04), low=port.clone().add(V3(0,-.17,-.29)), rest=u.lhRest;
     let p;
     if(r.t<.12) p=rest.clone().lerp(low,sm(0,.12,r.t));
     else if(c<.25) p=low.clone().lerp(low,1);
@@ -2049,13 +2128,13 @@ function shellPose(vm,r,out){
   } else {
     const k=r.pt/CLIP_DUR.sg_pump, back=sm(0,.4,k)-sm(.5,.9,k);
     const tl=1-sm(0,.2,k); out.rz+=-.5*tl; out.rx+=.2*tl;
-    u.pump.position.z=-.42+.13*back; u.lh.position.z=-.42+.13*back; u.lh.position.y=lerp(-.3,-.09,sm(0,.25,k));
+    u.pump.position.z=u.pumpZ+.13*back; u.lh.position.z=u.lhZ+.13*back; u.lh.position.y=lerp(-.3,u.lhY,sm(0,.25,k));
     u.lh.position.x=0;
   }
 }
 function pumpPose(vm,k,out){ // atıştan sonra pompalama
   const u=vm.userData, back=sm(.26,.40,k)-sm(.66,.80,k);
-  u.pump.position.z=-.42+.13*back; u.lh.position.z=-.42+.13*back;
+  u.pump.position.z=u.pumpZ+.13*back; u.lh.position.z=u.lhZ+.13*back;
   const t=sm(.22,.34,k)-sm(.76,.9,k); out.rz+=-.22*t; out.rx+=.05*t;
 }
 function gunKickPose(out){ out.pz+=W.kick*.06; out.rx+=W.kick*.07; }
@@ -2085,7 +2164,7 @@ function poseVM(dt){
     if(!flipped){ const k=sm(0,1,swap.t/lowerD); out.py-=.42*k; out.rx-=.55*k; out.pz+=.08*k; }
     else {
       const kk=clamp((swap.t-lowerD)/raiseD,0,1);
-      if(id==='knife'&&!swap.quick){ const e=1-sm(0,1,kk); out.py-=.5*e; out.px+=.16*e; out.rx+=-e*Math.PI*1.8; out.rz+=e*.8; out.pz+=.05*e; }
+      if(d.type==='knife'&&!swap.quick){ const e=1-sm(0,1,kk); out.py-=.5*e; out.px+=.16*e; out.rx+=-e*Math.PI*1.8; out.rz+=e*.8; out.pz+=.05*e; }
       else { const e=1-sm(0,1,kk); out.py-=.42*e; out.rx-=.55*e; out.pz+=.08*e; }
     }
   }
@@ -2094,8 +2173,8 @@ function poseVM(dt){
     else shellPose(vm,W.rel,out);
   } else if(W.pump && u.pump) pumpPose(vm,W.pump.t/W.pump.dur,out);
   // bıçak saldırısı
-  if(W.atk && id==='knife'){
-    const a=W.atk, k=clamp(a.t/a.dur,0,1), s=a.side?1:-1;
+  if(W.atk && d.type==='knife'){
+    const a=W.atk, k=clamp(a.t/a.dur,0,1), s=a.side?1:-1, big=u.hold==='two'||u.hold==='spear'?.75:1;
     if(a.heavy){ const th=Math.sin(Math.min(1,k/.6)*Math.PI*.5)*(k<.6?1:1-sm(.6,1,k)); out.pz-=.34*th; out.py+=.05*th; out.rx+=-.35*th; out.px-=.1*th; }
     else { const sw=sm(0,.6,k)*(1-sm(.75,1,k)); const arc=sm(0,1,k); out.px+=s*(.28-.56*arc)*sw*2; out.py+=Math.sin(arc*Math.PI)*.08; out.rz+=s*(-1.0+2.0*arc)*sw*1.4; out.rx+=-.3*Math.sin(arc*Math.PI); out.pz-=.1*Math.sin(arc*Math.PI); }
   }
@@ -2225,45 +2304,48 @@ function selectKey(key,quick=false){
   if(W.swap&&!W.swap.quick) return false;
   if(W.thr) return false;
   if(GS.includes(key)&&!inv[key]) return false;
-  if((key==='he'||key==='flash')&&inv[key]<=0) return false;
+  if(NADE_SLOT(key)){ nadeFix(key); if(slotN(key)<=0) return false; if(key===inv.cur){ if(!quick) nadeCycle(key); return false; } }
   if(key===inv.cur) return false;
   cancelReload(); W.atk=null; W.pump=null; stopClip(W.drawH);
-  const raise = key==='knife' ? CLIP_DUR.kn_draw : .36;
+  const raise = key==='knife' ? CLIP_DUR.kn_draw*Math.max(1,((WDEF[inv.melee]||{}).rate||.5)/.6) : .36;
   W.swap={from:inv.cur,to:key,t:0,dur:.22+raise,flipped:false,quick};
   player.adsT=Math.min(player.adsT,.2);
   return true;
 }
 function cycleWeapon(dir){
-  const order=[...GS,'knife','he','flash'].filter(k=>(GS.includes(k)?!!inv[k]:k==='he'||k==='flash'?inv[k]>0:true));
+  const order=[...GS,'knife','he','flash'].filter(k=>(GS.includes(k)?!!inv[k]:NADE_SLOT(k)?slotN(k)>0:true));
   let i=order.indexOf(inv.cur); if(i<0) i=0;
   for(let n=0;n<order.length;n++){ i=(i+dir+order.length)%order.length; if(selectKey(order[i])) return; }
 }
 function startThrow(power){
-  const key=inv.cur; if((key!=='he'&&key!=='flash')||inv[key]<=0||W.thr||W.swap||W.rel) return;
-  W.thr={t:0,dur:1.0,released:false,power,kind:key,pinned:false};
+  const key=inv.cur; if(!NADE_SLOT(key)||slotN(key)<=0||W.thr||W.swap||W.rel) return;
+  const kind=keyId(key), dd=WDEF[kind];
+  W.thr={t:0,dur:dd.place?.85:1.0,released:false,power:dd.place?.3:power,kind,slot:key,pinned:false};
 }
+function nadeHint(k){ if(slotN(k)<=0) toast(k==='he'?'Patlayıcın yok — marketten al':'Taktik bomban yok — marketten al'); }
 function quickGrenade(kind='he'){
-  if(inv[kind]<=0||W.thr||(W.swap&&!W.swap.quick)) return;
-  if(inv.cur===kind){ startThrow(1); return; }
+  nadeFix(kind); if(slotN(kind)<=0) return false; if(W.thr||(W.swap&&!W.swap.quick)) return true;
+  if(inv.cur===kind){ startThrow(1); return true; }
   const back=inv.cur; if(selectKey(kind,true)) W.qt={back,kind};
+  return true;
 }
 function releaseGrenade(th){
   camera.getWorldDirection(cam_fwd); cam_right.crossVectors(cam_fwd,camera.up).normalize();
   const pos=camera.position.clone().addScaledVector(cam_fwd,.55).addScaledVector(cam_right,.22).addScaledVector(camera.up,-.12);
-  const sp=th.power>.5?21:9, pv=player.body.velocity;
-  const vel=V3(cam_fwd.x*sp+pv.x*.5,cam_fwd.y*sp+(th.power>.5?4.2:2.5),cam_fwd.z*sp+pv.z*.5);
-  inv[th.kind]--; SND.whoosh();
+  const dd=WDEF[th.kind], sp=(th.power>.5?21:dd.place?6:9)*(dd.thr||1), pv=player.body.velocity;
+  const vel=V3(cam_fwd.x*sp+pv.x*.5,cam_fwd.y*sp+(th.power>.5?4.2:dd.place?1.5:2.5),cam_fwd.z*sp+pv.z*.5);
+  inv.n[th.kind]=Math.max(0,(inv.n[th.kind]||0)-1); nadeFix(th.slot); SND.whoosh();
   const id=MY_ID+'_'+(grenSeq++);
-  spawnGrenade(pos,vel,th.kind,MY_ID,id,true);
-  emitEvent({t:'gren',u:MY_ID,k:th.kind==='he'?0:1,x:r2(pos.x),y:r2(pos.y),z:r2(pos.z),vx:r2(vel.x),vy:r2(vel.y),vz:r2(vel.z),id});
+  spawnGrenade(pos,vel,th.kind,MY_ID,id,true,player.yaw);
+  emitEvent({t:'gren',u:MY_ID,k:dd.idx,x:r2(pos.x),y:r2(pos.y),z:r2(pos.z),vx:r2(vel.x),vy:r2(vel.y),vz:r2(vel.z),id,a:r2(player.yaw)});
 }
 let grenSeq=0; const r2=v=>Math.round(v*100)/100;
 function knifeAttack(heavy){
   if(W.atk||W.swap||W.thr||W.rel||state.time<W.next) return;
-  const d=WDEF.knife; W.atk={t:0,dur:heavy?.55:.38,heavy,hit:false,side:(W.side^=1)}; W.next=state.time+(heavy?d.rate2:d.rate); SND.swing();
+  const d=curDef().type==='knife'?curDef():WDEF.knife; W.atk={t:0,dur:(heavy?.55:.38)*clamp(d.rate/.5,1,1.75),heavy,hit:false,side:(W.side^=1)}; W.next=state.time+(heavy?d.rate2:d.rate); SND.swing();
 }
 function knifeHit(heavy){
-  const d=WDEF.knife; camera.getWorldDirection(cam_fwd);
+  const d=curDef().type==='knife'?curDef():WDEF.knife; camera.getWorldDirection(cam_fwd);
   shotRay.set(camera.position,cam_fwd); shotRay.far=d.range;
   const hits=shotRay.intersectObjects(rayTargets(),false);
   if(!hits.length) return;
@@ -2310,8 +2392,8 @@ function updateWeapon(dt){
     if(!th.released&&th.t>=th.dur*.62){ th.released=true; releaseGrenade(th); }
     if(th.t>=th.dur){
       W.thr=null; const back=W.qt?W.qt.back:null; W.qt=null;
-      if(inv[th.kind]>0&&!back){ W.swap={from:th.kind,to:th.kind,t:.22,dur:.22+.36,flipped:true,quick:true}; }
-      else { const nk=(back&&(!GS.includes(back)||inv[back]))?back:firstGun(); inv.cur=th.kind; W.swap=null; if(!selectKey(nk,true)){ inv.cur=firstGun(); } }
+      if(slotN(th.slot)>0&&!back){ W.swap={from:th.slot,to:th.slot,t:.22,dur:.22+.36,flipped:true,quick:true}; }
+      else { const nk=(back&&(!GS.includes(back)||inv[back]))?back:firstGun(); inv.cur=th.slot; W.swap=null; if(!selectKey(nk,true)){ inv.cur=firstGun(); } }
     }
   }
   // ADS
@@ -2334,11 +2416,14 @@ function weaponSpeedMul(){ return (curDef().speed||1); }
 
 /* ============================== satın alma ============================== */
 const BUY_CATS=[
-  {n:'TABANCALAR',items:['glock','usp','deagle','revolver']},
-  {n:'SMG / POMPALI',items:['uzi','mp5','p90','shotgun','xm']},
-  {n:'TÜFEKLER',items:['famas','ak','m4','scar','m249']},
-  {n:'KESKİN NİŞANCI',items:['scout','awp','g3']},
-  {n:'EKİPMAN',items:['ammo','armor','he','flash']},
+  {n:'TABANCALAR',items:['luger','makarov','flare']},
+  {n:'SMG / POMPALI',items:['grease','suomi','shotgun']},
+  {n:'TÜFEKLER',items:['ak','m4','sniper']},
+  {n:'BIÇAKLAR',items:MELEE_IDS.filter(id=>WDEF[id].cat===0)},
+  {n:'BALTA / KÜREK',items:MELEE_IDS.filter(id=>WDEF[id].cat===1)},
+  {n:'SOPALAR',items:MELEE_IDS.filter(id=>WDEF[id].cat===2)},
+  {n:'BOMBALAR',items:['he','m24','pipe','molotov','flash','smoke']},
+  {n:'EKİPMAN',items:['ammo','armor','c4','claymore','mine']},
 ];
 const BUY_NAMES={armor:{name:'ZIRH + KASK',price:650},ammo:{name:'MERMİ',price:150}};
 const itemName=id=>BUY_NAMES[id]?BUY_NAMES[id].name:WDEF[id].name;
@@ -2351,8 +2436,14 @@ function buyItem(id,slot){
   if(player.money<price){ toast('Yetersiz para'); return false; }
   if(id==='ammo'){ let any=false; for(const k of GS){ const g=inv[k]; if(g&&inv.ammo[g]&&inv.ammo[g].res<WDEF[g].res){ inv.ammo[g].res=WDEF[g].res; any=true; } } if(!any){ toast('Mermin zaten dolu'); return false; } }
   else if(id==='armor'){ if(player.armor>=100){ toast('Zaten zırhın dolu'); return false; } player.armor=100; }
-  else if(id==='he'){ if(inv.he>=2){ toast('En fazla 2 el bombası'); return false; } inv.he++; }
-  else if(id==='flash'){ if(inv.flash>=2){ toast('En fazla 2 flaş'); return false; } inv.flash++; }
+  else if(WDEF[id]&&WDEF[id].type==='gren'){ const nd=WDEF[id], c=inv.n[id]||0;
+    if(c>=nd.max){ toast('Bundan en fazla '+nd.max+' tane taşıyabilirsin'); return false; }
+    if(nadeTotal()>=5){ toast('En fazla 5 patlayıcı taşıyabilirsin'); return false; }
+    inv.n[id]=c+1; if(nd.slot==='he') inv.lt=id; else inv.tt=id; }
+  else if(WDEF[id]&&WDEF[id].type==='knife'){
+    if(inv.melee===id){ toast('Bu silaha zaten sahipsin'); return false; }
+    inv.melee=id; if(inv.cur==='knife'){ W.atk=null; W.swap={from:'knife',to:'knife',t:.22,dur:.6,flipped:true,quick:true}; }
+  }
   else {
     if(!slot||!GS.includes(slot)) return false;
     if(inv[slot]===id){ toast('Bu silah zaten bu slotta'); return false; }
@@ -2423,17 +2514,17 @@ function solMats(hex){
     mp.set(o.material,c); } });
   return SOL_MATS[hex]=mp;
 }
-function loadSoldier(){
+function loadSoldier(onDone){
   try{
-    new GLTFLoader().load('soldier.glb',g=>{
+    new GLTFLoader().load('soldier.glb',g=>{ try{
       g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow=QUAL.solShadow; o.receiveShadow=true; o.frustumCulled=false; const m=o.material; if(m){ m.roughness=.8; m.metalness=.05; } } });
       SOLDIER.scene=g.scene; for(const c of g.animations) SOLDIER.clips[c.name]=c;
       g.scene.updateMatrixWorld(true); SOLDIER.hand={};
       for(const [k,n,fx] of [['r','mixamorigRightHand',1],['l','mixamorigLeftHand',-1]]){ const b=g.scene.getObjectByName(n); if(!b) continue; const qi=b.getWorldQuaternion(new THREE.Quaternion()).invert(); SOLDIER.hand[k]={f:V3(fx,0,0).applyQuaternion(qi).normalize(),n:V3(0,-1,0).applyQuaternion(qi).normalize()}; }
       SOLDIER.ready=true;
       for(const a of actors.values()) attachSoldier(a);
-    },undefined,e=>console.warn('asker modeli yüklenemedi',e));
-  }catch(e){ console.warn('asker modeli',e); }
+    }catch(e){ console.warn('asker',e); } onDone&&onDone(); },undefined,e=>{ console.warn('asker modeli yüklenemedi',e); onDone&&onDone(); });
+  }catch(e){ console.warn('asker modeli',e); onDone&&onDone(); }
 }
 const _sa=V3(),_sb=V3(),_sc=V3(),_sd=V3(),_sq=new THREE.Quaternion(),_sq2=new THREE.Quaternion(),_sq3=new THREE.Quaternion();
 const AX_X=V3(1,0,0), AX_Y=V3(0,1,0);
@@ -2486,9 +2577,10 @@ function attachSoldier(a){
 function solGunPose(a){
   const s=a.sol; if(!s) return; const t=a.htype;
   a.gunH.position.set(0,0,0); a.gunH.rotation.set(0,0,0);
-  const len=t==='knife'?.3:t==='pistol'?.27:t==='smg'?.62:t==='sniper'?1.35:t==='shotgun'?1.05:.98;
-  a.muzzle.position.set(0,.02,len);
-  s.fg=t==='pistol'?0:t==='smg'?.3:t==='sniper'?.55:t==='shotgun'?.5:(t==='knife'||t==='gren')?-1:.45;
+  const gi=a.gunInfo||{};
+  const len=gi.len!=null?gi.len:t==='knife'?.3:t==='pistol'?.27:t==='smg'?.62:t==='sniper'?1.35:t==='shotgun'?1.05:.98;
+  a.muzzle.position.set(0,gi.my!=null?gi.my:.02,len);
+  s.fg=gi.fg!=null?gi.fg:t==='pistol'?0:t==='smg'?.3:t==='sniper'?.55:t==='shotgun'?.5:(t==='knife'||t==='gren')?-1:.45;
 }
 /* duruşlar: [x,y,z (göğüse göre), eğim, sapma, yuvarlanma]  (sağ el tarafı -x) */
 const SOL_POSE={
@@ -2604,36 +2696,6 @@ const skinM=new THREE.MeshStandardMaterial({color:0xc79a7a,roughness:.8});
 const bootM=new THREE.MeshStandardMaterial({color:0x17181b,roughness:.9});
 const avMuzzleMat=new THREE.SpriteMaterial({map:flashTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
 const bgeo=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
-function avGun(idx){
-  const id=WIDX[idx], d=WDEF[id], g=new THREE.Group();
-  const add=(w,h,l,x,y,z,m=gm)=>{ const k=new THREE.Mesh(rbox(w,h,l),m); k.position.set(x,y,z); g.add(k); return k; };
-  const AVB={glock:'usp',revolver:'deagle',p90:'mp5',famas:'m4',scar:'m4',m249:'ak',xm:'shotgun',scout:'awp',g3:'awp'};
-  switch(AVB[id]||id){
-    case 'knife': knifeBuild((w,h,l,x,y,z,m,rz)=>{ const k=add(w,h,l,x,y,z,m||gmL); if(rz) k.rotation.z=rz; return k; }); break;
-    case 'usp': add(.05,.08,.26,0,0,.13); add(.045,.13,.06,0,-.09,.03); add(.03,.02,.2,0,.05,.13,gm2); break;
-    case 'deagle': add(.065,.11,.36,0,0,.18,gmL); add(.05,.14,.07,0,-.1,.03); add(.04,.03,.1,0,-.02,.4,gmL); break;
-    case 'uzi': add(.06,.09,.3,0,0,.15); add(.04,.2,.05,0,-.14,.1,gm2); add(.03,.03,.16,0,0,.38,gm2); add(.012,.012,.22,0,.01,-.08,gmL); break;
-    case 'glock': add(.04,.05,.22,0,.03,.1,gm); add(.036,.05,.18,0,-.015,.09,gm2); add(.04,.13,.06,0,-.08,.04,gm2); break;
-    case 'revolver': add(.04,.08,.12,0,0,.06); add(.06,.07,.08,0,0,.16,gmL); add(.025,.03,.3,0,.03,.34,gmL); add(.045,.12,.07,0,-.09,.02,wd); break;
-    case 'p90': add(.07,.11,.42,0,0,.2); add(.055,.03,.34,0,.07,.2,gm2); add(.04,.1,.05,0,-.1,.12,gm2); add(.03,.03,.18,0,.01,.5,gm2); break;
-    case 'famas': add(.075,.11,.5,0,0,.1); add(.04,.05,.38,0,.08,.1,gm2); add(.03,.03,.22,0,.015,.46,gm2); add(.05,.15,.08,0,-.11,-.05,gm2); add(.06,.1,.09,0,0,-.19,gm2); break;
-    case 'scar': add(.085,.12,.46,0,0,.1); add(.05,.02,.55,0,.07,.15,gm2); add(.085,.09,.3,0,0,.48,gm2); add(.03,.03,.16,0,.01,.7,gm2); add(.05,.1,.28,0,-.01,-.2,gm2); add(.055,.18,.08,0,-.14,.1,gm2); break;
-    case 'm249': add(.09,.12,.5,0,0,.1); add(.1,.04,.24,0,.08,.1,gm2); add(.11,.13,.17,0,-.12,.08,gm2); add(.035,.035,.5,0,.015,.6,gm2); add(.06,.11,.3,0,-.02,-.3,gm2); break;
-    case 'xm': add(.08,.1,.36,0,0,0); add(.045,.05,.5,0,.03,.4,gm2); add(.04,.04,.42,0,-.03,.36); add(.04,.09,.3,0,-.01,-.33,gm2); add(.09,.07,.2,0,-.05,.3,gm2); break;
-    case 'scout': add(.06,.09,.46,0,0,.1); add(.025,.025,.7,0,.012,.68); add(.04,.04,.2,0,.085,.15,gm2); add(.02,.03,.02,0,.06,.1,gm2); add(.055,.11,.34,0,-.03,-.3,wd); add(.05,.05,.3,0,-.045,.35,wd); break;
-    case 'g3': add(.075,.11,.5,0,0,.1); add(.08,.085,.36,0,0,.52); add(.03,.03,.4,0,.015,.9,gm2); add(.055,.055,.3,0,.1,.1,gm2); add(.03,.04,.04,0,.07,0,gm2); add(.03,.04,.04,0,.07,.2,gm2); add(.05,.1,.3,0,-.02,-.3,gm2); add(.05,.17,.07,0,-.13,.15); break;
-    case 'mp5': add(.07,.1,.5,0,0,.26); add(.04,.22,.06,0,-.15,.26,gm2); add(.05,.07,.2,0,-.01,-.12,gm2); add(.05,.09,.08,0,-.08,.48); add(.03,.03,.16,0,0,.62,gm2); break;
-    case 'ak': add(.08,.1,.6,0,0,.3); add(.1,.1,.3,0,-.01,.72,wd); add(.07,.13,.3,0,-.02,-.14,wd); add(.05,.22,.08,0,-.15,.36,gm2); add(.035,.035,.4,0,.07,.62,gm2); add(.025,.05,.025,0,.06,.97,gm2); break;
-    case 'm4': add(.08,.12,.55,0,0,.28); add(.04,.06,.3,0,.1,.3,gm2); add(.06,.1,.26,0,-.02,-.15,gm2); add(.09,.09,.36,0,0,.7,gm2); add(.05,.18,.08,0,-.14,.3,gm2); break;
-    case 'shotgun': add(.06,.07,1.0,0,0,.5); add(.05,.05,.8,0,-.07,.45,gm2); add(.09,.07,.26,0,-.07,.58,wd); add(.07,.12,.36,0,-.03,-.12,wd); break;
-    case 'awp': add(.08,.11,.75,0,0,.38,gOlive); add(.04,.04,.7,0,0,1.0,gm); add(.07,.07,.4,0,.11,.4,gm2); add(.075,.13,.36,0,-.02,-.17,gOlive); add(.02,.12,.02,.04,-.09,.9,gm2); add(.02,.12,.02,-.04,-.09,.9,gm2); break;
-    case 'he': case 'flash': { const s=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),id==='he'?gOlive:gGrey); s.position.set(0,0,.1); g.add(s); break; }
-    default: add(.07,.1,.85,0,0,.4);
-  }
-  const AVT={glock:[[gm,0x15181c],[gm2,0x3d4148]],revolver:[[gmL,0x9a8a60]],uzi:[[gm2,0x2e3238],[gm,0x14171a]],p90:[[gm,0xd5d8dc],[gm2,0xd5d8dc]],famas:[[gm,0x4a5a6a],[gm2,0x4a5a6a]],scar:[[gm,0xb59d6e],[gm2,0xb59d6e]],m249:[[gm,0x2f3a2a],[gm2,0x1c211a]],xm:[[gm,0x23272d],[gm2,0x2e3238]],g3:[[gm,0x23272d]]}[id];
-  if(AVT){ const mp=new Map(AVT.map(([m,c])=>[m,new THREE.MeshStandardMaterial({color:c,metalness:.45,roughness:.55})])); for(const o of g.children) if(mp.has(o.material)) o.material=mp.get(o.material); }
-  return g;
-}
 function nameSprite(txt,color){
   const c=document.createElement('canvas'); c.width=256; c.height=64; const x=c.getContext('2d');
   x.font='700 34px Rajdhani, Arial'; x.textAlign='center'; x.fillStyle='rgba(0,0,0,.55)'; x.fillRect(0,8,256,48);
@@ -2657,14 +2719,14 @@ function buildAvatar(a){
   a.armL=new THREE.Group(); a.armL.position.set(-.3,-.02,0); aim.add(a.armL); add(bgeo(.15,.55,.15),uni,0,-.27,0,a.armL);
   a.gunH=new THREE.Group(); a.gunH.position.set(.14,-.24,.1); aim.add(a.gunH);
   a.muzzle=new THREE.Sprite(avMuzzleMat.clone()); a.muzzle.scale.set(.7,.7,1); a.muzzle.visible=false; aim.add(a.muzzle);
-  a.group=g; a.w=-1; setActorWeapon(a,a.isBot?(a.wid?WDEF[a.wid].idx:4):1);
+  a.group=g; a.w=-1; setActorWeapon(a,a.isBot?(a.wid&&WDEF[a.wid]?WDEF[a.wid].idx:WDEF.ak.idx):WDEF.luger.idx);
   scene.add(g);
   a.sol=null; attachSoldier(a);
 }
 function setActorWeapon(a,idx){
   if(a.w===idx||idx<0||idx>=WIDX.length) return; a.w=idx;
   while(a.gunH.children.length) a.gunH.remove(a.gunH.children[0]);
-  const gun=avGun(idx); a.gunH.add(gun);
+  const gun=avGun(idx); a.gunH.add(gun); a.gunInfo=gun.userData;
   const type=WDEF[WIDX[idx]].type; a.htype=type;
   const len=type==='knife'?.4:type==='pistol'?.32:type==='smg'?.65:type==='sniper'?1.4:type==='shotgun'?1.05:.98;
   a.gunH.position.set(type==='pistol'?.12:type==='knife'?.18:.13,type==='knife'?-.1:-.09,type==='pistol'?.34:type==='knife'?.42:.26);
@@ -2801,43 +2863,68 @@ function respawnPlayer(){
 
 /* ============================== el bombası / patlama ============================== */
 const grenades=[];
-function spawnGrenade(pos,vel,kind,by,id,local){
-  const m=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),kind==='he'?gOlive:gGrey); m.castShadow=true;
-  const band=new THREE.Mesh(new THREE.CylinderGeometry(.094,.094,.025,12),new THREE.MeshBasicMaterial({color:kind==='he'?0xd04030:0x2a2a2a})); m.add(band);
-  scene.add(m);
-  const b=new CANNON.Body({mass:.6,material:matWorld,linearDamping:.1,angularDamping:.3}); b.addShape(new CANNON.Sphere(.09));
+function spawnGrenade(pos,vel,kind,by,id,local,yaw){
+  if(!WDEF[kind]||WDEF[kind].type!=='gren') kind='he';
+  const d=WDEF[kind], m=nadeWorldMesh(kind); m.position.copy(pos); scene.add(m);
+  const b=new CANNON.Body({mass:.6,material:matWorld,linearDamping:.1,angularDamping:.3}); b.addShape(new CANNON.Sphere(d.place?.07:.06));
   b.position.set(pos.x,pos.y,pos.z); b.velocity.set(vel.x,vel.y,vel.z); b.angularVelocity.set(rand(-8,8),rand(-8,8),rand(-8,8));
-  b.addEventListener('collide',()=>{ SND.bounce(m.position); });
+  const g={m,b,t:local?(d.fuse||1e9):(d.trap?900:(d.fuse||2)+1.4),kind,by,id,local,yaw:yaw||0,age:0,landed:false,settled:false,beep:0};
+  b.addEventListener('collide',()=>{ if(g.age>.05) SND.bounce(m.position); if(d.fire&&g.local&&g.age>.06) g.t=Math.min(g.t,0); if(d.place&&g.age>.05){ g.landed=true; b.linearDamping=.9; b.angularDamping=.95; } });
   snap(b); world.addBody(b);
-  grenades.push({m,b,t:local?(kind==='he'?2.4:1.6):3.6,kind,by,id,local});
+  grenades.push(g);
 }
-function removeGrenadeObj(g){ scene.remove(g.m); world.removeBody(g.b); }
+function removeGrenadeObj(g){ scene.remove(g.m); if(g.b) world.removeBody(g.b); }
+function trapFoes(){
+  const out=[];
+  for(const a of actors.values()) if(a.alive&&a.id!==MY_ID&&(CFG.mode==='ffa'||isFoe(a.team,player.team))) out.push(a.group.position);
+  return out;
+}
 function updateGrenades(dt){
+  updateSmokes(dt); updateFires(dt);
   for(let i=grenades.length-1;i>=0;i--){
-    const g=grenades[i]; g.t-=dt;
-    g.m.position.copy(g.b.interpolatedPosition); g.m.quaternion.copy(g.b.interpolatedQuaternion);
+    const g=grenades[i], d=WDEF[g.kind]; g.t-=dt; g.age+=dt;
+    if(g.b){
+      g.m.position.copy(g.b.interpolatedPosition); g.m.quaternion.copy(g.b.interpolatedQuaternion);
+      // placed explosives: lie flat when they stop, face the direction they were thrown
+      if(d.place&&g.landed&&g.age>.35&&g.b.velocity.length()<.35){
+        const p=g.b.position, box=tpTemplate(g.kind).userData.box; world.removeBody(g.b); g.b=null; g.settled=true;
+        const hy=box&&box.min?-box.min.y:.03;
+        const hit=(()=>{ losRay.set(V3(p.x,p.y+.3,p.z),V3(0,-1,0)); losRay.far=2; const h=losRay.intersectObjects(worldList,false); return h.length?h[0].point.y:p.y-.07; })();
+        g.m.quaternion.identity(); g.m.rotation.set(0,g.yaw+(g.kind==='claymore'?Math.PI:0),0); g.m.position.set(p.x,hit+hy,p.z);
+      }
+    }
+    if(d.fuse&&d.place&&g.local&&g.t>0){ g.beep-=dt; if(g.beep<=0){ g.beep=g.t<1.5?.18:.5; stone(2600,2600,.05,.22,'square',0,g.m.position); } }
+    if(d.trap&&g.local&&g.settled&&g.age>2.2){
+      const p=g.m.position, fx=-Math.sin(g.yaw), fz=-Math.cos(g.yaw);
+      for(const t of trapFoes()){ const dx=t.x-p.x, dz=t.z-p.z, dist=Math.hypot(dx,dz); if(Math.abs(t.y-p.y)>2.2) continue;
+        if(d.trap==='step'?dist<1.4:(dist<3.8&&(dx*fx+dz*fz)/Math.max(dist,.01)>.4)){ g.t=0; break; } }
+    }
     if(g.t<=0){
       const p=g.m.position.clone(); removeGrenadeObj(g); grenades.splice(i,1);
-      if(g.local) emitEvent({t:'boom',u:g.by,k:g.kind==='he'?0:1,x:r2(p.x),y:r2(p.y),z:r2(p.z),id:g.id});
+      if(g.local) emitEvent({t:'boom',u:g.by,k:d.idx,x:r2(p.x),y:r2(p.y),z:r2(p.z),id:g.id,a:r2(g.yaw)});
     }
   }
 }
-function clearGrenades(){ for(const g of grenades) removeGrenadeObj(g); grenades.length=0; }
+function clearGrenades(){ for(const g of grenades) removeGrenadeObj(g); grenades.length=0; clearSmokes(); clearFires(); }
 function handleBoomEvent(ev){
   for(let i=grenades.length-1;i>=0;i--) if(grenades[i].id===ev.id){ removeGrenadeObj(grenades[i]); grenades.splice(i,1); }
-  applyExplosion(V3(ev.x,ev.y,ev.z),ev.k===0?'he':'flash',ev.u);
+  const kd=WDEF[WIDX[ev.k]]; applyExplosion(V3(ev.x,ev.y,ev.z),kd&&kd.type==='gren'?kd.id:'he',ev.u,ev.a);
 }
 function handleGrenEvent(ev){
   if(ev.u===MY_ID) return;
   const a=actors.get(ev.u); if(a) a.throwT=.7;
-  spawnGrenade(V3(ev.x,ev.y,ev.z),V3(ev.vx,ev.vy,ev.vz),ev.k===0?'he':'flash',ev.u,ev.id,false);
+  spawnGrenade(V3(ev.x,ev.y,ev.z),V3(ev.vx,ev.vy,ev.vz),WIDX[ev.k],ev.u,ev.id,false,ev.a);
 }
 const losRay=new THREE.Raycaster();
 function clearLOS(from,to){
   const d=to.clone().sub(from), len=d.length(); if(len<.01) return true;
   losRay.set(from,d.normalize()); losRay.far=len-.2; return losRay.intersectObjects(worldList,false).length===0;
 }
-function applyExplosion(pos,kind,byId){
+function applyExplosion(pos,kind,byId,yaw){
+  if(kind==='smoke'){ spawnSmoke(pos); return; }
+  if(kind==='molotov'){ snoise(.3,.7,4000,1800,'bandpass',0,pos); spawnFire(V3(pos.x,pos.y-.05,pos.z),byId); return; }
+  const KD=WDEF[kind]||WDEF.he, KI=KD.idx, cone=kind==='claymore'&&yaw!=null?[-Math.sin(yaw),-Math.cos(yaw)]:null;
+  const inCone=c=>{ if(!cone) return true; const dx=c.x-pos.x, dz=c.z-pos.z, l=Math.hypot(dx,dz); return l<1.2||(dx*cone[0]+dz*cone[1])/l>.15; };
   if(kind==='flash'){
     puff(pos,V3(),.35,6,8,0xffffff,.95,true); SND.boom(pos); boomLight.position.copy(pos); boomLight.color.set(0xffffff); boomLight.intensity=500; boomT=.2;
     const eye=camera.position.clone(); const d=eye.distanceTo(pos);
@@ -2855,21 +2942,21 @@ function applyExplosion(pos,kind,byId){
   for(let i=0;i<24;i++) spark(pos,V3(rand(-9,9),rand(2,11),rand(-9,9)),rand(.5,1.1),rand(.06,.14),'spark',18);
   boomLight.position.copy(pos).add(V3(0,1.2,0)); boomLight.color.set(0xffa04a); boomLight.intensity=900; boomT=.45;
   if(pos.y<1.5) decal(V3(pos.x,0,pos.z),V3(0,1,0),rand(10,14),0x222222);
-  const R=9, MAX=160;
+  const R=KD.R||9, MAX=KD.MAX||160;
   // ben
   if(player.alive){
     const pb=player.body.position, pc=V3(pb.x,pb.y,pb.z), pd=pc.distanceTo(pos);
-    if(pd<R && (pd<1.6||clearLOS(pos,pc.clone().add(V3(0,.3,0))))){
+    if(pd<R && inCone(pc) && (pd<1.6||clearLOS(pos,pc.clone().add(V3(0,.3,0))))){
       const f=1-pd/R, dir=pc.clone().sub(pos).normalize();
       player.body.velocity.x+=dir.x*12*f; player.body.velocity.z+=dir.z*12*f; player.body.velocity.y+=7*f;
-      if(byId===MY_ID||!sameTeam(teamOf(byId),player.team)) damagePlayer(MAX*f*(byId===MY_ID?.55:1),byId,8,false,pos);
+      if(byId===MY_ID||!sameTeam(teamOf(byId),player.team)) damagePlayer(MAX*f*(byId===MY_ID?.55:1),byId,KI,false,pos);
     }
   }
   // botlar (antrenman)
   if(CFG.training) for(const a of Array.from(actors.values())){
     if(!a.isBot||!a.alive) continue;
     const c=V3(a.body.position.x,a.body.position.y,a.body.position.z), d=c.distanceTo(pos);
-    if(d<R&&(d<1.6||clearLOS(pos,c))){ const f=1-d/R, dir=c.clone().sub(pos).normalize(); a.body.velocity.x+=dir.x*14*f; a.body.velocity.z+=dir.z*14*f; a.body.velocity.y+=6*f; if(!sameTeam(a.team,teamOf(byId))||byId===a.id) botDamage(a,MAX*f,false,byId,8); }
+    if(d<R&&inCone(c)&&(d<1.6||clearLOS(pos,c))){ const f=1-d/R, dir=c.clone().sub(pos).normalize(); a.body.velocity.x+=dir.x*14*f; a.body.velocity.z+=dir.z*14*f; a.body.velocity.y+=6*f; if(!sameTeam(a.team,teamOf(byId))||byId===a.id) botDamage(a,MAX*f,false,byId,KI); }
   }
   // fizik nesneleri (antrenman haritası)
   for(const d of dyn.slice()){
@@ -2972,7 +3059,7 @@ function navPath(x0,z0,x1,z1){
   return out;
 }
 /* ============================== BOTLAR (antrenman) ============================== */
-const BOTW=[{w:'ak',dmg:24,rate:.13,aim:.55,spd:3.6},{w:'m4',dmg:20,rate:.12,aim:.5,spd:3.8},{w:'mp5',dmg:15,rate:.1,aim:.45,spd:4.4},{w:'awp',dmg:80,rate:1.7,aim:.9,spd:3.0}];
+const BOTW=[{w:'ak',dmg:24,rate:.13,aim:.55,spd:3.6},{w:'m4',dmg:20,rate:.12,aim:.5,spd:3.8},{w:'grease',dmg:17,rate:.13,aim:.45,spd:4.3},{w:'sniper',dmg:80,rate:1.7,aim:.9,spd:3.0},{w:'suomi',dmg:13,rate:.075,aim:.42,spd:4.4},{w:'shotgun',dmg:45,rate:1.1,aim:.5,spd:4.0}];
 const BOT_NAMES=['Kaan','Efe','Mert','Deniz','Burak','Emre','Ozan','Selin','Can','Barış'];
 function spawnBot(team,i){
   const cfg=BOTW[i%BOTW.length], id='bot'+i+'_'+Date.now().toString(36);
@@ -3022,7 +3109,7 @@ function botFire(a,target,dist){
   const dir=end.clone().sub(from).normalize(), muz=from.clone().addScaledVector(dir,.9);
   if(a.muzzle&&a.sol){ a.muzzle.getWorldPosition(muz); }
   tracer(muz,end,true); a.fireT=.06;
-  playClip((cfg.w==='awp'?'sn':'ak')+'_shot',{vol:.9,rate:cfg.w==='awp'?1:cfg.w==='mp5'?1.22:cfg.w==='m4'?1.1:1,at:from});
+  { const bw=WDEF[cfg.w]; playClip(bw.snd+'_shot',{vol:.9,rate:bw.pitch||1,at:from}); }
   botsHear(from.x,from.z,38,a.team,a.id);
   if(hit){
     if(target.isPlayer) damagePlayer(cfg.dmg*(Math.random()<.12?2:1),a.id,WDEF[cfg.w].idx,false,from);
@@ -3088,7 +3175,7 @@ function updateBots(dt){
         const dx=c.x-bp.x, dz=c.z-bp.z, d=Math.hypot(dx,dz); if(d>95) continue;
         const dot=(dx*fx+dz*fz)/Math.max(d,.01);
         if(!(d<6||dot>.3||a.alertT>0||(c.id===a.tgtId&&a.memT>5))) continue;
-        _bt.set(c.x,c.y,c.z); let vis=clearLOS(eye,_bt); if(!vis){ _bt.y=c.hy; vis=clearLOS(eye,_bt); }
+        _bt.set(c.x,c.y,c.z); let vis=clearLOS(eye,_bt); if(!vis){ _bt.y=c.hy; vis=clearLOS(eye,_bt); } if(vis&&SMOKES.length&&smokeBlock(eye,_bt)) vis=false;
         if(!vis) continue;
         const sc=d*(c.id===a.tgtId?.6:1)*(dot>.3?1:1.4);
         if(sc<bs){ bs=sc; best=c; bd=d; }
@@ -3104,11 +3191,11 @@ function updateBots(dt){
       const dx=tg.x-bp.x, dz=tg.z-bp.z, dist=Math.max(.01,Math.hypot(dx,dz)), nx=dx/dist, nz=dz/dist;
       a.tdist=dist; a.lastK=[tg.x,tg.z]; faceYaw=Math.atan2(-dx,-dz);
       a.pitch=a.tpitch=Math.atan2(tg.y-eye.y,dist);
-      const ideal=cfg.w==='awp'?38:cfg.w==='mp5'?13:22;
+      const ideal=cfg.w==='sniper'?38:cfg.w==='shotgun'?8:(cfg.w==='grease'||cfg.w==='suomi')?13:22;
       if(dist>ideal+12){ [mx,mz]=botFollow(a,bp,tg.x,tg.z,dt); spMul=.85; a.crouch=false; }
       else if(dist<6){ mx=-nx; mz=-nz; if(!navFree(bp.x+mx*1.2,bp.z+mz*1.2)){ mx=-nz*a.strafe; mz=nx*a.strafe; } a.crouch=false; }
       else {
-        a.strafeT-=dt; if(a.strafeT<=0){ a.strafe=Math.random()<.5?-1:1; a.strafeT=rand(.9,2.4); a.crouch=Math.random()<(cfg.w==='awp'?.6:.22); }
+        a.strafeT-=dt; if(a.strafeT<=0){ a.strafe=Math.random()<.5?-1:1; a.strafeT=rand(.9,2.4); a.crouch=Math.random()<(cfg.w==='sniper'?.6:.22); }
         if(!a.crouch){ mx=-nz*a.strafe*.6; mz=nx*a.strafe*.6; if(!navFree(bp.x+mx*1.8,bp.z+mz*1.8)){ a.strafe*=-1; mx=-mx; mz=-mz; } }
       }
       a.aimT+=dt;
@@ -3322,7 +3409,7 @@ function handleKill(ev){
   }
   if(ev.k===MY_ID&&ev.v!==MY_ID){
     player.streak++; SND.ding(); if(player.alive&&player.hp<100){ player.hp=Math.min(100,player.hp+45); }
-    const reward=ev.w===0?1500:300; player.money=Math.min(16000,player.money+reward);
+    const reward=(WDEF[WIDX[ev.w]]&&WDEF[WIDX[ev.w]].type==='knife')?1500:300; player.money=Math.min(16000,player.money+reward);
     const names=['','','İKİLİ ÖLDÜRME','ÜÇLÜ ÖLDÜRME','DÖRTLÜ ÖLDÜRME','SERİ KATİL'];
     msgFeed(`${ev.hs?'KAFA ATIŞI  ':''}${vp?vp.name:''}  +${CFG.free?'45 CAN':'$'+reward}${player.streak>=2?'  —  '+names[Math.min(5,player.streak)]:''}`,!!ev.hs);
   }
@@ -3661,8 +3748,8 @@ function updateHUD(dt){
   $('arnum').textContent=Math.ceil(player.armor); $('arbar').firstElementChild.style.width=clamp(player.armor,0,100)+'%';
   $('money').textContent=CFG.free?'':'$'+player.money; $('money').style.display=CFG.free?'none':'block';
   $('wname').textContent=w.name;
-  $('ammo').innerHTML=a?`${a.mag}<small>/ ${a.res}</small>`:(w.type==='gren'?`${inv[w.id]}<small></small>`:'<small>—</small>');
-  $('gren').textContent=`[4] EL BOMBASI x${inv.he}   [5] FLAŞ x${inv.flash}`;
+  $('ammo').innerHTML=a?`${a.mag}<small>/ ${a.res}</small>`:(w.type==='gren'?`${inv.n[w.id]||0}<small></small>`:'<small>—</small>');
+  $('gren').textContent=`[5] ${T(WDEF[inv.lt].short)} x${inv.n[inv.lt]||0}   [6] ${T(WDEF[inv.tt].short)} x${inv.n[inv.tt]||0}`;
   const slots=[['primary',inv.primary?'1':null],['secondary','2'],['knife','3']];
   renderHotbar();
   const scoped=w.scope&&player.adsT>.85&&player.alive;
@@ -3715,11 +3802,11 @@ function renderSb(){
 }
 function showSb(on){ UI.sbHold=on; const el=$('sb'); const show=on||state.phase==='match'; el.style.display=show?'flex':'none'; if(show) renderSb(); }
 /* satın alma menüsü (v2.10: slot seçmeli, kill parasıyla) */
-const TYPE_TAG={pistol:'TABANCA',smg:'SMG',rifle:'TÜFEK',shotgun:'POMPALI',sniper:'KESKİN NİŞANCI'};
-const EQ_DESC={ammo:'Tüm silahların yedek mermisini doldurur.',armor:'Gelen hasarı azaltır. Ölünce gider.',he:'Alan hasarı veren bomba. En fazla 2.',flash:'Düşmanı geçici kör eder. En fazla 2.'};
+const TYPE_TAG={pistol:'TABANCA',smg:'SMG',rifle:'TÜFEK',shotgun:'POMPALI',sniper:'KESKİN NİŞANCI',knife:'YAKIN DÖVÜŞ'};
+const EQ_DESC={ammo:'Tüm silahların yedek mermisini doldurur.',armor:'Gelen hasarı azaltır. Ölünce gider.',he:'Klasik parça tesirli bomba. En fazla 2.',m24:'Uzağa atılır, geniş patlama alanı.',pipe:'Kısa fitilli, hızlı patlar.',molotov:'Çarptığı yerde 7 saniye yanan alev alanı.',flash:'Düşmanı geçici kör eder. En fazla 2.',smoke:'Görüşü kapatan sis bulutu (botlar da göremez).',c4:'Yere yerleştir, 5 saniye sonra büyük patlama.',claymore:'Baktığın yöne kurulur; önünden düşman geçince patlar.',mine:'Yere gömülür; üstüne basan düşmanı patlatır.'};
 function bar(l,v){ return `<div class="bs"><span>${l}</span><div class="bar"><i style="width:${Math.round(clamp(v,.04,1)*100)}%"></i></div></div>`; }
 function ownedItem(id){
-  if(id==='armor') return player.armor>=100; if(id==='he'||id==='flash') return inv[id]>=2;
+  if(id==='armor') return player.armor>=100; if(WDEF[id]&&WDEF[id].type==='gren') return (inv.n[id]||0)>=WDEF[id].max; if(WDEF[id]&&WDEF[id].type==='knife') return inv.melee===id;
   return GS.some(k=>inv[k]===id);
 }
 function renderBuy(){
@@ -3739,8 +3826,9 @@ function renderBuy(){
       if(d&&isGunItem(id)){
         const dm=(d.dmg||0)*(d.pellets||1);
         body=`<div class="bt">${TYPE_TAG[d.type]||''}</div>`+bar('HASAR',dm/(d.pellets?170:120))+bar('HIZ',Math.min(1,(1/d.rate)/14))+bar('ŞARJÖR',d.mag/30);
-      } else body=`<div class="bt">EKİPMAN</div><div class="bd">${EQ_DESC[id]||''}</div>`;
-      h+=`<div class="bc ${no?'no':''} ${own?'own':''}" data-id="${id}"><span class="key">${IS_TOUCH?'':i+1}</span><div class="bn">${itemName(id)}</div>${body}<div class="bp">${own?(id==='he'||id==='flash'?'MAKS':'SENDE'):'$'+pr}</div></div>`;
+      } else if(d&&d.type==='knife') body=`<div class="bt">YAKIN DÖVÜŞ</div>`+bar('HASAR',d.dmg/85)+bar('HIZ',Math.min(1,.5/d.rate))+bar('MENZİL',d.range/3.7);
+      else body=`<div class="bt">${d&&d.type==='gren'?(d.slot==='he'?'PATLAYICI':'TAKTİK'):'EKİPMAN'}</div><div class="bd">${EQ_DESC[id]||''}</div>`;
+      h+=`<div class="bc ${no?'no':''} ${own?'own':''}" data-id="${id}"><span class="key">${IS_TOUCH?'':i+1}</span><div class="bn">${itemName(id)}</div>${body}<div class="bp">${own?(d&&d.type==='gren'?'MAKS':'SENDE'):'$'+pr}</div></div>`;
     });
     h+=`</div>`;
   }
@@ -4010,6 +4098,7 @@ function admClick(e){
 addEventListener('keydown',e=>{ if(e.code==='F2'&&ADM.on){ e.preventDefault(); admToggle(); } });
 
 /* ============================== MENÜLER ============================== */
+window.__v4=1;
 const SCREENS=['scrMain','scrServers','scrCreate','scrTrain','scrLobby','scrSet','scrHelp','pause'];
 function showScreen(id){ for(const s of SCREENS) $(s).classList.toggle('hidden',s!==id); UI.screen=id; }
 function hideScreens(){ for(const s of SCREENS) $(s).classList.add('hidden'); UI.screen=''; }
@@ -4198,13 +4287,16 @@ $('bPLeave').onclick=()=>{ if(NET.online) leaveRoom(); else endGameSession(); };
 
 /* ============================== EŞYA SEÇİM ÇUBUĞU (Fortnite tarzı) ============================== */
 const hotbarEl=document.createElement('div'); hotbarEl.id='hotbar'; document.body.appendChild(hotbarEl);
-const HB_NAME={knife:'BIÇAK',usp:'USP',deagle:'DEAGLE',mp5:'MP5',ak:'AK-47',m4:'M4A1',shotgun:'POMPALI',awp:'AWP',glock:'GLOCK',revolver:'REVOLVER',uzi:'UZI',p90:'P90',famas:'FAMAS',scar:'SCAR',m249:'M249',xm:'O.POMPALI',scout:'SCOUT',g3:'G3',he:'BOMBA',flash:'FLAŞ'};
+const HB_NAME={luger:'LUGER',makarov:'MAKAROV',flare:'FİŞEK',grease:'GREASE',suomi:'SUOMI',shotgun:'POMPALI',ak:'AK-47',m4:'M4A1',sniper:'SNIPER'};
+Object.assign(HB_NAME,{knife:'BIÇAK',dagger:'HANÇER',kitchenknife:'MUTFAK',kunai:'KUNAİ',machete:'PALA',katana:'KATANA',fireaxe:'BALTA',tomahawk:'TOMAHAWK',tomahawk2:'T.HAWK',bigaxe:'S.BALTA',spade:'KÜREK',spear:'MIZRAK',baton:'COP',crowbar:'LEVYE',tireiron:'BİJON',hammer:'ÇEKİÇ',pipe2:'BORU',nailbat:'SOPA',mace:'GÜRZ',warhammer:'S.ÇEKİÇ',sledge:'BALYOZ'});
+for(const id of NADE_IDS) HB_NAME[id]=WDEF[id].short;
 let hbSig='';
 function renderHotbar(){
   const slots=[['primary','1'],['secondary','2'],['tertiary','3'],['knife','4'],['he','5'],['flash','6']];
   const items=slots.map(([k,n])=>{
-    const id=keyId(k), has=k==='he'||k==='flash'?inv[k]>0:!!id, a=id&&inv.ammo[id];
-    return {k,n,id,has,on:inv.cur===k,sub:k==='he'||k==='flash'?(inv[k]>0?'x'+inv[k]:''):(a?a.mag+'/'+a.res:'')};
+    if(NADE_SLOT(k)) nadeFix(k);
+    const id=keyId(k), has=NADE_SLOT(k)?slotN(k)>0:!!id, a=id&&inv.ammo[id], more=NADE_SLOT(k)&&slotIds(k).filter(x=>(inv.n[x]||0)>0).length>1;
+    return {k,n,id,has,on:inv.cur===k,sub:NADE_SLOT(k)?(slotN(k)>0?'x'+slotN(k)+(more?' ⇄':''):''):(a?a.mag+'/'+a.res:'')};
   });
   const sig=items.map(i=>i.k+i.has+i.on+i.id+i.sub).join('|'); if(sig===hbSig) return; hbSig=sig;
   hotbarEl.innerHTML=items.map(i=>`<div class="hb ${i.on?'on':''} ${i.has?'':'empty'}" data-k="${i.k}"><i>${i.n}</i><b>${i.has?HB_NAME[i.id||i.k]||'':'—'}</b><small>${i.sub}</small></div>`).join('');
@@ -4307,8 +4399,8 @@ addEventListener('keydown',e=>{
     case 'ArrowRight': if(UI.buyOpen) buyTab(1); break;
     case 'KeyQ': selectKey(inv.last); break;
     case 'KeyR': startReload(); break;
-    case 'KeyG': quickGrenade('he'); break;
-    case 'KeyF': quickGrenade('flash'); break;
+    case 'KeyG': if(!quickGrenade('he')) nadeHint('he'); break;
+    case 'KeyF': if(!quickGrenade('flash')) nadeHint('flash'); break;
     case 'KeyB': toggleBuy(); break;
     case 'Escape': if(UI.buyOpen){ if(UI.buyPick){ UI.buyPick=null; renderBuy(); } else toggleBuy(false); } break;
     case 'Enter': e.preventDefault(); openChat(false); break;
@@ -4486,15 +4578,15 @@ function musicTick(){
 /* ============================== NASIL OYNANIR ============================== */
 const HELP={
  tr:{tabs:['Bilgisayar','Dokunmatik','Oyun modları','İpuçları'],key:'TUŞ',act:'EYLEM',
-  pc:[['[W] [A] [S] [D]','Hareket'],['[Fare]','Etrafa bak'],['[Sol tık]','Ateş et (otomatik silahlarda basılı tut)'],['[Sağ tık]','Nişan al / dürbün'],['[Shift] + [W]','Koş'],['[C] veya [Ctrl]','Eğil'],['Koşarken [C]','Kayma'],['Kayarken [Space]','Kayma zıplaması (hız kazandırır)'],['[Space]','Zıpla'],['[R]','Şarjör değiştir'],['[1] [2] [3]','Silah slotları'],['[4]','Bıçak'],['[5] [6]','El bombası · Flaş bombası'],['[Q]','Önceki silaha dön'],['[Fare tekerleği]','Silah değiştir'],['[G]','Hızlı el bombası at'],['[F]','Hızlı flaş at'],['Bomba elde: [Sol tık] / [Sağ tık]','Uzağa at / yakına at'],['Bıçak elde: [Sol tık] / [Sağ tık]','Hızlı darbe / güçlü darbe'],['[B]','Market (silah ve ekipman al)'],['Market: [1]–[5] · [←] [→]','Ürün seç · sekme değiştir'],['[Tab] basılı','Skor tablosu'],['[Enter]','Sohbet'],['[T]','Takım sohbeti'],['[H]','Bu kontroller ekranı'],['[Esc]','Duraklat']],
-  touch:[['[Sol yarı] sürükle','Hareket — joystiği en üste itersen koşarsın'],['[Sağ yarı] sürükle','Etrafa bak'],['[ATEŞ]','Basılı tut; basılıyken parmağını kaydırıp nişanı da çevirebilirsin'],['[NİŞAN]','Dürbünü aç / kapat'],['[ZIPLA]','Zıpla'],['[EĞİL]','Eğilmeyi aç / kapat'],['Koşarken [EĞİL]','Kayma'],['[KOŞ]','Sürekli koşmayı aç / kapat'],['[ŞARJ]','Şarjör değiştir'],['[BOMBA] [FLAŞ]','Hızlı el bombası · flaş at'],['[DEĞİŞ]','Önceki silaha dön'],['[Alttaki çubuk]','Silah seç (1–6)'],['[SATIN]','Market'],['[≡] [💬] [⏸]','Skor tablosu · sohbet · duraklat'],['Ayarlar › Tuş düzeni','Tuşları taşı, büyüt, saydamlaştır']],
+  pc:[['[W] [A] [S] [D]','Hareket'],['[Fare]','Etrafa bak'],['[Sol tık]','Ateş et (otomatik silahlarda basılı tut)'],['[Sağ tık]','Nişan al / dürbün'],['[Shift] + [W]','Koş'],['[C] veya [Ctrl]','Eğil'],['Koşarken [C]','Kayma'],['Kayarken [Space]','Kayma zıplaması (hız kazandırır)'],['[Space]','Zıpla'],['[R]','Şarjör değiştir'],['[1] [2] [3]','Silah slotları'],['[4]','Yakın dövüş silahı'],['[5]','Patlayıcı (tekrar bas: türünü değiştir)'],['[6]','Taktik bomba: flaş / sis (tekrar bas: değiştir)'],['[Q]','Önceki silaha dön'],['[Fare tekerleği]','Silah değiştir'],['[G]','Hızlı patlayıcı at / yerleştir'],['[F]','Hızlı flaş / sis at'],['Bomba elde: [Sol tık] / [Sağ tık]','Uzağa at / yakına at'],['C4 · Kleymor · Mayın elde: [Sol tık]','Önüne yerleştir'],['Yakın dövüş: [Sol tık] / [Sağ tık]','Hızlı darbe / güçlü darbe'],['[B]','Market (silah ve ekipman al)'],['Market: [1]–[9] · [←] [→]','Ürün seç · sekme değiştir'],['[Tab] basılı','Skor tablosu'],['[Enter]','Sohbet'],['[T]','Takım sohbeti'],['[H]','Bu kontroller ekranı'],['[Esc]','Duraklat']],
+  touch:[['[Sol yarı] sürükle','Hareket — joystiği en üste itersen koşarsın'],['[Sağ yarı] sürükle','Etrafa bak'],['[ATEŞ]','Basılı tut; basılıyken parmağını kaydırıp nişanı da çevirebilirsin'],['[NİŞAN]','Dürbünü aç / kapat'],['[ZIPLA]','Zıpla'],['[EĞİL]','Eğilmeyi aç / kapat'],['Koşarken [EĞİL]','Kayma'],['[KOŞ]','Sürekli koşmayı aç / kapat'],['[ŞARJ]','Şarjör değiştir'],['[BOMBA]','Hızlı patlayıcı at (yoksa flaş / sis)'],['[Alttaki çubuk]','Silah seç (1–6) · seçili bomba kutusuna tekrar dokun: türünü değiştir'],['[SATIN]','Market'],['[≡] [💬] [⏸]','Skor tablosu · sohbet · duraklat'],['Ayarlar › Tuş düzeni','Tuşları taşı, büyüt, saydamlaştır']],
   modes:[['TAKIM ÖLÜM MAÇI','İki takım (T ve CT). Ölünce birkaç saniye sonra yeniden doğarsın. Hedef öldürme sayısına ilk ulaşan takım kazanır.'],['HERKES TEK','Herkes herkese karşı. Her oyuncunun rengi farklıdır.'],['ELEMELİ','Turlu mod: ölen, tur bitene kadar izler. Tur başında para ve silah alırsın.'],['ANTRENMAN','İnternet gerekmez; botlara karşı oyna. Botlar yol bulur, sesini duyar, duvarın arkasını göremez.'],['TAKIM RENKLERİ','CT mavi, T turuncu. Takım arkadaşlarının başında adı yazar.']],
-  tips:['Hareket ederken ve zıplarken isabet düşer; ateş etmeden önce dur veya eğil.','Kafa vuruşu çok daha fazla hasar verir.','Koşarken eğilerek kayabilir, kayarken zıplayarak hız kazanabilirsin.','Silah sesleri düşmanlara yerini belli eder; botlar sesin geldiği yöne gelir.','Variller vurulunca patlar — yakınında durma.','Flaş patlarken ona bakma, kör olursun.','Ayarlar › Grafik kalitesi “Otomatik” ise oyun cihazına göre ayarlanır ve yavaşlarsa kendini düşürür.']},
+  tips:['Hareket ederken ve zıplarken isabet düşer; ateş etmeden önce dur veya eğil.','Kafa vuruşu çok daha fazla hasar verir.','Koşarken eğilerek kayabilir, kayarken zıplayarak hız kazanabilirsin.','Silah sesleri düşmanlara yerini belli eder; botlar sesin geldiği yöne gelir.','Variller vurulunca patlar — yakınında durma.','Flaş patlarken ona bakma, kör olursun.','Sis bulutunun içinden botlar seni göremez.','Molotof alevinin içinde durma: saniyede yaklaşık 36 hasar verir.','Ayarlar › Grafik kalitesi “Otomatik” ise oyun cihazına göre ayarlanır ve yavaşlarsa kendini düşürür.']},
  en:{tabs:['Computer','Touch','Game modes','Tips'],key:'KEY',act:'ACTION',
-  pc:[['[W] [A] [S] [D]','Move'],['[Mouse]','Look around'],['[Left click]','Fire (hold for automatic weapons)'],['[Right click]','Aim / scope'],['[Shift] + [W]','Sprint'],['[C] or [Ctrl]','Crouch'],['[C] while sprinting','Slide'],['[Space] while sliding','Slide jump (speed boost)'],['[Space]','Jump'],['[R]','Reload'],['[1] [2] [3]','Weapon slots'],['[4]','Knife'],['[5] [6]','Grenade · Flashbang'],['[Q]','Previous weapon'],['[Mouse wheel]','Switch weapon'],['[G]','Quick grenade'],['[F]','Quick flashbang'],['Grenade in hand: [Left] / [Right] click','Throw far / throw near'],['Knife in hand: [Left] / [Right] click','Quick slash / heavy stab'],['[B]','Shop (buy weapons and gear)'],['Shop: [1]–[5] · [←] [→]','Pick item · change tab'],['[Tab] hold','Scoreboard'],['[Enter]','Chat'],['[T]','Team chat'],['[H]','This controls screen'],['[Esc]','Pause']],
-  touch:[['[Left half] drag','Move — push the stick all the way up to sprint'],['[Right half] drag','Look around'],['[FIRE]','Hold; while holding you can slide your finger to aim'],['[AIM]','Toggle scope'],['[JUMP]','Jump'],['[CROUCH]','Toggle crouch'],['[CROUCH] while sprinting','Slide'],['[RUN]','Toggle auto-sprint'],['[RELOAD]','Reload'],['[GRENADE] [FLASH]','Quick grenade · flashbang'],['[SWAP]','Previous weapon'],['[Bottom bar]','Choose weapon (1–6)'],['[BUY]','Shop'],['[≡] [💬] [⏸]','Scoreboard · chat · pause'],['Settings › Button layout','Move, resize and fade buttons']],
+  pc:[['[W] [A] [S] [D]','Move'],['[Mouse]','Look around'],['[Left click]','Fire (hold for automatic weapons)'],['[Right click]','Aim / scope'],['[Shift] + [W]','Sprint'],['[C] or [Ctrl]','Crouch'],['[C] while sprinting','Slide'],['[Space] while sliding','Slide jump (speed boost)'],['[Space]','Jump'],['[R]','Reload'],['[1] [2] [3]','Weapon slots'],['[4]','Melee weapon'],['[5]','Explosive (press again: change type)'],['[6]','Tactical: flash / smoke (press again: change)'],['[Q]','Previous weapon'],['[Mouse wheel]','Switch weapon'],['[G]','Quick explosive throw / place'],['[F]','Quick flash / smoke'],['Grenade in hand: [Left] / [Right] click','Throw far / throw near'],['C4 · Claymore · Mine in hand: [Left] click','Place in front of you'],['Melee: [Left] / [Right] click','Quick hit / heavy hit'],['[B]','Shop (buy weapons and gear)'],['Shop: [1]–[9] · [←] [→]','Pick item · change tab'],['[Tab] hold','Scoreboard'],['[Enter]','Chat'],['[T]','Team chat'],['[H]','This controls screen'],['[Esc]','Pause']],
+  touch:[['[Left half] drag','Move — push the stick all the way up to sprint'],['[Right half] drag','Look around'],['[FIRE]','Hold; while holding you can slide your finger to aim'],['[AIM]','Toggle scope'],['[JUMP]','Jump'],['[CROUCH]','Toggle crouch'],['[CROUCH] while sprinting','Slide'],['[RUN]','Toggle auto-sprint'],['[RELOAD]','Reload'],['[GRENADE]','Quick explosive (or flash / smoke)'],['[Bottom bar]','Choose weapon (1–6) · tap the selected grenade box again to change type'],['[BUY]','Shop'],['[≡] [💬] [⏸]','Scoreboard · chat · pause'],['Settings › Button layout','Move, resize and fade buttons']],
   modes:[['TEAM DEATHMATCH','Two teams (T and CT). You respawn a few seconds after dying. First team to the kill goal wins.'],['FREE FOR ALL','Everyone against everyone. Every player has a different color.'],['ELIMINATION','Round based: if you die you spectate until the round ends. Buy money and weapons at round start.'],['TRAINING','No internet needed; play against bots. Bots find paths, hear your shots and cannot see through walls.'],['TEAM COLORS','CT is blue, T is orange. Teammates have their name above their head.']],
-  tips:['Moving and jumping reduce accuracy; stop or crouch before shooting.','Headshots deal much more damage.','Crouch while sprinting to slide, jump while sliding to gain speed.','Gunshots give away your position; bots move toward the sound.','Barrels explode when shot — keep your distance.','Do not look at a flashbang when it pops or you will be blinded.','With Settings › Graphics quality on “Auto”, the game tunes itself to your device and lowers quality if it slows down.']},
+  tips:['Moving and jumping reduce accuracy; stop or crouch before shooting.','Headshots deal much more damage.','Crouch while sprinting to slide, jump while sliding to gain speed.','Gunshots give away your position; bots move toward the sound.','Barrels explode when shot — keep your distance.','Do not look at a flashbang when it pops or you will be blinded.','Bots cannot see you through a smoke cloud.','Do not stand in molotov fire: it deals about 36 damage per second.','With Settings › Graphics quality on “Auto”, the game tunes itself to your device and lowers quality if it slows down.']},
 };
 function renderHelp(tab){
   const H=HELP[I18N.lang]||HELP.tr; if(tab==null) tab=UI.helpTab!=null?UI.helpTab:(IS_TOUCH?1:0); UI.helpTab=tab;
@@ -4536,8 +4628,8 @@ function musSync(){ const b=$('bMusic'); if(b) b.classList.toggle('off',musVol()
 if(IS_TOUCH){
   const tap=(id,fn)=>{ const b=$(id); if(!b) return; b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('on'); if(state.running&&!state.paused&&player.alive) fn(b); }); const u=()=>b.classList.remove('on'); b.addEventListener('pointerup',u); b.addEventListener('pointercancel',u); b.addEventListener('contextmenu',e=>e.preventDefault()); };
   tap('tSprint',b=>{ UI.runLock=!UI.runLock; b.classList.toggle('active',UI.runLock); });
-  tap('tGren',()=>{ if(inv.he>0) quickGrenade('he'); else toast(I18N.lang==='en'?'No grenades — buy in the shop':'El bomban yok — marketten al'); });
-  tap('tFlash',()=>{ if(inv.flash>0) quickGrenade('flash'); else toast(I18N.lang==='en'?'No flashbangs — buy in the shop':'Flaşın yok — marketten al'); });
+  tap('tGren',()=>{ if(slotN('he')>0) quickGrenade('he'); else if(slotN('flash')>0) quickGrenade('flash'); else nadeHint('he'); });
+  tap('tFlash',()=>{ if(slotN('flash')>0) quickGrenade('flash'); else nadeHint('flash'); });
   tap('tSwap',()=>{ if(inv.last) selectKey(inv.last); });
 }
 
@@ -4568,21 +4660,29 @@ function frame(nowT){
   if(state.running){ let any=false; for(const k in VM) if(VM[k].visible){ any=true; break; } if(any&&!(curDef().scope&&player.adsT>.6)){ renderer.clearDepth(); renderer.render(wScene,wCam); } } }catch(err){ showErr(err); }
 }
 /* ============================== AÇILIŞ ============================== */
-function boot(){
+async function boot(){
   i18nStart();
+  { const bm=$('bootMsg'), bb=document.querySelector('#bootBar i'), bs=$('bootSub'), tot=MODEL_FILES.length+1; let n=0;
+    const tick=()=>{ n++; if(bb) bb.style.width=Math.round(n/tot*100)+'%'; if(bs) bs.textContent=n+' / '+tot; };
+    if(bm) bm.textContent=I18N.lang==='en'?'LOADING WEAPONS AND SOLDIERS...':'SİLAHLAR VE ASKERLER YÜKLENİYOR...';
+    await Promise.all([loadModels(tick),new Promise(r=>loadSoldier(()=>{ tick(); r(); }))]);
+    if(bm) bm.textContent=I18N.lang==='en'?'PREPARING...':'HAZIRLANIYOR...';
+    await new Promise(r=>setTimeout(r,30));
+    buildVMs(); for(const id of WIDX) tpTemplate(id);
+    try{ renderer.compile(wScene,wCam); }catch(e){}
+  }
   QUAL.auto=detectTier(); applyQuality(false);
   $('fpsBox').classList.toggle('hidden',!SET.showFps); musSync();
   if(!SET.name) SET.name='Oyuncu'+(1000+Math.floor(Math.random()*9000));
   $('inName').value=SET.name; applyLayout();
   loadMap(pick(['us','desert','snow']),false);
   showScreen('scrMain');
-  loadSoldier();
   netInit();
   requestAnimationFrame(frame);
   window.__cepheBoot=true; const bl=$('bootLoad'); if(bl) bl.remove();
   if('serviceWorker' in navigator && location.protocol==='https:') setTimeout(()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); },3000);
 }
-boot();
+boot().catch(e=>{ console.error(e); showErr&&showErr(e); });
 </script>
 </body>
 </html>
