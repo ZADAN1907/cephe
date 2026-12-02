@@ -30,6 +30,11 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v6:**
+  - Birinci şahıs silahlar gerçek boyutta ve doğru yerde: kabzayı tutan el ve sol kol ekranda görünüyor.
+  - Zorluk yeniden ayarlandı: kolay gerçekten kolay (botlar geç fark eder, az isabet ettirir, daha az hasar verir).
+  - Mobil: büyük tuşlar, sadece dolu silah kutuları, nişan yardımı ve otomatik ateş (ayarlardan kapatılabilir).
+  - KOŞ tuşu: joystick yarım itilse de tam hız koşar, açıkken nişanı kapatır.
 - **v5:**
   - Gerçekçi el tutuşu: birinci şahısta parmaklar kabzayı ve el kundağını kavrıyor; askerlerin eli silahın gerçek kabza ve el kundağı noktalarında.
   - Esc: bir kez basınca menü, basılı tutunca tam ekrandan çıkış.

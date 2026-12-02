@@ -450,6 +450,26 @@ body.touch #tFlash,body.touch #tSwap{display:none!important}
 #chatQuick.hidden{display:none}
 #chatQuick button{border:1px solid rgba(127,212,255,.5);background:rgba(10,14,20,.85);color:#e9eef5;border-radius:16px;padding:6px 11px;font:600 13px 'Rajdhani',sans-serif;letter-spacing:.5px}
 #chatQuick button.tg{background:#7fd4ff;color:#10141a}
+/* v6: bigger touch buttons */
+body:not(.touch) .touchonly{display:none}
+.tb{font-size:13px}
+#tFire{right:18px;bottom:112px;width:112px;height:112px}
+#tJump{right:20px;bottom:12px;width:82px;height:82px}
+#tAds{right:122px;bottom:12px;width:82px;height:82px}
+#tReload{right:140px;bottom:108px;width:74px;height:74px}
+#tGren{right:146px;bottom:194px;width:66px;height:66px}
+#tCrouch{left:18px;bottom:166px;width:78px;height:78px}
+#tSprint{left:106px;bottom:196px;width:72px;height:72px}
+#tPause{width:52px;height:52px;right:66px} #tChat{width:52px;height:52px;right:66px;top:68px} #tBuy{width:56px;height:56px;top:66px} #tSb{width:52px;height:52px}
+.tb svg{width:26px;height:26px}
+#tFire svg{width:34px;height:34px}
+body.touch #hotbar .hb{width:62px;height:54px}
+body.touch #hotbar .hb b{font-size:11.5px}
+@media (max-height:380px){
+#tFire{right:14px;bottom:96px;width:98px;height:98px}#tJump{right:16px;bottom:10px;width:72px;height:72px}#tAds{right:104px;bottom:10px;width:72px;height:72px}
+#tReload{right:122px;bottom:92px;width:64px;height:64px}#tGren{right:124px;bottom:164px;width:58px;height:58px}
+#tCrouch{left:14px;bottom:146px;width:68px;height:68px}#tSprint{left:92px;bottom:172px;width:62px;height:62px}
+body.touch #hotbar .hb{width:56px;height:48px}}
 </style>
 </head>
 <body>
@@ -546,7 +566,7 @@ body.touch #tFlash,body.touch #tSwap{display:none!important}
   </div>
   <div class="menuFx"></div>
   <button id="bMusic" title="Müzik" aria-label="Müzik"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
-  <div class="verTag">v5.0</div>
+  <div class="verTag">v6.0</div>
   <div class="net" id="netStat"><i></i><span>Bağlantı kontrol ediliyor...</span></div>
   <button id="fsBtn" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path class="a" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="b" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 </div>
@@ -636,7 +656,9 @@ body.touch #tFlash,body.touch #tSwap{display:none!important}
     <div class="field"><label>MÜZİK SESİ</label><div class="rng"><input type="range" id="stMusic" min="0" max="100"><b id="stMusicV"></b></div></div>
     <div class="field"><label>GÖRÜŞ ALANI (FOV)</label><div class="rng"><input type="range" id="stFov" min="65" max="100"><b id="stFovV"></b></div></div>
     <div class="field"><label class="chk"><input type="checkbox" id="stShadow"> GÖLGELER (kapatırsan FPS artar)</label></div>
-    <div class="field"><label class="chk"><input type="checkbox" id="stFps"> FPS GÖSTER</label></div>
+    <div class="field"><label class="chk"><input type="checkbox" id="stFps"> FPS GÖSTER</label>
+<label class="chk touchonly"><input type="checkbox" id="stAim"> NİŞAN YARDIMI (mobil)</label>
+<label class="chk touchonly"><input type="checkbox" id="stAuto"> OTOMATİK ATEŞ (mobil: nişangah düşmana gelince ateş eder)</label></div>
     <div class="field" id="fLay" style="display:none"><button class="btn ghost" id="bLayout" style="font-size:18px;letter-spacing:3px">TUŞ DÜZENİNİ ÖZELLEŞTİR</button></div>
     <div class="btns"><button class="btn" id="bStBack">KAYDET VE GERİ</button></div>
   </div>
@@ -762,7 +784,7 @@ const EN=new Map(Object.entries({
 'Sunucular yükleniyor...':'Loading servers...','SUNUCU':'SERVER','MOD':'MODE','OYUNCU':'PLAYER','ÖLDÜRME':'KILLS','ÖLÜM':'DEATHS',
 'MAÇ BİTTİ':'MATCH OVER','MAÇI KAZANDIN':'YOU WON THE MATCH','MAÇI KAZANDINIZ':'YOUR TEAM WON','MAÇI KAYBETTİNİZ':'YOUR TEAM LOST','TURU KAZANDIN':'ROUND WON','TURU KAYBETTİN':'ROUND LOST','TUR BİTTİ':'ROUND OVER','Yeni maç birazdan başlıyor':'A new match starts soon','KAFA ATIŞI':'HEADSHOT','İKİLİ ÖLDÜRME':'DOUBLE KILL','ÜÇLÜ ÖLDÜRME':'TRIPLE KILL','DÖRTLÜ ÖLDÜRME':'QUAD KILL','SERİ KATİL':'RAMPAGE',
 'AÇIK ODA':'PUBLIC ROOM','GİZLİ ODA':'PRIVATE ROOM','SÜRE SINIRSIZ':'NO TIME LIMIT','YÖNETİM':'ADMIN',
-'Bilgisayar':'Computer','Dokunmatik':'Touch','Oyun modları':'Game modes','İpuçları':'Tips','KAPAT':'CLOSE',"TAKIM BÜYÜKLÜĞÜ":"TEAM SIZE","ZORLUK":"DIFFICULTY","KOLAY":"EASY","ZOR":"HARD","UZMAN":"EXPERT","(TELSİZ)":"(RADIO)","TELSİZ":"RADIO","Çok hızlı yazıyorsun":"You are typing too fast","İnternet gerekmez. İki takımda eşit oyuncu (sen + botlar). Botlar da senin gibi $800 ve tabancayla başlar, öldürdükçe para kazanıp silah alır. Telsiz komutları için Z tuşuna bas.":"No internet needed. Equal players on both teams (you + bots). Bots start like you with $800 and a pistol, earn money from kills and buy weapons. Press Z for radio commands.","Peşindeyim.":"Right behind you.","Tamam, geliyorum.":"Okay, coming.","Gidiyoruz!":"Moving out!","Hücum!":"Go go go!","Burayı tutuyorum.":"Holding here.","Tamam, bekliyorum.":"Okay, waiting.","Geri çekiliyorum!":"Falling back!","Geliyorum!":"On my way!","Dayan, yoldayım!":"Hold on, coming!","Anlaşıldı.":"Roger that.","Gördüm.":"Copy.","Yakaladım!":"Got you!","Bir sonrakine dikkat et.":"Watch out next time.","Kolay lokma!":"Too easy!","Hah!":"Ha!","Bu benim bölgem.":"My turf.","İyi atış!":"Nice shot!","Şanslıydın...":"Lucky...","Rövanş istiyorum!":"I want a rematch!","Nereden çıktın?":"Where did you come from?","Selam!":"Hi!","Aleyküm selam.":"Hello.","Hoş geldin!":"Welcome!","İyiyim, sen?":"Good, you?","Savaşıyoruz işte.":"Just fighting.","Bilmem...":"No idea...","Belki!":"Maybe!","Sanmıyorum.":"I doubt it.","iyi oyundu!":"good game!","SAVAŞ BIÇAĞI":"COMBAT KNIFE","HANÇER":"DAGGER","MUTFAK BIÇAĞI":"KITCHEN KNIFE","KUNAİ":"KUNAI","PALA":"MACHETE","YANGIN BALTASI":"FIRE AXE","TAKTİK TOMAHAWK":"TACTICAL TOMAHAWK","SAVAŞ BALTASI":"BATTLE AXE","KÜREK":"SHOVEL","MIZRAK":"SPEAR","COP":"BATON","LEVYE":"CROWBAR","BİJON ANAHTARI":"TIRE IRON","ÇEKİÇ":"HAMMER","PASLI BORU":"RUSTY PIPE","ÇİVİLİ SOPA":"NAIL BAT","GÜRZ":"MACE","SAVAŞ ÇEKİCİ":"WAR HAMMER","BALYOZ":"SLEDGEHAMMER","EL BOMBASI":"FRAG GRENADE","SAPLI EL BOMBASI":"STICK GRENADE","BORU BOMBASI":"PIPE BOMB","MOLOTOF":"MOLOTOV","C4 PATLAYICI":"C4 EXPLOSIVE","KLEYMOR MAYINI":"CLAYMORE MINE","TANKSAVAR MAYINI":"ANTI-TANK MINE","FLAŞ BOMBASI":"FLASHBANG","SİS BOMBASI":"SMOKE GRENADE","İŞARET TABANCASI":"FLARE GUN","POMPALI TÜFEK":"PUMP SHOTGUN","KESKİN NİŞANCI TÜFEĞİ":"SNIPER RIFLE","SAPLI":"STICK","BORU":"PIPE","KLEYMOR":"CLAYMORE","MAYIN":"MINE","SİS":"SMOKE","FİŞEK":"FLARE","MUTFAK":"KITCHEN","BALTA":"AXE","S.BALTA":"B.AXE","BİJON":"T.IRON","SOPA":"BAT","S.ÇEKİÇ":"W.HAMMER","T.HAWK":"T.HAWK","BIÇAKLAR":"KNIVES","BALTA / KÜREK":"AXES / SHOVEL","SOPALAR":"BLUNT","BOMBALAR":"GRENADES","YAKIN DÖVÜŞ":"MELEE","PATLAYICI":"EXPLOSIVE","TAKTİK":"TACTICAL","MENZİL":"RANGE","SİLAHLAR VE ASKERLER YÜKLENİYOR...":"LOADING WEAPONS AND SOLDIERS...","HAZIRLANIYOR...":"PREPARING...","Patlayıcın yok — marketten al":"No explosives — buy in the shop","Taktik bomban yok — marketten al":"No tactical grenades — buy in the shop","En fazla 5 patlayıcı taşıyabilirsin":"You can carry at most 5 explosives","Klasik parça tesirli bomba. En fazla 2.":"Classic fragmentation grenade. Max 2.","Uzağa atılır, geniş patlama alanı.":"Throws far, large blast radius.","Kısa fitilli, hızlı patlar.":"Short fuse, explodes fast.","Çarptığı yerde 7 saniye yanan alev alanı.":"Burns for 7 seconds where it lands.","Düşmanı geçici kör eder. En fazla 2.":"Temporarily blinds enemies. Max 2.","Görüşü kapatan sis bulutu (botlar da göremez).":"Smoke cloud that blocks vision (bots too).","Yere yerleştir, 5 saniye sonra büyük patlama.":"Place it; big blast after 5 seconds.","Baktığın yöne kurulur; önünden düşman geçince patlar.":"Faces where you look; explodes when an enemy passes in front.","Yere gömülür; üstüne basan düşmanı patlatır.":"Explodes when an enemy steps on it.",'veya':'or','OYUNA GİR':'ENTER GAME','MAKS':'MAX','SENDE':'OWNED','MARKET':'SHOP','KONTROLLER':'CONTROLS','Müzik':'Music','El bomban yok — marketten al':'No grenades — buy in the shop','Flaşın yok — marketten al':'No flashbangs — buy in the shop','EYLEM':'ACTION','TUŞ':'KEY',
+'Bilgisayar':'Computer','Dokunmatik':'Touch','Oyun modları':'Game modes','İpuçları':'Tips','KAPAT':'CLOSE',"NİŞAN YARDIMI (mobil)":"AIM ASSIST (mobile)","OTOMATİK ATEŞ (mobil: nişangah düşmana gelince ateş eder)":"AUTO FIRE (mobile: fires when the crosshair is on an enemy)","KOŞU AÇIK":"SPRINT ON","KOŞU KAPALI":"SPRINT OFF","TAKIM BÜYÜKLÜĞÜ":"TEAM SIZE","ZORLUK":"DIFFICULTY","KOLAY":"EASY","ZOR":"HARD","UZMAN":"EXPERT","(TELSİZ)":"(RADIO)","TELSİZ":"RADIO","Çok hızlı yazıyorsun":"You are typing too fast","İnternet gerekmez. İki takımda eşit oyuncu (sen + botlar). Botlar da senin gibi $800 ve tabancayla başlar, öldürdükçe para kazanıp silah alır. Telsiz komutları için Z tuşuna bas.":"No internet needed. Equal players on both teams (you + bots). Bots start like you with $800 and a pistol, earn money from kills and buy weapons. Press Z for radio commands.","Peşindeyim.":"Right behind you.","Tamam, geliyorum.":"Okay, coming.","Gidiyoruz!":"Moving out!","Hücum!":"Go go go!","Burayı tutuyorum.":"Holding here.","Tamam, bekliyorum.":"Okay, waiting.","Geri çekiliyorum!":"Falling back!","Geliyorum!":"On my way!","Dayan, yoldayım!":"Hold on, coming!","Anlaşıldı.":"Roger that.","Gördüm.":"Copy.","Yakaladım!":"Got you!","Bir sonrakine dikkat et.":"Watch out next time.","Kolay lokma!":"Too easy!","Hah!":"Ha!","Bu benim bölgem.":"My turf.","İyi atış!":"Nice shot!","Şanslıydın...":"Lucky...","Rövanş istiyorum!":"I want a rematch!","Nereden çıktın?":"Where did you come from?","Selam!":"Hi!","Aleyküm selam.":"Hello.","Hoş geldin!":"Welcome!","İyiyim, sen?":"Good, you?","Savaşıyoruz işte.":"Just fighting.","Bilmem...":"No idea...","Belki!":"Maybe!","Sanmıyorum.":"I doubt it.","iyi oyundu!":"good game!","SAVAŞ BIÇAĞI":"COMBAT KNIFE","HANÇER":"DAGGER","MUTFAK BIÇAĞI":"KITCHEN KNIFE","KUNAİ":"KUNAI","PALA":"MACHETE","YANGIN BALTASI":"FIRE AXE","TAKTİK TOMAHAWK":"TACTICAL TOMAHAWK","SAVAŞ BALTASI":"BATTLE AXE","KÜREK":"SHOVEL","MIZRAK":"SPEAR","COP":"BATON","LEVYE":"CROWBAR","BİJON ANAHTARI":"TIRE IRON","ÇEKİÇ":"HAMMER","PASLI BORU":"RUSTY PIPE","ÇİVİLİ SOPA":"NAIL BAT","GÜRZ":"MACE","SAVAŞ ÇEKİCİ":"WAR HAMMER","BALYOZ":"SLEDGEHAMMER","EL BOMBASI":"FRAG GRENADE","SAPLI EL BOMBASI":"STICK GRENADE","BORU BOMBASI":"PIPE BOMB","MOLOTOF":"MOLOTOV","C4 PATLAYICI":"C4 EXPLOSIVE","KLEYMOR MAYINI":"CLAYMORE MINE","TANKSAVAR MAYINI":"ANTI-TANK MINE","FLAŞ BOMBASI":"FLASHBANG","SİS BOMBASI":"SMOKE GRENADE","İŞARET TABANCASI":"FLARE GUN","POMPALI TÜFEK":"PUMP SHOTGUN","KESKİN NİŞANCI TÜFEĞİ":"SNIPER RIFLE","SAPLI":"STICK","BORU":"PIPE","KLEYMOR":"CLAYMORE","MAYIN":"MINE","SİS":"SMOKE","FİŞEK":"FLARE","MUTFAK":"KITCHEN","BALTA":"AXE","S.BALTA":"B.AXE","BİJON":"T.IRON","SOPA":"BAT","S.ÇEKİÇ":"W.HAMMER","T.HAWK":"T.HAWK","BIÇAKLAR":"KNIVES","BALTA / KÜREK":"AXES / SHOVEL","SOPALAR":"BLUNT","BOMBALAR":"GRENADES","YAKIN DÖVÜŞ":"MELEE","PATLAYICI":"EXPLOSIVE","TAKTİK":"TACTICAL","MENZİL":"RANGE","SİLAHLAR VE ASKERLER YÜKLENİYOR...":"LOADING WEAPONS AND SOLDIERS...","HAZIRLANIYOR...":"PREPARING...","Patlayıcın yok — marketten al":"No explosives — buy in the shop","Taktik bomban yok — marketten al":"No tactical grenades — buy in the shop","En fazla 5 patlayıcı taşıyabilirsin":"You can carry at most 5 explosives","Klasik parça tesirli bomba. En fazla 2.":"Classic fragmentation grenade. Max 2.","Uzağa atılır, geniş patlama alanı.":"Throws far, large blast radius.","Kısa fitilli, hızlı patlar.":"Short fuse, explodes fast.","Çarptığı yerde 7 saniye yanan alev alanı.":"Burns for 7 seconds where it lands.","Düşmanı geçici kör eder. En fazla 2.":"Temporarily blinds enemies. Max 2.","Görüşü kapatan sis bulutu (botlar da göremez).":"Smoke cloud that blocks vision (bots too).","Yere yerleştir, 5 saniye sonra büyük patlama.":"Place it; big blast after 5 seconds.","Baktığın yöne kurulur; önünden düşman geçince patlar.":"Faces where you look; explodes when an enemy passes in front.","Yere gömülür; üstüne basan düşmanı patlatır.":"Explodes when an enemy steps on it.",'veya':'or','OYUNA GİR':'ENTER GAME','MAKS':'MAX','SENDE':'OWNED','MARKET':'SHOP','KONTROLLER':'CONTROLS','Müzik':'Music','El bomban yok — marketten al':'No grenades — buy in the shop','Flaşın yok — marketten al':'No flashbangs — buy in the shop','EYLEM':'ACTION','TUŞ':'KEY',
 }));
 const EN_RX=[
  [/^YENİDEN DOĞMA: (\d+)$/,'RESPAWN: $1'],[/^TUR (\d+)$/,'ROUND $1'],[/^(\d+) TUR$/,'$1 ROUNDS'],[/^(\d+) KILL$/,'$1 KILLS'],[/^(\d+) DK$/,'$1 MIN'],[/^(\d+)\/(\d+) oyuncu$/,'$1/$2 players'],
@@ -1898,12 +1920,12 @@ function finish(g,o){ g.userData=Object.assign({lhRest:o.lh.position.clone(),mag
 /* ============================== REAL WEAPON MODELS (GLB) ============================== */
 /* measurements: real meters, frame after rot (muzzle -Z, top +Y). bore=[x,y] barrel axis, muz=muzzle z, grip/fore=[z,y], sight=[y,z] */
 const GUNM={
-  ak:{f:'w_ak',keep:['Magazine'],bore:[-.0025,-.008],muz:-.316,grip:[.29,-.085],fore:[-.03,-.035],sight:[.040,.06],t:'rifle'},
-  m4:{f:'w_m4',keep:['Magazine'],bore:[-.0007,.0205],muz:-.536,grip:[.09,-.07],fore:[-.2,-.005],sight:[.082,.07],t:'rifle'},
+  ak:{f:'w_ak',keep:['Magazine'],bore:[-.0025,-.008],muz:-.316,grip:[.29,-.085],fore:[.03,-.035],sight:[.040,.06],t:'rifle'},
+  m4:{f:'w_m4',keep:['Magazine'],bore:[-.0007,.0205],muz:-.536,grip:[.09,-.07],fore:[-.13,-.005],sight:[.082,.07],t:'rifle'},
   grease:{f:'w_grease',keep:['Magazine'],bore:[0,.006],muz:-.338,grip:[.165,-.09],fore:[-.087,-.078],sight:[.058,.177],t:'smg'},
-  suomi:{f:'w_suomi',keep:['Magazine'],bore:[-.0043,.031],muz:-.449,grip:[.13,-.02],fore:[-.19,0],sight:[.072,.01],t:'smg'},
+  suomi:{f:'w_suomi',keep:['Magazine'],bore:[-.0043,.031],muz:-.449,grip:[.13,-.02],fore:[-.12,0],sight:[.072,.01],t:'smg'},
   shotgun:{f:'w_shotgun',keep:['Fore_Stock'],pump:'Fore_Stock',bore:[-.0014,.029],muz:-.405,grip:[.46,-.042],fore:[-.055,-.03],sight:[.056,.42],t:'shotgun'},
-  sniper:{f:'w_sniper',rot:[-10.4,0,0],keep:['Magazine'],partOff:{Magazine:[0,.012,0]},bore:[-.004,.036],muz:-.523,grip:[.30,-.03],fore:[-.08,-.005],sight:[.074,.327],t:'sniper'},
+  sniper:{f:'w_sniper',rot:[-10.4,0,0],keep:['Magazine'],partOff:{Magazine:[0,.012,0]},bore:[-.004,.036],muz:-.523,grip:[.30,-.03],fore:[-.02,-.005],sight:[.074,.327],t:'sniper'},
   luger:{f:'w_luger',rot:[0,180,0],keep:['Clip'],mag:'Clip',partOff:{Clip:[.03,0,-.068]},bore:[.028,.057],muz:-.174,grip:[0,-.005],sight:[.066,.06],t:'pistol'},
   makarov:{f:'w_makarov',keep:['Magazine'],partOff:{Magazine:[0,.004,-.098]},bore:[.005,.05],muz:-.13,grip:[0,-.01],sight:[.062,.03],t:'pistol'},
   flare:{f:'w_flare',nodeFix:{Barrel:{q:[0,0,0,1]}},bore:[0,.0335],muz:-.131,grip:[.075,-.015],sight:[.052,.03],t:'pistol'},
@@ -1950,8 +1972,8 @@ function bakeModel(file,cfg){
   }
   out.userData.box=box; return out;
 }
-const VMK=1.4;
-const VM_BASE={rifle:[.21,-.36,-.30],smg:[.21,-.34,-.30],shotgun:[.21,-.35,-.27],sniper:[.21,-.37,-.30],pistol:[.175,-.25,-.24]};
+const VMK=1.0;
+const VM_BASE={rifle:[.13,-.155,-.36],smg:[.13,-.15,-.35],shotgun:[.13,-.155,-.35],sniper:[.13,-.16,-.36],pistol:[.11,-.12,-.33]};
 function vmGunGLB(id){
   const c=GUNM[id], O=V3(c.bore[0],c.grip[1],c.grip[0]), P=(x,y,z)=>V3((x-O.x)*VMK,(y-O.y)*VMK,(z-O.z)*VMK);
   const g=new THREE.Group(), m=bakeModel(c.f,{rot:c.rot,nodeFix:c.nodeFix,keep:c.keep,partOff:c.partOff,origin:O,scale:VMK});
@@ -1966,7 +1988,7 @@ function vmGunGLB(id){
   if(c.pump){ const pp=m.userData.parts[c.pump]; if(pp){ m.remove(pp); g.add(pp); pump=pp; } }
   const muz=P(c.bore[0],c.bore[1],c.muz), s=P(c.bore[0],c.sight[0],c.sight[1]);
   const base=VM_BASE[c.t], hip=[base[0]-rh.position.x,base[1]-rh.position.y,base[2]-rh.position.z];
-  const ads=[-s.x,-s.y,(pistol?-.45:-.22)-s.z];
+  const ads=[-s.x,-s.y,(pistol?-.38:-.17)-s.z];
   const o={mag,lh,rh,muz,ej:V3(.05,P(0,c.bore[1],0).y+.01,-.15),kind:pistol?'pistol':'mag',hip,ads,
     fp:{rA:[.012,.035,-.025],lA:pistol?[-.03,.0,.02]:[0,.035,0],rDir:'rGrip',lDir:pistol?'lCup':'lFore',lOn:!pistol}};
   if(id==='shotgun'){
@@ -1976,7 +1998,7 @@ function vmGunGLB(id){
   return finish(g,o);
 }
 /* melee: holding poses. hold: knife | one | two | spear */
-const MEL_HOLD={knife:{r:[-.32,0,.06],hip:[.2,-.2,-.38],k:1.05},one:{r:[-.62,.1,.32],hip:[.24,-.26,-.42],k:1.0},two:{r:[-.62,.18,.42],hip:[.22,-.3,-.46],k:.9,lh:.3},spear:{r:[-1.42,.05,.08],hip:[.16,-.2,-.25],k:.9,lh:.45}};
+const MEL_HOLD={knife:{r:[-.32,0,.06],hip:[.17,-.16,-.4],k:1.05},one:{r:[-.62,.1,.32],hip:[.2,-.2,-.44],k:1.0},two:{r:[-.62,.18,.42],hip:[.19,-.22,-.48],k:.9,lh:.3},spear:{r:[-1.42,.05,.08],hip:[.15,-.17,-.32],k:.9,lh:.45}};
 function meleeModel(id,k){
   const d=WDEF[id], c=MELM[d.model]||{};
   const raw=bakeModel(d.model,{rot:c.rot}); const b=raw.userData.box;
@@ -2005,7 +2027,7 @@ function vmNade(id){
   if(d.place) body.rotation.set(-.3,.4,0);
   const lever=new THREE.Group(); g.add(lever);
   const rh=handG(g,0,-.07,.04), lh=handG(g,0,-.4,.1,true); lh.position.copy(HIDDEN); rh.rotation.x=-.5;
-  return finish(g,{body,lever,lh,rh,muz:V3(0,0,-.1),kind:'gren',hip:[.17,-.15,-.34],ads:[.17,-.15,-.34],fp:{rA:[0,.05,0],lA:[0,.03,0],rDir:'rOne',lDir:'lCup',lOn:false}});
+  return finish(g,{body,lever,lh,rh,muz:V3(0,0,-.1),kind:'gren',hip:[.15,-.12,-.36],ads:[.15,-.12,-.36],fp:{rA:[0,.05,0],lA:[0,.03,0],rDir:'rOne',lDir:'lCup',lOn:false}});
 }
 const VM={};
 function buildVMs(){
@@ -2129,7 +2151,7 @@ function fitHand(grp,R,pos,b,a,sd,o={}){
   const h=handMesh(R,o); b=b.clone().normalize(); a=a.clone().addScaledVector(b,-a.dot(b)).normalize();
   _hb.makeBasis(b,a,V3().crossVectors(b,a)); h.quaternion.setFromRotationMatrix(_hb); h.position.fromArray(pos); grp.add(h);
   h.updateMatrix(); const w=h.userData.wrist.clone().applyMatrix4(h.matrix), d=sd.clone().normalize(), L=o.len||.34;
-  const cf=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.03,12),knuckM), sl=new THREE.Mesh(new THREE.CylinderGeometry(.037,.046,L,12),sleeve);
+  const cf=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.03,12),knuckM), sl=new THREE.Mesh(new THREE.CylinderGeometry(.034,.05,L,12),sleeve);
   const q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d);
   cf.quaternion.copy(q); cf.position.copy(w).addScaledVector(d,.022); sl.quaternion.copy(q); sl.position.copy(w).addScaledVector(d,.035+L/2);
   grp.add(cf,sl); return h;
@@ -2151,9 +2173,9 @@ function handsFor(id,vm){
   } else {
     const c=GUNM[id]; if(!c) return; const pistol=c.t==='pistol';
     const ga=V3(0,1,0).applyAxisAngle(X,-.28); // grip slant
-    fitHand(u.rh,pistol?.019:.021,[0,.04,-.03],X,ga,V3(.22,-.42,.88));
+    fitHand(u.rh,pistol?.019:.021,[0,.04,-.03],X,ga,V3(.2,-.62,.76),{len:.28});
     if(pistol){ fitHand(u.lh,.024,[.004,.03,-.004],X.clone().negate(),ga,V3(-.3,-.55,.78),{curl:.8}); u.lhAuto=1; }
-    else fitHand(u.lh,id==='shotgun'?.032:.028,[0,.045,0],V3(-.72,-.69,0),V3(0,0,1),V3(-.35,-.8,.48));
+    else fitHand(u.lh,id==='shotgun'?.032:.028,[0,.045,0],V3(-.72,-.69,0),V3(0,0,1),V3(-.55,-.5,.67),{len:.32});
   }
 }
 
@@ -2201,13 +2223,13 @@ function shellPose(vm,r,out){
   } else {
     const k=r.pt/CLIP_DUR.sg_pump, back=sm(0,.4,k)-sm(.5,.9,k);
     const tl=1-sm(0,.2,k); out.rz+=-.5*tl; out.rx+=.2*tl;
-    u.pump.position.z=u.pumpZ+.13*back; u.lh.position.z=u.lhZ+.13*back; u.lh.position.y=lerp(-.3,u.lhY,sm(0,.25,k));
+    u.pump.position.z=u.pumpZ+.095*back; u.lh.position.z=u.lhZ+.095*back; u.lh.position.y=lerp(-.3,u.lhY,sm(0,.25,k));
     u.lh.position.x=0;
   }
 }
 function pumpPose(vm,k,out){ // atıştan sonra pompalama
   const u=vm.userData, back=sm(.26,.40,k)-sm(.66,.80,k);
-  u.pump.position.z=u.pumpZ+.13*back; u.lh.position.z=u.lhZ+.13*back;
+  u.pump.position.z=u.pumpZ+.095*back; u.lh.position.z=u.lhZ+.095*back;
   const t=sm(.22,.34,k)-sm(.76,.9,k); out.rz+=-.22*t; out.rx+=.05*t;
 }
 function gunKickPose(out){ out.pz+=W.kick*.06; out.rx+=W.kick*.07; }
@@ -2478,7 +2500,7 @@ function updateWeapon(dt){
   if(player.frozen||state.paused) return;
   if(d.type==='knife'){ if(mouse.l) knifeAttack(false); else if(mouse.r) knifeAttack(true); }
   else if(d.type==='gren'){ if(!W.held&&(mouse.l||mouse.r)&&!W.thr&&!W.swap&&!W.rel){ W.held=true; startThrow(mouse.l?1:.3); } }
-  else if(mouse.l&&!W.swap&&!W.thr&&state.time>=W.next){
+  else if((mouse.l||UI.autoFire)&&!W.swap&&!W.thr&&state.time>=W.next){
     const a=inv.ammo[d.id]; if(!a) return;
     if(W.rel){ if(W.rel.kind==='shell'&&a.mag>0){ cancelReload(); } else return; }
     if(a.mag<=0){ if(!W.held){ if(a.res>0) startReload(); else SND.empty(); W.held=true; } return; }
@@ -3182,7 +3204,7 @@ function botFire(a,target,dist){
   a.mag--;
   const tp=V3(target.x,target.y,target.z);
   const mv=Math.hypot(a.body.velocity.x,a.body.velocity.z);
-  const hitP=Math.min(.93,clamp(.82-dist/(cfg.R*2.4),.05,.82)*D.acc*(target.speed>5?.8:1)*(a.blindT>0?.3:1)*(mv>1.5?.72:1)*(a.crouch?1.1:1));
+  const hitP=Math.min(.93,clamp(.82-dist/(cfg.R*2.4),.05,.82)*D.acc*(target.speed>5?D.mov:1)*(a.blindT>0?.3:1)*(mv>1.5?.72:1)*(a.crouch?1.1:1));
   const hit=Math.random()<hitP;
   const end=tp.clone(); if(!hit) end.add(V3(rand(-1.5,1.5),rand(-.9,.9),rand(-1.5,1.5)));
   const dir=end.clone().sub(from).normalize(), muz=from.clone().addScaledVector(dir,.9);
@@ -3254,7 +3276,7 @@ function updateBots(dt){
       for(const c of cands){
         const dx=c.x-bp.x, dz=c.z-bp.z, d=Math.hypot(dx,dz); if(d>95) continue;
         const dot=(dx*fx+dz*fz)/Math.max(d,.01);
-        if(!(d<6||dot>.3||a.alertT>0||(c.id===a.tgtId&&a.memT>5))) continue;
+        if(!(d<6||dot>(DIFF[CFG.diff]||DIFF.normal).fov||a.alertT>0||(c.id===a.tgtId&&a.memT>5))) continue;
         _bt.set(c.x,c.y,c.z); let vis=clearLOS(eye,_bt); if(!vis){ _bt.y=c.hy; vis=clearLOS(eye,_bt); } if(vis&&SMOKES.length&&smokeBlock(eye,_bt)) vis=false;
         if(!vis) continue;
         const sc=d*(c.id===a.tgtId?.6:1)*(dot>.3?1:1.4);
@@ -3280,7 +3302,7 @@ function updateBots(dt){
       }
       a.aimT+=dt;
       const facing=Math.abs(angDiff(a.ty,faceYaw))<.3;
-      if(facing&&a.aimT>cfg.aim&&dist<75&&state.phase!=='freeze'&&!botFriendInLine(a,eye,tg)){ a.shootT-=dt; if(a.shootT<=0){ botFire(a,tg,dist); a.shootT=cfg.rate*rand(.9,1.6); } }
+      if(facing&&a.aimT>cfg.aim&&dist<(cfg.range||75)&&state.phase!=='freeze'&&!botFriendInLine(a,eye,tg)){ a.shootT-=dt; if(a.shootT<=0){ botFire(a,tg,dist); a.shootT=cfg.rate*rand(.9,1.6); } }
     } else {
       // ---- av / devriye: yol bularak yürü, duvarlara girme ----
       a.crouch=false; a.pitch=a.tpitch=0;
@@ -3311,14 +3333,14 @@ function updateBots(dt){
 }
 
 /* ============================== v5: bot economy, difficulty, radio / chat ============================== */
-const DIFF={easy:{acc:.55,react:1.8,hs:.04},normal:{acc:1,react:1,hs:.1},hard:{acc:1.3,react:.65,hs:.18},expert:{acc:1.6,react:.42,hs:.28}};
+const DIFF={easy:{acc:.24,react:2.8,hs:.02,dmg:.55,rate:1.8,fov:.62,range:38,mov:.45},normal:{acc:.45,react:1.5,hs:.06,dmg:.75,rate:1.3,fov:.45,range:55,mov:.65},hard:{acc:.95,react:.85,hs:.13,dmg:1,rate:1.05,fov:.3,range:70,mov:.8},expert:{acc:1.35,react:.5,hs:.22,dmg:1,rate:1,fov:.2,range:80,mov:.9}};
 const BOT_PREF=['rifle','smg','sniper','rifle','shotgun','smg','rifle','sniper'];
 const BOT_SHOP={rifle:['m4','ak','suomi','grease'],smg:['suomi','grease'],sniper:['sniper','ak','grease'],shotgun:['shotgun','grease']};
 const TYPE_R={pistol:28,smg:34,shotgun:14,rifle:58,sniper:120};
 function botArm(a,w){
   const d=WDEF[w]||WDEF.luger, D=DIFF[CFG.diff]||DIFF.normal;
   a.wid=d.id; a.mag=d.mag; a.relUntil=0;
-  a.cfg={w:d.id,dmg:d.dmg*(d.pellets?d.pellets*.55:1),rate:Math.max(.07,d.rate),aim:(d.type==='sniper'?.85:d.type==='pistol'?.42:.5)*D.react,spd:4.05*(d.speed||1),R:TYPE_R[d.type]||40,hs:d.hs||2};
+  a.cfg={w:d.id,dmg:d.dmg*(d.pellets?d.pellets*.55:1)*D.dmg,range:D.range,rate:Math.max(.07,d.rate)*D.rate,aim:(d.type==='sniper'?.85:d.type==='pistol'?.42:.5)*D.react,spd:4.05*(d.speed||1),R:TYPE_R[d.type]||40,hs:d.hs||2};
   if(a.group) setActorWeapon(a,d.idx);
 }
 /* like a player: buys the best weapon from its preference list it can afford; keeps money for armor */
@@ -3412,6 +3434,39 @@ function escPause(){
   if(!state.running||state.paused) return;
   UI.ignoreUnlock=true; try{ if(document.pointerLockElement) document.exitPointerLock(); }catch(e){} setTimeout(()=>{ UI.ignoreUnlock=false; },300);
   showPause();
+}
+
+/* ============================== v6: mobile aim assist + auto fire ============================== */
+const _maF=V3(),_maD=V3(),_maC=V3(),_maT=V3();
+function mobileAssist(dt){
+  UI.autoFire=false; UI.aaFric=1;
+  if(!IS_TOUCH||!state.running||state.paused||!player.alive||UI.chatOpen||UI.buyOpen) return;
+  const aa=SET.aimAssist!==false, af=SET.autoFire!==false; if(!aa&&!af) return;
+  const d=curDef(); if(d.type==='knife'||d.type==='gren') return;
+  camera.getWorldPosition(_maC); camera.getWorldDirection(_maF);
+  let best=null,bAng=1e9,bDist=0;
+  for(const a of actors.values()){
+    if(!a.alive||a.id===MY_ID||!isFoe(a.team,player.team)||!a.group) continue;
+    const g=a.group.position; _maT.set(g.x,g.y+(a.crouch?.95:1.25),g.z); _maD.copy(_maT).sub(_maC);
+    const dist=_maD.length(); if(dist>65||dist<.6) continue; _maD.divideScalar(dist);
+    const ang=Math.acos(clamp(_maD.dot(_maF),-1,1)); if(ang>.17||ang>=bAng) continue;
+    if(!clearLOS(_maC,_maT)) continue;
+    best=a; bAng=ang; bDist=dist;
+  }
+  if(!best) return;
+  const hitR=Math.atan(.42/bDist);
+  if(aa){
+    UI.aaFric=bAng<hitR*2.2?.55:1;   // the view slows down while on the target
+    if(touchMove.x||touchMove.y||UI.lookActive||mouse.l){   // pull only while the player is moving / aiming
+      const g=best.group.position, tx=g.x-_maC.x, ty=g.y+(best.crouch?.95:1.25)-_maC.y, tz=g.z-_maC.z;
+      const wy=Math.atan2(-tx,-tz), wp=Math.atan2(ty,Math.hypot(tx,tz));
+      let dy=wy-player.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+      const k=Math.min(1,dt*3.2)*(bAng<hitR?.45:1);
+      player.yaw+=dy*k; player.pitch=clamp(player.pitch+(wp-player.pitch)*k*.8,-1.5,1.5);
+    }
+  }
+  const am=inv.ammo[d.id];
+  if(af&&am&&am.mag>0&&!W.rel&&bAng<Math.max(.02,hitR)&&!(d.scope&&player.adsT<.8)) UI.autoFire=true;
 }
 
 /* ============================== FIREBASE ÇOK OYUNCULU ============================== */
@@ -3760,7 +3815,7 @@ function sendChat(msg,teamOnly){
   botReplyTo(msg);
 }
 function clearInput(){
-  mouse.l=mouse.r=false; for(const k in keys) keys[k]=false; touchMove.x=touchMove.y=0; UI.runLock=false;
+  mouse.l=mouse.r=false; for(const k in keys) keys[k]=false; touchMove.x=touchMove.y=0; UI.runLock=false; UI.lookActive=false; for(const id of ['tSprint','tAds']){ const b=$(id); if(b) b.classList.remove('active'); }
   document.querySelectorAll('.tb.active,.tb.on').forEach(b=>b.classList.remove('active','on'));
 }
 function applyHudMode(){
@@ -3840,7 +3895,7 @@ function movement(dt){
   const on=!state.paused&&!UI.chatOpen&&!player.frozen&&player.alive;
   let ix=0, iz=0;
   if(on){ ix=(keys.KeyD?1:0)-(keys.KeyA?1:0); iz=(keys.KeyW?1:0)-(keys.KeyS?1:0); if(IS_TOUCH){ ix=touchMove.x; iz=touchMove.y; } }
-  const wish=V3().addScaledVector(F,iz).addScaledVector(Rr,ix); if(wish.lengthSq()>0){ const wl=Math.min(1,wish.length()); wish.normalize().multiplyScalar(wl); }
+  const wish=V3().addScaledVector(F,iz).addScaledVector(Rr,ix); if(wish.lengthSq()>0){ const wl=(IS_TOUCH&&UI.runLock&&iz>.2)?1:Math.min(1,wish.length()); wish.normalize().multiplyScalar(wl); }
   const crouchKey=on&&(!!keys.KeyC||!!keys.ControlLeft);
   const edge=crouchKey&&!prevCrouchKey; prevCrouchKey=crouchKey;
   player.speed=Math.hypot(v.x,v.z);
@@ -4077,6 +4132,7 @@ function update(dt){
     if(canRespawn()){ if(CFG.mode==='elim'){ if(state.phase==='warm') resetInventory(); } else refillAmmo(); respawnPlayer(); }
   }
   prevLeft=mouse.l;
+  mobileAssist(dt);
   updateWeapon(dt);
   const sn=stepCount; world.step(1/60,dt,4);
   if(stepCount!==sn){
@@ -4489,7 +4545,7 @@ function renderHotbar(){
     return {k,n,id,has,on:inv.cur===k,sub:NADE_SLOT(k)?(slotN(k)>0?'x'+slotN(k)+(more?' ⇄':''):''):(a?a.mag+'/'+a.res:'')};
   });
   const sig=items.map(i=>i.k+i.has+i.on+i.id+i.sub).join('|'); if(sig===hbSig) return; hbSig=sig;
-  hotbarEl.innerHTML=items.map(i=>`<div class="hb ${i.on?'on':''} ${i.has?'':'empty'}" data-k="${i.k}"><i>${i.n}</i><b>${i.has?HB_NAME[i.id||i.k]||'':'—'}</b><small>${i.sub}</small></div>`).join('');
+  hotbarEl.innerHTML=items.filter(i=>!IS_TOUCH||i.has||i.on).map(i=>`<div class="hb ${i.on?'on':''} ${i.has?'':'empty'}" data-k="${i.k}"><i>${i.n}</i><b>${i.has?HB_NAME[i.id||i.k]||'':'—'}</b><small>${i.sub}</small></div>`).join('');
 }
 hotbarEl.addEventListener('pointerdown',e=>{
   const b=e.target.closest('.hb'); if(!b) return; e.preventDefault(); e.stopPropagation();
@@ -4685,17 +4741,17 @@ if(IS_TOUCH){
   joy.addEventListener('pointerup',jend); joy.addEventListener('pointercancel',jend);
   function lookBind(el){
     let id=null,lx=0,ly=0;
-    el.addEventListener('pointerdown',e=>{ if(id!==null) return; id=e.pointerId; lx=e.clientX; ly=e.clientY; try{ el.setPointerCapture(id); }catch(_){} });
+    el.addEventListener('pointerdown',e=>{ if(id!==null) return; id=e.pointerId; UI.lookActive=true; lx=e.clientX; ly=e.clientY; try{ el.setPointerCapture(id); }catch(_){} });
     el.addEventListener('pointermove',e=>{
       if(e.pointerId!==id) return; e.preventDefault();
       if(live()){
         const dx=e.clientX-lx, dy=e.clientY-ly, acc=1+Math.min(Math.hypot(dx,dy),28)*.014;
         const sv=.0022*(SET.tsens/100)*1.9*acc*(camera.fov/SET.fov)*(player.adsT>.3?SET.ads/100:1);
-        player.yaw-=dx*sv; player.pitch=clamp(player.pitch-dy*sv,-1.5,1.5);
+        const fr=UI.aaFric||1; player.yaw-=dx*sv*fr; player.pitch=clamp(player.pitch-dy*sv*fr,-1.5,1.5);
       }
       lx=e.clientX; ly=e.clientY;
     });
-    const end=e=>{ if(e.pointerId===id) id=null; };
+    const end=e=>{ if(e.pointerId===id){ id=null; UI.lookActive=false; } };
     el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
   }
   lookBind($('tLook')); lookBind($('tFire'));
@@ -4707,7 +4763,7 @@ if(IS_TOUCH){
   }
   hold('tFire',()=>{ mouse.l=true; },()=>{ mouse.l=false; });
   hold('tJump',()=>{ keys.Space=true; },()=>{ keys.Space=false; });
-  hold('tAds',b=>{ if(curDef().type==='knife'){ mouse.r=true; } else { mouse.r=!mouse.r; b.classList.toggle('active',mouse.r); } },()=>{ if(curDef().type==='knife') mouse.r=false; });
+  hold('tAds',b=>{ if(curDef().type==='knife'){ mouse.r=true; } else { mouse.r=!mouse.r; b.classList.toggle('active',mouse.r); if(mouse.r&&UI.runLock){ UI.runLock=false; $('tSprint').classList.remove('active'); } } },()=>{ if(curDef().type==='knife') mouse.r=false; });
   hold('tReload',()=>startReload());
   hold('tCrouch',b=>{ keys.KeyC=!keys.KeyC; b.classList.toggle('active',!!keys.KeyC); });
   hold('tBuy',()=>toggleBuy()); hold('tSb',()=>showSb(true),()=>showSb(false));
@@ -4776,12 +4832,12 @@ function musicTick(){
 const HELP={
  tr:{tabs:['Bilgisayar','Dokunmatik','Oyun modları','İpuçları'],key:'TUŞ',act:'EYLEM',
   pc:[['[W] [A] [S] [D]','Hareket'],['[Fare]','Etrafa bak'],['[Sol tık]','Ateş et (otomatik silahlarda basılı tut)'],['[Sağ tık]','Nişan al / dürbün'],['[Shift] + [W]','Koş'],['[C] veya [Ctrl]','Eğil'],['Koşarken [C]','Kayma'],['Kayarken [Space]','Kayma zıplaması (hız kazandırır)'],['[Space]','Zıpla'],['[R]','Şarjör değiştir'],['[1] [2] [3]','Silah slotları'],['[4]','Yakın dövüş silahı'],['[5]','Patlayıcı (tekrar bas: türünü değiştir)'],['[6]','Taktik bomba: flaş / sis (tekrar bas: değiştir)'],['[Q]','Önceki silaha dön'],['[Fare tekerleği]','Silah değiştir'],['[G]','Hızlı patlayıcı at / yerleştir'],['[F]','Hızlı flaş / sis at'],['Bomba elde: [Sol tık] / [Sağ tık]','Uzağa at / yakına at'],['C4 · Kleymor · Mayın elde: [Sol tık]','Önüne yerleştir'],['Yakın dövüş: [Sol tık] / [Sağ tık]','Hızlı darbe / güçlü darbe'],['[B]','Market (silah ve ekipman al)'],['Market: [1]–[9] · [←] [→]','Ürün seç · sekme değiştir'],['[Tab] basılı','Skor tablosu'],['[Enter]','Sohbet'],['[T]','Takım sohbeti'],['Sohbette [Tab]','Takım / herkes arasında geç'],['[Z]','Telsiz komutları (sonra [1]–[8]); antrenmanda takım botları uyar'],['[H]','Bu kontroller ekranı'],['[Esc]','Menü (basılı tut: tam ekrandan çık)']],
-  touch:[['[Sol yarı] sürükle','Hareket — joystiği en üste itersen koşarsın'],['[Sağ yarı] sürükle','Etrafa bak'],['[ATEŞ]','Basılı tut; basılıyken parmağını kaydırıp nişanı da çevirebilirsin'],['[NİŞAN]','Dürbünü aç / kapat'],['[ZIPLA]','Zıpla'],['[EĞİL]','Eğilmeyi aç / kapat'],['Koşarken [EĞİL]','Kayma'],['[KOŞ]','Sürekli koşmayı aç / kapat'],['[ŞARJ]','Şarjör değiştir'],['[BOMBA]','Hızlı patlayıcı at (yoksa flaş / sis)'],['[Alttaki çubuk]','Silah seç (1–6) · seçili bomba kutusuna tekrar dokun: türünü değiştir'],['[SATIN]','Market'],['[≡] [💬] [⏸]','Skor tablosu · sohbet + hızlı telsiz · duraklat'],['Ayarlar › Tuş düzeni','Tuşları taşı, büyüt, saydamlaştır']],
+  touch:[['[Sol yarı] sürükle','Hareket — joystiği en üste itersen koşarsın'],['[Sağ yarı] sürükle','Etrafa bak'],['[ATEŞ]','Basılı tut; basılıyken parmağını kaydırıp nişanı da çevirebilirsin'],['[NİŞAN]','Dürbünü aç / kapat'],['[ZIPLA]','Zıpla'],['[EĞİL]','Eğilmeyi aç / kapat'],['Koşarken [EĞİL]','Kayma'],['[KOŞ]','Sürekli koşmayı aç / kapat (joystick yarım itilse de tam hız; nişanı kapatır)'],['Nişan yardımı · otomatik ateş','Ayarlar → açılıp kapatılır; nişangah düşmana gelince silah kendisi ateş eder'],['[ŞARJ]','Şarjör değiştir'],['[BOMBA]','Hızlı patlayıcı at (yoksa flaş / sis)'],['[Alttaki çubuk]','Silah seç (1–6) · seçili bomba kutusuna tekrar dokun: türünü değiştir'],['[SATIN]','Market'],['[≡] [💬] [⏸]','Skor tablosu · sohbet + hızlı telsiz · duraklat'],['Ayarlar › Tuş düzeni','Tuşları taşı, büyüt, saydamlaştır']],
   modes:[['TAKIM ÖLÜM MAÇI','İki takım (T ve CT). Ölünce birkaç saniye sonra yeniden doğarsın. Hedef öldürme sayısına ilk ulaşan takım kazanır.'],['HERKES TEK','Herkes herkese karşı. Her oyuncunun rengi farklıdır.'],['ELEMELİ','Turlu mod: ölen, tur bitene kadar izler. Tur başında para ve silah alırsın.'],['ANTRENMAN','İnternet gerekmez; botlara karşı oyna. Botlar yol bulur, sesini duyar, duvarın arkasını göremez.'],['TAKIM RENKLERİ','CT mavi, T turuncu. Takım arkadaşlarının başında adı yazar.']],
   tips:['Hareket ederken ve zıplarken isabet düşer; ateş etmeden önce dur veya eğil.','Kafa vuruşu çok daha fazla hasar verir.','Koşarken eğilerek kayabilir, kayarken zıplayarak hız kazanabilirsin.','Silah sesleri düşmanlara yerini belli eder; botlar sesin geldiği yöne gelir.','Variller vurulunca patlar — yakınında durma.','Flaş patlarken ona bakma, kör olursun.','Sis bulutunun içinden botlar seni göremez.','Molotof alevinin içinde durma: saniyede yaklaşık 36 hasar verir.','Ayarlar › Grafik kalitesi “Otomatik” ise oyun cihazına göre ayarlanır ve yavaşlarsa kendini düşürür.']},
  en:{tabs:['Computer','Touch','Game modes','Tips'],key:'KEY',act:'ACTION',
   pc:[['[W] [A] [S] [D]','Move'],['[Mouse]','Look around'],['[Left click]','Fire (hold for automatic weapons)'],['[Right click]','Aim / scope'],['[Shift] + [W]','Sprint'],['[C] or [Ctrl]','Crouch'],['[C] while sprinting','Slide'],['[Space] while sliding','Slide jump (speed boost)'],['[Space]','Jump'],['[R]','Reload'],['[1] [2] [3]','Weapon slots'],['[4]','Melee weapon'],['[5]','Explosive (press again: change type)'],['[6]','Tactical: flash / smoke (press again: change)'],['[Q]','Previous weapon'],['[Mouse wheel]','Switch weapon'],['[G]','Quick explosive throw / place'],['[F]','Quick flash / smoke'],['Grenade in hand: [Left] / [Right] click','Throw far / throw near'],['C4 · Claymore · Mine in hand: [Left] click','Place in front of you'],['Melee: [Left] / [Right] click','Quick hit / heavy hit'],['[B]','Shop (buy weapons and gear)'],['Shop: [1]–[9] · [←] [→]','Pick item · change tab'],['[Tab] hold','Scoreboard'],['[Enter]','Chat'],['[T]','Team chat'],['[Tab] while chatting','Switch team / all'],['[Z]','Radio commands (then [1]–[8]); team bots obey in training'],['[H]','This controls screen'],['[Esc]','Menu (hold: exit full screen)']],
-  touch:[['[Left half] drag','Move — push the stick all the way up to sprint'],['[Right half] drag','Look around'],['[FIRE]','Hold; while holding you can slide your finger to aim'],['[AIM]','Toggle scope'],['[JUMP]','Jump'],['[CROUCH]','Toggle crouch'],['[CROUCH] while sprinting','Slide'],['[RUN]','Toggle auto-sprint'],['[RELOAD]','Reload'],['[GRENADE]','Quick explosive (or flash / smoke)'],['[Bottom bar]','Choose weapon (1–6) · tap the selected grenade box again to change type'],['[BUY]','Shop'],['[≡] [💬] [⏸]','Scoreboard · chat + quick radio · pause'],['Settings › Button layout','Move, resize and fade buttons']],
+  touch:[['[Left half] drag','Move — push the stick all the way up to sprint'],['[Right half] drag','Look around'],['[FIRE]','Hold; while holding you can slide your finger to aim'],['[AIM]','Toggle scope'],['[JUMP]','Jump'],['[CROUCH]','Toggle crouch'],['[CROUCH] while sprinting','Slide'],['[RUN]','Toggle auto-sprint (full speed even with a half-pushed stick; turns off aim)'],['Aim assist · auto fire','On/off in Settings; the gun fires by itself when the crosshair is on an enemy'],['[RELOAD]','Reload'],['[GRENADE]','Quick explosive (or flash / smoke)'],['[Bottom bar]','Choose weapon (1–6) · tap the selected grenade box again to change type'],['[BUY]','Shop'],['[≡] [💬] [⏸]','Scoreboard · chat + quick radio · pause'],['Settings › Button layout','Move, resize and fade buttons']],
   modes:[['TEAM DEATHMATCH','Two teams (T and CT). You respawn a few seconds after dying. First team to the kill goal wins.'],['FREE FOR ALL','Everyone against everyone. Every player has a different color.'],['ELIMINATION','Round based: if you die you spectate until the round ends. Buy money and weapons at round start.'],['TRAINING','No internet needed; play against bots. Bots find paths, hear your shots and cannot see through walls.'],['TEAM COLORS','CT is blue, T is orange. Teammates have their name above their head.']],
   tips:['Moving and jumping reduce accuracy; stop or crouch before shooting.','Headshots deal much more damage.','Crouch while sprinting to slide, jump while sliding to gain speed.','Gunshots give away your position; bots move toward the sound.','Barrels explode when shot — keep your distance.','Do not look at a flashbang when it pops or you will be blinded.','Bots cannot see you through a smoke cloud.','Do not stand in molotov fire: it deals about 36 damage per second.','With Settings › Graphics quality on “Auto”, the game tunes itself to your device and lowers quality if it slows down.']},
 };
@@ -4811,12 +4867,14 @@ function settingsExtra(){
   segSet('stLang',SET.lang||'auto'); segSet('stGq',SET.gq||'auto');
   const nm={low:'DÜŞÜK',med:'ORTA',high:'YÜKSEK',ultra:'ULTRA'};
   $('stGqInfo').textContent=(I18N.lang==='en'?'Detected for this device: ':'Bu cihaz için algılanan: ')+T(nm[QUAL.auto]||'ORTA')+(QUAL.cur!==QUAL.auto?(I18N.lang==='en'?' · in use: ':' · kullanılan: ')+T(nm[QUAL.cur]):'');
-  $('stMusic').value=musVol()*100; $('stMusicV').textContent=Math.round(musVol()*100); $('stFps').checked=!!SET.showFps;
+  $('stMusic').value=musVol()*100; $('stMusicV').textContent=Math.round(musVol()*100); $('stFps').checked=!!SET.showFps; $('stAim').checked=SET.aimAssist!==false; $('stAuto').checked=SET.autoFire!==false;
 }
 $('stLang').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; SET.lang=b.dataset.v; saveSet(); segSet('stLang',SET.lang);
   if(pickLang()!==I18N.lang){ if(state.running) toast('Dil, oyundan çıkınca değişecek'); else { toast('Dil değişti, sayfa yenileniyor...'); setTimeout(()=>location.reload(),600); } } });
 $('stGq').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; SET.gq=b.dataset.v; SET.shManual=false; saveSet(); applyQuality(true); $('stShadow').checked=!!SET.shadows; settingsExtra(); });
 $('stMusic').addEventListener('input',e=>{ SET.music=+e.target.value; $('stMusicV').textContent=SET.music; saveSet(); initAudio(); });
+$('stAim').addEventListener('change',e=>{ SET.aimAssist=e.target.checked; saveSet(); });
+$('stAuto').addEventListener('change',e=>{ SET.autoFire=e.target.checked; saveSet(); });
 $('stFps').addEventListener('change',e=>{ SET.showFps=e.target.checked; saveSet(); $('fpsBox').classList.toggle('hidden',!SET.showFps); });
 $('bMusic').addEventListener('click',e=>{ e.stopPropagation(); initAudio(); SET.music=musVol()>0?0:55; saveSet(); musSync(); });
 function musSync(){ const b=$('bMusic'); if(b) b.classList.toggle('off',musVol()<=0); }
@@ -4824,7 +4882,7 @@ function musSync(){ const b=$('bMusic'); if(b) b.classList.toggle('off',musVol()
 /* ============================== DOKUNMATİK: her eylemin bir tuşu ============================== */
 if(IS_TOUCH){
   const tap=(id,fn)=>{ const b=$(id); if(!b) return; b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('on'); if(state.running&&!state.paused&&player.alive) fn(b); }); const u=()=>b.classList.remove('on'); b.addEventListener('pointerup',u); b.addEventListener('pointercancel',u); b.addEventListener('contextmenu',e=>e.preventDefault()); };
-  tap('tSprint',b=>{ UI.runLock=!UI.runLock; b.classList.toggle('active',UI.runLock); });
+  tap('tSprint',b=>{ UI.runLock=!UI.runLock; b.classList.toggle('active',UI.runLock); if(UI.runLock&&mouse.r){ mouse.r=false; $('tAds').classList.remove('active'); } toast(UI.runLock?(I18N.lang==='en'?'Sprint ON':'KOŞU AÇIK'):(I18N.lang==='en'?'Sprint OFF':'KOŞU KAPALI')); });
   tap('tGren',()=>{ if(slotN('he')>0) quickGrenade('he'); else if(slotN('flash')>0) quickGrenade('flash'); else nadeHint('he'); });
   tap('tFlash',()=>{ if(slotN('flash')>0) quickGrenade('flash'); else nadeHint('flash'); });
   tap('tSwap',()=>{ if(inv.last) selectKey(inv.last); });
