@@ -30,6 +30,12 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v5:**
+  - Gerçekçi el tutuşu: birinci şahısta parmaklar kabzayı ve el kundağını kavrıyor; askerlerin eli silahın gerçek kabza ve el kundağı noktalarında.
+  - Esc: bir kez basınca menü, basılı tutunca tam ekrandan çıkış.
+  - Haritalar denetlendi: çakışan / havada kalan bloklar, doğuş noktasına düşen ağaçlar, yanlış lamba ve kum torbaları düzeltildi.
+  - Antrenman: zorluk (kolay / normal / zor / uzman), iki takım eşit sayıda. Botlar da $800 ve tabancayla başlar, para kazanıp silah ve zırh alır.
+  - Sohbet: geçmiş, takım/herkes geçişi (Tab), telsiz komutları (Z + 1–8; takım botları emirlere uyar), mobilde hızlı mesajlar, antrenmanda botlar cevap verir.
 - **Yükleme ekranı:** tüm modeller oyun açılmadan önce yüklenir; oyuna girince bekleme olmaz.
 
 - **Gerçekçi asker modelleri:** iskeletli, animasyonlu askerler (bekleme, yürüme, koşma, çömelme, nişan alma); silahı iki eliyle tutar.
