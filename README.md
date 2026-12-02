@@ -34,7 +34,8 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Birinci şahıs silahlar gerçek boyutta ve doğru yerde: kabzayı tutan el ve sol kol ekranda görünüyor.
   - Zorluk yeniden ayarlandı: kolay gerçekten kolay (botlar geç fark eder, az isabet ettirir, daha az hasar verir).
   - Mobil: büyük tuşlar, sadece dolu silah kutuları, nişan yardımı ve otomatik ateş (ayarlardan kapatılabilir).
-  - KOŞ tuşu: joystick yarım itilse de tam hız koşar, açıkken nişanı kapatır.
+  - Koşu: joystick sonuna kadar ileri itilince koşar (halka turuncu yanar; eğilmeyi ve nişanı kapatır). Joystick bölgesindeki KOŞ/EĞİL tuşları yanlışlıkla basılıyordu: KOŞ kaldırıldı, EĞİL yukarı taşındı.
+  - El: parmaksız eldiven, parmaklar ten renginde (kabzayı tutan el net görünüyor).
 - **v5:**
   - Gerçekçi el tutuşu: birinci şahısta parmaklar kabzayı ve el kundağını kavrıyor; askerlerin eli silahın gerçek kabza ve el kundağı noktalarında.
   - Esc: bir kez basınca menü, basılı tutunca tam ekrandan çıkış.
