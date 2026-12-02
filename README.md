@@ -30,6 +30,11 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v7:**
+  - Birinci şahısta el ve kol yok: sadece silah, doğrudan göz önünde.
+  - Ölüm ekranı: seni kimin öldürdüğü, hangi silahla, sana kaç isabet ve ne kadar hasar verdiği (kafa vuruşları dahil), mesafe, kalan canı ve o an ne yaptığı (ateş ediyor, şarjör değiştiriyor, devriye geziyor...). 10 saniye katili izlersin; **HEMEN CANLAN** butonu (bilgisayarda BOŞLUK) ile beklemeden doğarsın.
+  - Antrenmanda botların gereksiz sohbet mesajları kaldırıldı (sadece telsiz emirlerine kısa cevap).
+  - Bot isimleri: BOT 1, BOT 2 ... (gerçek insan ismi yok).
 - **v6:**
   - Birinci şahıs silahlar gerçek boyutta ve doğru yerde: kabzayı tutan el ve sol kol ekranda görünüyor.
   - Zorluk yeniden ayarlandı: kolay gerçekten kolay (botlar geç fark eder, az isabet ettirir, daha az hasar verir).

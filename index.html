@@ -106,7 +106,7 @@ canvas#view{position:fixed;inset:0;display:block;width:100%;height:100%}
 #wslots{margin-top:6px;font-size:14px;letter-spacing:1px;display:flex;gap:5px;justify-content:flex-end}
 #wslots span{padding:2px 9px;border:1px solid rgba(255,255,255,.3);opacity:.55}
 #wslots span.on{opacity:1;background:var(--acc);color:#10141a;border-color:transparent}
-#deadInfo{left:50%;bottom:26%;transform:translateX(-50%);text-align:center;font-size:24px;letter-spacing:4px;text-shadow:0 2px 10px #000;display:none}
+#deadInfo{left:50%;bottom:14%;transform:translateX(-50%);text-align:center;font-size:24px;letter-spacing:4px;text-shadow:0 2px 10px #000;display:none}
 #deadInfo small{display:block;font-size:15px;opacity:.8;margin-top:4px;letter-spacing:3px}
 #spawnProt{left:50%;top:58%;transform:translateX(-50%);font-size:15px;letter-spacing:4px;color:var(--acc2);display:none}
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:rgba(10,14,20,.92);border:1px solid var(--acc);padding:10px 22px;font-size:18px;letter-spacing:2px;display:none;pointer-events:none;max-width:90vw;text-align:center}
@@ -476,6 +476,15 @@ body.touch #tSprint{display:none!important}
 #tCrouch{left:18px;top:132px;bottom:auto;width:72px;height:72px}
 @media (max-height:380px){ #tCrouch{left:14px;top:118px;bottom:auto;width:64px;height:64px} }
 #bPAuto.on{background:rgba(255,181,71,.9);color:#10141a;border-color:transparent}
+#kcard{display:none;margin:10px auto 0;min-width:280px;max-width:min(440px,86vw);background:rgba(10,13,18,.78);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 14px;text-align:left;font-size:14px;letter-spacing:1px;text-shadow:none}
+#kcard .kh1{font-size:12px;opacity:.65;letter-spacing:3px}
+#kcard .kn{font-size:20px;font-weight:700;letter-spacing:2px;margin:2px 0 6px}
+#kcard .kr{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-top:1px solid rgba(255,255,255,.07)}
+#kcard .kr b{font-weight:700}
+#kcard .ka{color:#ffb547}
+#bRespawn{pointer-events:auto;margin-top:12px;font:700 16px inherit;font-family:inherit;letter-spacing:3px;padding:12px 26px;border-radius:10px;border:0;background:#ffb547;color:#10141a;cursor:pointer;display:none;touch-action:manipulation}
+body.touch #bRespawn .kh{display:none}
+body.touch #bRespawn{font-size:18px;padding:16px 34px}
 </style>
 </head>
 <body>
@@ -495,7 +504,7 @@ body.touch #tSprint{display:none!important}
   <div class="hud" id="dirind"><i></i></div>
   <div class="hud" id="scope"><div class="hole"></div><div class="hl"></div><div class="vl"></div><div class="dot"></div></div>
   <div class="hud" id="spawnProt">KORUMA AKTİF</div>
-  <div class="hud" id="deadInfo"><span id="deadTxt">ÖLDÜN</span><small id="deadSub"></small></div>
+  <div class="hud" id="deadInfo"><span id="deadTxt">ÖLDÜN</span><div id="kcard"></div><small id="deadSub"></small><button id="bRespawn">HEMEN CANLAN<span class="kh"> · BOŞLUK</span></button></div>
   <div class="hud" id="bl">
     <div><div class="lbl">SAĞLIK</div><div class="big" id="hpnum">100</div><div class="bar" id="hpbar"><i></i></div></div>
     <div><div class="lbl">ZIRH</div><div class="big" id="arnum">0</div><div class="bar" id="arbar"><i style="width:0"></i></div></div>
@@ -572,7 +581,7 @@ body.touch #tSprint{display:none!important}
   </div>
   <div class="menuFx"></div>
   <button id="bMusic" title="Müzik" aria-label="Müzik"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
-  <div class="verTag">v6.0</div>
+  <div class="verTag">v7.0</div>
   <div class="net" id="netStat"><i></i><span>Bağlantı kontrol ediliyor...</span></div>
   <button id="fsBtn" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path class="a" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="b" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 </div>
@@ -775,7 +784,7 @@ const EN=new Map(Object.entries({
 'DİL / LANGUAGE':'LANGUAGE / DİL','OTOMATİK':'AUTO','TÜRKÇE':'TÜRKÇE','GRAFİK KALİTESİ':'GRAPHICS QUALITY','DÜŞÜK':'LOW','ORTA':'MEDIUM','YÜKSEK':'HIGH','ULTRA':'ULTRA','FPS GÖSTER':'SHOW FPS','Dil değişti, sayfa yenileniyor...':'Language changed, reloading...','Dil, oyundan çıkınca değişecek':'Language will change after you leave the game',
 'Kalite düşürüldü (akıcılık için)':'Quality lowered (for smoothness)',
 'DURAKLATILDI':'PAUSED','ANTRENMAN MODU':'TRAINING MODE','MAÇI BİTİR':'END MATCH','ODADAN AYRIL':'LEAVE ROOM','DEVAM ET':'RESUME','KONTROLLER':'CONTROLS',
-'SAĞLIK':'HEALTH','ZIRH':'ARMOR','ATEŞ':'FIRE','NİŞAN':'AIM','ZIPLA':'JUMP','ŞARJ':'RELOAD','EĞİL':'CROUCH','SATIN':'BUY','KOŞ':'RUN','BOMBA':'GRENADE','FLAŞ':'FLASH','DEĞİŞ':'SWAP','KORUMA AKTİF':'SPAWN PROTECTION','ÖLDÜN':'YOU DIED','TUR BİTİNCE YENİDEN DOĞARSIN':'YOU RESPAWN WHEN THE ROUND ENDS',
+'SAĞLIK':'HEALTH','ZIRH':'ARMOR','ATEŞ':'FIRE','NİŞAN':'AIM','ZIPLA':'JUMP','ŞARJ':'RELOAD','EĞİL':'CROUCH','SATIN':'BUY','KOŞ':'RUN','BOMBA':'GRENADE','FLAŞ':'FLASH','DEĞİŞ':'SWAP','KORUMA AKTİF':'SPAWN PROTECTION','ÖLDÜN':'YOU DIED',"HEMEN CANLAN":"RESPAWN NOW"," · BOŞLUK":" · SPACE","SENİ ÖLDÜREN":"KILLED BY","Silahı":"Weapon","Sana verdiği hasar":"Damage to you","Mesafe":"Distance","Kalan canı":"Health left","Elindeki":"Holding","Şu an":"Now","KENDİNİ ÖLDÜRDÜN":"YOU KILLED YOURSELF",'TUR BİTİNCE YENİDEN DOĞARSIN':'YOU RESPAWN WHEN THE ROUND ENDS',
 'Bir tuşa dokun':'Tap a button','BOYUT':'SIZE','SAYDAMLIK':'OPACITY','SIFIRLA':'RESET','İPTAL':'CANCEL','KAYDET':'SAVE','Tuşları parmağınla sürükle. Seçince boyutunu değiştir.':'Drag buttons with your finger. Select one to change its size.','Tuş düzeni kaydedildi':'Button layout saved',
 'Mesaj yaz ve Enter\'a bas...':'Type a message and press Enter...','Takım mesajı...':'Team message...','GÖNDER':'SEND','(TAKIM)':'(TEAM)','Antrenmanda sohbet yok':'No chat in training',
 'ASKERİ ÜS':'MILITARY BASE','ÇÖL KASABASI':'DESERT TOWN','KIŞ DEPOSU':'WINTER DEPOT',
@@ -2290,6 +2299,12 @@ function fprUpdate(vm){
   FPR.l.root.visible=!!u.rig.l&&u.lh.visible!==false&&(!u.lhAuto||u.lh.position.y>-.38);
 }
 
+function noHands(vm){
+  if(FPR.r&&FPR.r.root) FPR.r.root.visible=false; if(FPR.l&&FPR.l.root) FPR.l.root.visible=false;
+  const u=vm&&vm.userData; if(!u) return;
+  for(const grp of [u.rh,u.lh]) if(grp) for(const c of grp.children){
+    if(c.userData.procHand||(c.isMesh&&(c.material===glove||c.material===sleeve||c.material===knuckM))) c.visible=false; }
+}
 function resetParts(vm){
   const u=vm.userData;
   u.lh.position.copy(u.lhRest); u.lh.rotation.set(0,0,0);
@@ -2399,7 +2414,7 @@ function poseVM(dt){
   vm.position.set(base[0]+out.px,base[1]+out.py,base[2]+out.pz);
   vm.rotation.set(out.rx,out.ry,out.rz);
   if(u.lhAuto) u.lh.visible=u.lh.position.y>-.38;
-  try{ fprUpdate(vm); }catch(e){ if(!FPR.err){ FPR.err=1; console.warn('fp el',e); } }
+  noHands(vm);
   if(W.flashT>0){
     flashMesh.visible=true; flashMesh.position.copy(u.muz).applyEuler(vm.rotation).add(vm.position);
     flashMesh.rotation.z=rand(0,6); flashMesh.scale.setScalar(rand(.7,1.3)*(d.type==='shotgun'?1.5:d.type==='pistol'?.7:1));
@@ -3036,6 +3051,7 @@ function hitActor(a,dmg,head,point,dir,d){
 }
 function damagePlayer(dmg,fromId,w,head,from){
   if(!player.alive||player.protT>0||dmg<=0||(ADM.on&&ADM.god)) return;
+  if(fromId){ const D=player.dmgLog||(player.dmgLog={}), L=D[fromId]||(D[fromId]={n:0,d:0,hs:0}); L.n++; L.d+=Math.min(dmg,Math.max(0,player.hp)+Math.max(0,player.armor||0)); if(head) L.hs++; L.w=w; }
   if(player.armor>0){ const ab=Math.min(player.armor,dmg); player.armor-=ab; dmg-=ab; }
   player.hp-=dmg; player.hurtT=0; SND.hurt(); player.shake=Math.max(player.shake,.25);
   const vg=$('vignette'); vg.style.opacity=clamp(.35+dmg/30,.3,1); vignT=1;
@@ -3050,7 +3066,7 @@ function damagePlayer(dmg,fromId,w,head,from){
 function playerDie(killerId,w,head){
   if(!player.alive) return;
   player.alive=false; player.deadT=0; player.slide=null; player.streak=0; cancelAll(); mouse.l=mouse.r=false;
-  player.spec=(killerId&&killerId!==MY_ID&&actors.has(killerId))?killerId:null; player.killer=player.spec; player.killW=w;
+  player.spec=(killerId&&killerId!==MY_ID&&actors.has(killerId))?killerId:null; player.killer=player.spec; player.killW=w; player.wantResp=false; UI.kcH=null; player.killSelf=!killerId||killerId===MY_ID; { const ka=actors.get(killerId); player.killDist=ka?Math.hypot(ka.group.position.x-player.body.position.x,ka.group.position.z-player.body.position.z):null; }
   emitEvent({t:'kill',k:killerId||MY_ID,v:MY_ID,w:w===undefined?0:w,hs:head?1:0});
   netSetAlive(false);
   $('deadInfo').style.display='block';
@@ -3063,7 +3079,7 @@ function handleHitEvent(ev){
 function respawnPlayer(){
   const sp=getSpawn(player.team,CFG.mode,MY_ID), b=player.body;
   b.position.set(sp.x,sp.y,sp.z); b.velocity.set(0,0,0); snap(b);
-  player.yaw=sp.yaw; player.pitch=0; player.kickP=player.kickY=0; player.hp=100; player.alive=true; player.slide=null; player.spec=null; player.hurtT=99;
+  player.yaw=sp.yaw; player.pitch=0; player.kickP=player.kickY=0; player.hp=100; player.alive=true; player.slide=null; player.spec=null; player.hurtT=99; player.dmgLog={}; player.wantResp=false; UI.kcH=null;
   player.protT=CFG.mode==='elim'?0:2.5; player.flashT=0; player.adsT=0;
   $('deadInfo').style.display='none'; $('flashOv').style.opacity=0;
   netSetAlive(true);
@@ -3271,7 +3287,7 @@ const BOTW=[{w:'ak',dmg:24,rate:.13,aim:.55,spd:3.6},{w:'m4',dmg:20,rate:.12,aim
 const BOT_NAMES=['Kaan','Efe','Mert','Deniz','Burak','Emre','Ozan','Selin','Can','Barış','Ece','Tolga','Arda','Zeynep'];
 function spawnBot(team,i){
   const id='bot'+i+'_'+Date.now().toString(36);
-  const nm=BOT_NAMES[i%BOT_NAMES.length]+' [BOT]';
+  const nm='BOT '+(i+1);
   P.set(id,{id,name:nm,team,k:0,d:0,a:1,bot:true,j:i});
   const a=addActor(id,nm,team,true,'luger'); a.hy=.9; a.pref=BOT_PREF[i%BOT_PREF.length]; a.money=800; a.armor=0; botArm(a,'luger');
   a.body=new CANNON.Body({mass:80,material:matChar,fixedRotation:true,linearDamping:.01});
@@ -3514,12 +3530,14 @@ function botSay(a,msg,team,delay=700){
   setTimeout(()=>{ if(!state.running||!actors.has(a.id)) return; emitEvent({t:'chat',u:a.id,n:a.name,tm:a.team,m:msg,to:team&&teamMode()?a.team:0}); },delay+rand(0,700));
 }
 function botChatter(ev){
+  return;
   if(!CFG.training||ev.k===ev.v) return;
   const ka=actors.get(ev.k), va=actors.get(ev.v);
   if(ka&&ka.isBot&&ev.v===MY_ID&&Math.random()<.28) botSay(ka,pick(['Yakaladım!','Bir sonrakine dikkat et.','Kolay lokma!','Hah!','Bu benim bölgem.']),false);
   else if(va&&va.isBot&&ev.k===MY_ID&&Math.random()<.14) botSay(va,pick(['İyi atış!','Şanslıydın...','Rövanş istiyorum!','Nereden çıktın?']),false);
 }
 function botReplyTo(msg){
+  return;
   if(!CFG.training) return; const m=msg.toLowerCase(), bots=[...actors.values()].filter(a=>a.isBot);
   if(!bots.length||Math.random()<.35) return; let r=null;
   if(/\bgg\b|iyi oyun|good game/.test(m)) r=['gg','gg wp','iyi oyundu!'];
@@ -4133,9 +4151,11 @@ function updateHUD(dt){
   if(!player.alive){
     const sa=actors.get(player.spec); $('deadInfo').style.display='block';
     $('deadTxt').textContent='ÖLDÜN';
-    let sub=''; if(sa){ const kd=sa.id===player.killer; sub=`${kd?'KATİL':'İZLENEN'}: ${sa.name}  ·  CAN ${Math.max(0,Math.round(sa.hp))}  ·  ZIRH ${Math.round(sa.ar||0)}${kd&&player.killW!==undefined&&WIDX[player.killW]?'  ·  '+WDEF[WIDX[player.killW]].name:''}`; }
+    const kc=killCard(); if(kc!==UI.kcH){ UI.kcH=kc; $('kcard').innerHTML=kc; $('kcard').style.display=kc?'block':'none'; }
+    $('bRespawn').style.display=canRespawnNow()?'inline-block':'none';
+    let sub=''; if(sa&&sa.id!==player.killer){ sub=`İZLENEN: ${sa.name}  ·  CAN ${Math.max(0,Math.round(sa.hp))}`; }
     if(CFG.mode==='elim') sub+=(sub?'  ·  ':'')+(state.phase==='warm'?'':'TUR BİTİNCE YENİDEN DOĞARSIN');
-    else if(state.phase==='live') sub+=(sub?'  ·  ':'')+`YENİDEN DOĞMA: ${Math.max(0,Math.ceil(3-player.deadT))}`;
+    else if(state.phase==='live') sub+=(sub?'  ·  ':'')+`YENİDEN DOĞMA: ${Math.max(0,Math.ceil(RESP_T-player.deadT))}`;
     $('deadSub').textContent=sub;
   } else $('deadInfo').style.display='none';
   fpsAcc+=dt; fpsN++; if(fpsAcc>.5){ fpsShow=Math.round(fpsN/fpsAcc); fpsAcc=0; fpsN=0; $('fps').textContent=fpsShow+' FPS'; }
@@ -4228,11 +4248,49 @@ function buyKey(d){
 }
 function buyTab(dir){ if(UI.buyPick) return; UI.buyCat=((UI.buyCat||0)+dir+BUY_CATS.length)%BUY_CATS.length; renderBuy(); }
 /* ============================== ANA GÜNCELLEME ============================== */
+const RESP_T=10;
+function canRespawnNow(){
+  if(player.alive||!state.running||player.deadT<.6) return false;
+  if(CFG.mode==='elim') return state.phase==='warm';
+  return state.phase==='live';
+}
 function canRespawn(){
   if(player.alive) return false;
-  if(CFG.mode==='elim') return state.phase==='warm'&&player.deadT>2.5;
-  return state.phase==='live'&&player.deadT>3;
+  if(player.wantResp&&canRespawnNow()) return true;
+  if(CFG.mode==='elim') return state.phase==='warm'&&player.deadT>RESP_T;
+  return state.phase==='live'&&player.deadT>RESP_T;
 }
+function botAct(a){
+  if(!a.alive) return 'Öldü';
+  if(!a.isBot) return '';
+  if(a.blindT>0) return 'Flaşla kör oldu';
+  if(a.relUntil&&a.relUntil>state.time) return 'Şarjör değiştiriyor';
+  if(a.tgtId&&a.tgtId!==MY_ID&&a.los){ const t=P.get(a.tgtId); return 'Ateş ediyor → '+(t?t.name:'düşman'); }
+  if(a.tgtId&&a.tgtId!==MY_ID) return 'Düşmanı kovalıyor';
+  if(a.order) return 'Takım emrini uyguluyor';
+  if(a.memT>0) return 'Düşman arıyor';
+  return (a.speed||0)>.6?'Devriye geziyor':'Pusuda bekliyor';
+}
+function killCard(){
+  const id=player.killer;
+  if(!id) return player.killSelf?'<div class="kn">KENDİNİ ÖLDÜRDÜN</div>':'';
+  const a=actors.get(id), p=P.get(id), nm=a?a.name:(p?p.name:'?');
+  const L=(player.dmgLog&&player.dmgLog[id])||{n:0,d:0,hs:0};
+  const wn=player.killW!==undefined&&WIDX[player.killW]&&WDEF[WIDX[player.killW]]?WDEF[WIDX[player.killW]].name:'?';
+  const col=a?(a.team==='T'?'#ffb547':a.team==='CT'?'#7fb0ff':'#e6e6e6'):'#e6e6e6';
+  const r=(k,v)=>`<div class="kr"><span>${k}</span><b>${v}</b></div>`;
+  let h=`<div class="kh1">SENİ ÖLDÜREN</div><div class="kn" style="color:${col}">${esc(nm)}</div>`;
+  h+=r('Silahı',esc(wn));
+  h+=r('Sana verdiği hasar',`${Math.round(L.d)} · ${L.n} isabet${L.hs?` · ${L.hs} kafa`:''}`);
+  if(player.killDist!=null) h+=r('Mesafe',`${Math.round(player.killDist)} m`);
+  if(a){ h+=r('Kalan canı',a.alive?`${Math.max(0,Math.round(a.hp))}${a.armor?` · zırh ${Math.round(a.armor)}`:''}`:'ÖLDÜ');
+    const cw=a.alive&&a.wid&&WDEF[a.wid]?WDEF[a.wid].name:null; if(cw&&cw!==wn) h+=r('Elindeki',esc(cw));
+    const act=botAct(a); if(act) h+=`<div class="kr"><span>Şu an</span><b class="ka">${esc(act)}</b></div>`; }
+  return h;
+}
+function wantRespawn(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(!player.alive) player.wantResp=true; }
+$('bRespawn').addEventListener('click',wantRespawn); $('bRespawn').addEventListener('touchstart',wantRespawn,{passive:false}); $('bRespawn').addEventListener('pointerdown',e=>e.stopPropagation());
+addEventListener('keydown',e=>{ if(e.code==='Space'&&state.running&&!player.alive&&!UI.chatOpen){ const tg=e.target; if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA')) return; player.wantResp=true; } });
 function update(dt){
   state.time+=dt;
   movement(dt);
