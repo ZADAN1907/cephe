@@ -35,7 +35,7 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Zorluk yeniden ayarlandı: kolay gerçekten kolay (botlar geç fark eder, az isabet ettirir, daha az hasar verir).
   - Mobil: büyük tuşlar, sadece dolu silah kutuları, nişan yardımı ve otomatik ateş (ayarlardan kapatılabilir).
   - Koşu: joystick sonuna kadar ileri itilince koşar (halka turuncu yanar; eğilmeyi ve nişanı kapatır). Joystick bölgesindeki KOŞ/EĞİL tuşları yanlışlıkla basılıyordu: KOŞ kaldırıldı, EĞİL yukarı taşındı.
-  - El: yuvarlak parmaklı koyu eldiven, parmaklar kabzayı sarıyor.
+  - Eller (v6.3): askerin kendi modelindeki gerçek eller ve kamuflajlı kollar, her silahta (tabanca, tüfek, pompalı, keskin nişancı, yakın dövüş, bombalar). Parmaklar kabzayı sarıyor, başparmak silahın yanında, sol el tüfeklerde el kundağının altında. Şarjör değişiminde eller de hareket ediyor.
   - Otomatik ateş varsayılan KAPALI; Duraklat menüsündeki tuşla ya da Ayarlardan açılır.
 - **v5:**
   - Gerçekçi el tutuşu: birinci şahısta parmaklar kabzayı ve el kundağını kavrıyor; askerlerin eli silahın gerçek kabza ve el kundağı noktalarında.

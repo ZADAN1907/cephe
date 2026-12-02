@@ -1980,7 +1980,7 @@ function bakeModel(file,cfg){
   out.userData.box=box; return out;
 }
 const VMK=1.0;
-const VM_BASE={rifle:[.13,-.155,-.36],smg:[.13,-.15,-.35],shotgun:[.13,-.155,-.35],sniper:[.13,-.16,-.36],pistol:[.145,-.135,-.34]};
+const VM_BASE={rifle:[.13,-.155,-.36],smg:[.13,-.15,-.35],shotgun:[.13,-.155,-.35],sniper:[.13,-.16,-.36],pistol:[.14,-.15,-.42]};
 function vmGunGLB(id){
   const c=GUNM[id], O=V3(c.bore[0],c.grip[1],c.grip[0]), P=(x,y,z)=>V3((x-O.x)*VMK,(y-O.y)*VMK,(z-O.z)*VMK);
   const g=new THREE.Group(), m=bakeModel(c.f,{rot:c.rot,nodeFix:c.nodeFix,keep:c.keep,partOff:c.partOff,origin:O,scale:VMK});
@@ -2164,9 +2164,10 @@ function fitHand(grp,R,pos,b,a,sd,o={}){
   const cf=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.03,12),knuckM), sl=new THREE.Mesh(new THREE.CylinderGeometry(.034,.05,L,12),sleeve);
   const q=new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d);
   cf.quaternion.copy(q); cf.position.copy(w).addScaledVector(d,.022); sl.quaternion.copy(q); sl.position.copy(w).addScaledVector(d,.035+L/2);
-  grp.add(cf,sl); return h;
+  h.userData.procHand=cf.userData.procHand=sl.userData.procHand=1; grp.add(cf,sl); grp.userData.rigCfg={P:V3().fromArray(pos).addScaledVector(b,R),b:b.clone(),a:a.clone(),sd:d.clone(),curl:o.curl,thumbFwd:o.thumbFwd}; return h;
 }
-function handsFor(id,vm){
+function handsFor(id,vm){ handsFor0(id,vm); const u=vm.userData; if(u.rh.userData.rigCfg) u.rig={r:u.rh.userData.rigCfg,l:u.lh.userData.rigCfg||null}; }
+function handsFor0(id,vm){
   const u=vm.userData, d=WDEF[id]; if(!d||u.hands5) return; u.hands5=1;
   const X=V3(1,0,0), Y=V3(0,1,0), rel=(grp,p)=>[p.x-grp.position.x,p.y-grp.position.y,p.z-grp.position.z];
   if(d.type==='knife'){
@@ -2183,10 +2184,110 @@ function handsFor(id,vm){
   } else {
     const c=GUNM[id]; if(!c) return; const pistol=c.t==='pistol';
     const ga=V3(0,1,0).applyAxisAngle(X,-.28); // grip slant
-    fitHand(u.rh,pistol?.019:.021,[0,.04,-.03],X,ga,V3(.2,-.62,.76),{len:.28});
+    fitHand(u.rh,pistol?.019:.021,[0,.04,-.03],X,ga,V3(.12,-.8,.58),{len:.28});
     if(pistol){ fitHand(u.lh,.024,[.004,.03,-.004],X.clone().negate(),ga,V3(-.3,-.55,.78),{curl:.8}); u.lhAuto=1; }
-    else fitHand(u.lh,id==='shotgun'?.032:.028,[0,.045,0],V3(-.72,-.69,0),V3(0,0,1),V3(-.55,-.5,.67),{len:.32});
+    else fitHand(u.lh,id==='shotgun'?.032:.028,[0,.045,0],V3(-.72,-.69,0),V3(0,0,1),V3(-.3,-.82,.48),{len:.32,thumbFwd:1});
   }
+}
+
+/* ============================== v6.3 FIRST PERSON: real hands (soldier.glb hand + forearm, fingers wrapped around the grip) ============================== */
+const FPR={ready:false,r:null,l:null};
+const _rq=new THREE.Quaternion(),_rq2=new THREE.Quaternion(),_rm=new THREE.Matrix4(),_rm2=new THREE.Matrix4(),_rv=V3(),_rv2=V3(),_rv3=V3();
+function fprBuildSide(side){
+  const vis=SkeletonUtils.clone(SOLDIER.scene), nm=side==='r'?'Right':'Left';
+  const keep=new RegExp(nm+'(ForeArm|Hand)');
+  vis.traverse(o=>{ if(o.isMesh){ o.frustumCulled=false; o.castShadow=o.receiveShadow=false;
+    if(!o.isSkinnedMesh||/visor/i.test(o.name)){ o.visible=false; return; }
+    const g=o.geometry, bones=o.skeleton.bones, ok=bones.map(b=>keep.test(b.name)), si=g.attributes.skinIndex, sw=g.attributes.skinWeight, n=si.count, dom=new Uint8Array(n);
+    for(let i=0;i<n;i++){ const W4=[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)], I4=[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)]; let bw=-1,bi=0; for(let k=0;k<4;k++) if(W4[k]>bw){ bw=W4[k]; bi=I4[k]; } dom[i]=ok[bi]?1:0; }
+    const idx=g.index?g.index.array:[...Array(n).keys()], out=[]; for(let t=0;t<idx.length;t+=3) if(dom[idx[t]]&&dom[idx[t+1]]&&dom[idx[t+2]]) out.push(idx[t],idx[t+1],idx[t+2]);
+    const g2=g.clone(); g2.setIndex(out); o.geometry=g2; } });
+  const root=new THREE.Group(); root.add(vis); root.updateMatrixWorld(true);
+  const B=n=>vis.getObjectByName('mixamorig'+nm+n);
+  const hand=B('Hand'), fore=B('ForeArm');
+  const rest=new Map(); vis.traverse(o=>{ if(o.isBone) rest.set(o,o.quaternion.clone()); });
+  // fingers: bending axis + sign (test once: the fingertip must move toward the palm side)
+  const H=SOLDIER.hand[side]; hand.getWorldQuaternion(_rq); const nW=H.n.clone().applyQuaternion(_rq).normalize();
+  const fingers=[];
+  for(const f of ['Thumb','Index','Middle','Ring','Pinky']){
+    const ch=[1,2,3,4].map(i=>B('Hand'+f+i)).filter(Boolean); if(ch.length<3) continue;
+    const joints=[];
+    for(let i=0;i<ch.length-1;i++){
+      const b=ch[i]; b.getWorldPosition(_rv); ch[i+1].getWorldPosition(_rv2); const d=_rv2.clone().sub(_rv).normalize();
+      const axW=new THREE.Vector3().crossVectors(d,nW).normalize();
+      // world axis → bone local axis
+      b.getWorldQuaternion(_rq2); const axL=axW.clone().applyQuaternion(_rq2.clone().invert()).normalize();
+      // sign test
+      const tip=ch[ch.length-1]; const p0=tip.getWorldPosition(V3()).dot(nW);
+      const q0=b.quaternion.clone(); b.quaternion.multiply(_rq.setFromAxisAngle(axL,.4)); root.updateMatrixWorld(true);
+      const p1=tip.getWorldPosition(V3()).dot(nW); b.quaternion.copy(q0); root.updateMatrixWorld(true);
+      joints.push({b,axL,sg:p1>p0?1:-1});
+    }
+    fingers.push({f,joints,ch});
+  }
+  // rest: palm point relative to the hand bone (between the knuckles, slightly toward the palm)
+  const mid=B('HandMiddle1'); const palmL=hand.worldToLocal(mid.getWorldPosition(V3()).lerp(hand.getWorldPosition(V3()),.45).addScaledVector(nW,.018));
+  fore.scale.set(.6,1,.6); hand.scale.set(1/.6,1,1/.6);
+  return {side,root,vis,hand,fore,rest,fingers,palmL,H};
+}
+function fprInit(){
+  if(FPR.ready||!SOLDIER.ready) return FPR.ready;
+  try{ FPR.r=fprBuildSide('r'); FPR.l=fprBuildSide('l'); FPR.ready=true; FPR.key=''; }catch(e){ console.warn('fp el',e); FPR.ready=false; FPR.fail=true; }
+  return FPR.ready;
+}
+function fprTint(){
+  const key=(CFG.mode==='ffa'?'F':player.team); if(FPR.key===key) return; FPR.key=key;
+  // first person: dark military glove / sleeve, a light team tint
+  const tint=new THREE.Color(CFG.mode==='ffa'?0x8a8a80:player.team==='T'?0xb08a60:0x6f86a8);
+  for(const S of [FPR.r,FPR.l]) S.vis.traverse(o=>{ if(o.isMesh){ const src=o.userData.srcMat||o.material; o.userData.srcMat=src;
+    const m=src.clone(); m.color=new THREE.Color(0x5a5a52).lerp(tint,.35); m.envMapIntensity=.6; o.material=m; } });
+}
+/* place one hand: palm center P, back of the hand b, grip axis a, forearm direction sd (all in grp space), curl 0..1 */
+function fprPose(S,grp,cfg){
+  if(S.root.parent!==grp){ if(S.root.parent) S.root.parent.remove(S.root); grp.add(S.root); }
+  for(const [bn,q] of S.rest) bn.quaternion.copy(q);
+  const left=S.side==='l';
+  const b=cfg.b.clone().normalize(), a=cfg.a.clone().addScaledVector(b,-cfg.a.dot(b)).normalize();
+  const n=b.clone().negate();                          // the palm faces the grip
+  const f=new THREE.Vector3().crossVectors(a,b).normalize(); if(cfg.flipF) f.negate(); // fingers: around the grip
+  const sd=cfg.sd.clone().normalize();
+  // 1) root rotation: rest forearm (+x right / -x left) → toward the wrist (-sd); rest palm (-y) → n
+  const ax=sd.clone().negate(); if(left) ax.negate();
+  const ny=n.clone().addScaledVector(ax,-n.dot(ax)).normalize().negate();
+  _rm.makeBasis(ax,ny,V3().crossVectors(ax,ny)); S.root.quaternion.setFromRotationMatrix(_rm); S.root.position.set(0,0,0);
+  S.root.updateMatrixWorld(true);
+  // 2) wrist: hand bone world orientation = (f,n)
+  const fl=S.H.f, nl=S.H.n;
+  _rm.makeBasis(fl.clone().normalize(),nl.clone().normalize(),V3().crossVectors(fl,nl).normalize());
+  const gq=grp.getWorldQuaternion(new THREE.Quaternion());
+  const fW=f.clone().applyQuaternion(gq), nW=n.clone().applyQuaternion(gq);
+  _rm2.makeBasis(fW,nW,V3().crossVectors(fW,nW).normalize());
+  const want=new THREE.Quaternion().setFromRotationMatrix(_rm2.multiply(_rm.clone().invert()));
+  S.hand.parent.getWorldQuaternion(_rq); S.hand.quaternion.copy(_rq.invert().multiply(want));
+  // 3) finger curl
+  const c=cfg.curl==null?1:cfg.curl;
+  for(const F of S.fingers){ const th=F.f==='Thumb'; const amt=th?Math.max(.6,c):c;
+    F.joints.forEach((j,i)=>{ j.b.quaternion.multiply(_rq.setFromAxisAngle(j.axL,j.sg*amt*(th?(i===0?.55:i===1?.95:.8):(i===0?1.05:1.2)))); }); }
+  S.root.updateMatrixWorld(true);
+  // thumb: along the grip, forward (on a pistol / rifle grip it lies on the left side, pointing toward the muzzle)
+  const T=S.fingers.find(F=>F.f==='Thumb');
+  if(T){ const t=(cfg.thumbFwd?a.clone().negate():f.clone().multiplyScalar(.85).addScaledVector(a,.42)).normalize().applyQuaternion(gq);
+    const t1=T.ch[0], tip=T.ch[T.ch.length-1]; t1.getWorldPosition(_rv3); bonePointTo(t1,tip,_rv3.clone().addScaledVector(t,.1)); S.root.updateMatrixWorld(true); }
+  // 4) position: palm → P
+  const pw=S.hand.localToWorld(S.palmL.clone()), pl=grp.worldToLocal(pw);
+  S.root.position.copy(cfg.P).sub(pl);
+  S.root.updateMatrixWorld(true);
+}
+function fprUpdate(vm){
+  if(!vm||!vm.visible||!fprInit()){ if(FPR.r){ FPR.r.root.visible=false; FPR.l.root.visible=false; } return; }
+  const u=vm.userData; if(!u.rig){ FPR.r.root.visible=FPR.l.root.visible=false; return; }
+  fprTint();
+  if(FPR.cur!==vm){ FPR.cur=vm;
+    for(const grp of [u.rh,u.lh]) for(const c of grp.children) if(c.userData.procHand) c.visible=false;
+    fprPose(FPR.r,u.rh,u.rig.r); if(u.rig.l) fprPose(FPR.l,u.lh,u.rig.l);
+  }
+  FPR.r.root.visible=u.rh.visible!==false;
+  FPR.l.root.visible=!!u.rig.l&&u.lh.visible!==false&&(!u.lhAuto||u.lh.position.y>-.38);
 }
 
 function resetParts(vm){
@@ -2252,7 +2353,7 @@ function poseVM(dt){
   const scoped=d.scope&&player.adsT>.85;
   const show = state.running && player.alive && !scoped && !player.spec;
   vm.visible = show;
-  if(!show){ flashMesh.visible=false; flashL.intensity=0; return; }
+  if(!show){ flashMesh.visible=false; flashL.intensity=0; try{ fprUpdate(null); }catch(e){} return; }
   resetParts(vm);
   const out={px:0,py:0,pz:0,rx:0,ry:0,rz:0};
   const t=player.adsT, hip=u.hip, ap=u.ads, ba=bobAmt();
@@ -2298,6 +2399,7 @@ function poseVM(dt){
   vm.position.set(base[0]+out.px,base[1]+out.py,base[2]+out.pz);
   vm.rotation.set(out.rx,out.ry,out.rz);
   if(u.lhAuto) u.lh.visible=u.lh.position.y>-.38;
+  try{ fprUpdate(vm); }catch(e){ if(!FPR.err){ FPR.err=1; console.warn('fp el',e); } }
   if(W.flashT>0){
     flashMesh.visible=true; flashMesh.position.copy(u.muz).applyEuler(vm.rotation).add(vm.position);
     flashMesh.rotation.z=rand(0,6); flashMesh.scale.setScalar(rand(.7,1.3)*(d.type==='shotgun'?1.5:d.type==='pistol'?.7:1));
