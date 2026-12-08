@@ -30,6 +30,15 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v8:**
+  - 3 yeni harita: **LİMAN** (gün batımı, vinçler, konteyner labirenti), **ORMAN KAMPI** (çam ormanı, kulübeler, iki kule), **ŞEHİR** (girilebilir binalar, arabalar, otobüs).
+  - Her haritada fizik, online dahil: kasalar vurunca/patlamada/itince hareket eder ve odadaki herkeste aynı yere gider. Variller online'da da patlar.
+  - Bombalar: her türden sadece 1 tane, ama hepsini aynı anda taşıyabilirsin. Eşya çubuğu ikiye bölündü: silahlar | bombalar; her bomba kendi kutusunda, dokunarak seçilir.
+  - Ölünce katili 3. şahıs kamerayla arkadan izlersin: elindeki silah ve hareketleri görünür.
+  - Tuşlar her cihazda ekrana göre aynı oranda büyür/küçülür (küçük telefon, büyük telefon, tablet). Gereksiz FLAŞ/DEĞİŞ tuşları kaldırıldı.
+  - Kaydırma çubukları, kaydırıcılar, onay kutuları ve seçim kutuları oyunun temasına göre yeniden tasarlandı.
+  - Ağ: konum 15 Hz, diğer oyuncular için hareket tahmini (daha akıcı). Boş odalar 90 sn sonra otomatik silinir.
+  - Vercel'e hazır (`vercel.json`).
 - **v7:**
   - Birinci şahısta el ve kol yok: sadece silah, doğrudan göz önünde.
   - Ölüm ekranı: seni kimin öldürdüğü, hangi silahla, sana kaç isabet ve ne kadar hasar verdiği (kafa vuruşları dahil), mesafe, kalan canı ve o an ne yaptığı (ateş ediyor, şarjör değiştiriyor, devriye geziyor...). 10 saniye katili izlersin; **HEMEN CANLAN** butonu (bilgisayarda BOŞLUK) ile beklemeden doğarsın.

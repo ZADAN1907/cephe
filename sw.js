@@ -1,6 +1,6 @@
 /* CEPHE service worker — önce ağ, yoksa önbellek.
    Güncellemeler hemen gelir; internet yoksa antrenman modu önbellekten açılır. */
-const CACHE = 'cephe-v7-0';
+const CACHE = 'cephe-v8-0';
 const CORE = [
   './',
   './index.html',
