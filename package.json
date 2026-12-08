@@ -1,0 +1,8 @@
+{
+  "name": "cephe",
+  "private": true,
+  "type": "module",
+  "description": "CEPHE — tarayıcıda çok oyunculu taktik nişancı. Statik oyun + Vercel WebSocket oyun sunucusu (api/ws.js).",
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}

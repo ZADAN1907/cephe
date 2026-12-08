@@ -616,7 +616,7 @@ html,body{overscroll-behavior:none} body{height:100dvh}
   </div>
   <div class="menuFx"></div>
   <button id="bMusic" title="Müzik" aria-label="Müzik"><svg viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
-  <div class="verTag">v8.0</div>
+  <div class="verTag">v9.0</div>
   <div class="net" id="netStat"><i></i><span>Bağlantı kontrol ediliyor...</span></div>
   <button id="fsBtn" title="Tam ekran" aria-label="Tam ekran"><svg viewBox="0 0 24 24"><path class="a" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="b" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
 </div>
@@ -765,7 +765,7 @@ const DEFAULT_DB_URL = "https://alaze-9a993-default-rtdb.firebaseio.com";
 const FB_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 
 /* ---------- yönetici doğrulama (imzalı kayıtlar) ---------- */
-const GAME_VER='2.50';
+const GAME_VER='2.60';
 const ADM_PUB={"kty": "EC", "crv": "P-256", "x": "nz8ZTIdOCcsXO9al0-p2nOYAtw3PJkXjyaXaTC4c-0A", "y": "d6WK40RgJOqy3qo5KABrWk9qjcbI9IzOUTKjNn5SFt8"};
 const ADM={on:false,god:false,fly:false,set:new Set(),banP:null,key:null,seen:new Set()};
 async function admVerify(rec){
@@ -3786,8 +3786,151 @@ const now=()=>Date.now()+NET.srvOff;
 const R=p=>NET.fb.ref(NET.db,p);
 const withTimeout=(p,ms,msg)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'Zaman aşımı')),ms))]);
 function setNet(cls,txt){ const n=$('netStat'); n.className='net '+cls; n.querySelector('span').textContent=txt; }
+/* ============================== v9: VERCEL WEBSOCKET SUNUCUSU (Firebase uyumlu istemci) ============================== */
+const VS_HOST='';   // Vercel adresi (ör. cephe.vercel.app) — GitHub Pages'tan girenler de aynı sunucuya bağlansın diye
+const VS=(()=>{
+  const S={ws:null,url:null,up:false,shown:false,sid:MY_ID+'_'+Math.random().toString(36).slice(2,8),off:0,cache:{},subs:new Map(),ls:new Set(),info:new Set(),od:new Set(),unacked:new Map(),seq:0,waits:new Map(),downT:null,fails:0,started:false};
+  const split=p=>String(p||'').split('/').filter(Boolean), norm=p=>split(p).join('/');
+  const ov=(a,b)=>a===b||a===''||b===''||a.startsWith(b+'/')||b.startsWith(a+'/');
+  const clone=v=>(v!==null&&typeof v==='object')?JSON.parse(JSON.stringify(v)):v;
+  const keyOf=p=>{ const a=split(p); return a.length?a[a.length-1]:null; };
+  function getC(p){ let n=S.cache; for(const k of split(p)){ if(n==null||typeof n!=='object') return null; n=n[k]; } return n===undefined?null:n; }
+  function prune(v){ if(v===null||v===undefined) return null; if(typeof v!=='object'||Array.isArray(v)) return v; const o={}; let any=false; for(const k of Object.keys(v)){ const c=prune(v[k]); if(c!==null){ o[k]=c; any=true; } } return any?o:null; }
+  function setC(p,v){
+    const ks=split(p); v=prune(v); if(!ks.length){ S.cache=(v&&typeof v==='object')?v:{}; return; }
+    let n=S.cache; for(let i=0;i<ks.length-1;i++){ const k=ks[i]; if(n[k]==null||typeof n[k]!=='object'){ if(v===null) return; n[k]={}; } n=n[k]; }
+    const last=ks[ks.length-1]; if(v===null) delete n[last]; else n[last]=v;
+  }
+  const resolveTs=(v,t)=>{ if(v&&typeof v==='object'){ if(v['.sv']==='timestamp') return t; if(!Array.isArray(v)){ const o={}; for(const k of Object.keys(v)) o[k]=resolveTs(v[k],t); return o; } } return v; };
+  class Snap{ constructor(key,v){ this.key=key; this._v=(v===undefined)?null:v; } val(){ return clone(this._v); } exists(){ return this._v!==null; }
+    forEach(f){ const v=this._v; if(v&&typeof v==='object') for(const k of Object.keys(v).sort()) if(f(new Snap(k,v[k]))===true) return true; return false; } }
+  const safe=(f,a)=>{ try{ f(a); }catch(e){ console.warn('vs cb',e); } };
+  function send(m){ if(S.up&&S.ws&&S.ws.readyState===1){ try{ S.ws.send(JSON.stringify(m)); return true; }catch(e){} } return false; }
+  /* ---- dinleyici değerlendirme ---- */
+  function evalL(L,opPath){
+    const s=S.subs.get(L.p); if(!s||!s.ready) return;
+    if(L.kind==='value'){ const v=getC(L.p), j=JSON.stringify(v); if(L.init&&j===L.last) return; L.init=true; L.last=j; safe(L.cb,new Snap(keyOf(L.p),clone(v))); return; }
+    const v=getC(L.p), kids=(v&&typeof v==='object')?v:{};
+    if(L.init&&opPath&&opPath.startsWith(L.p+'/')){ // sadece tek çocuk değişti
+      const k=split(opPath)[split(L.p).length], had=L.kids.has(k), nv=kids[k], j=nv===undefined?undefined:JSON.stringify(nv);
+      if(j===undefined){ if(had){ const old=L.kids.get(k); L.kids.delete(k); if(L.kind==='rm') safe(L.cb,new Snap(k,JSON.parse(old))); } }
+      else if(!had){ L.kids.set(k,j); if(L.kind==='add') safe(L.cb,new Snap(k,clone(nv))); }
+      else if(L.kids.get(k)!==j){ L.kids.set(k,j); if(L.kind==='chg') safe(L.cb,new Snap(k,clone(nv))); }
+      return;
+    }
+    let keys=Object.keys(kids).sort(); if(L.lim&&!L.init) keys=keys.slice(-L.lim);
+    const prev=L.kids||new Map(), next=new Map(); for(const k of keys) next.set(k,JSON.stringify(kids[k]));
+    if(L.kind==='add'){ for(const k of keys) if(!prev.has(k)) safe(L.cb,new Snap(k,clone(kids[k]))); }
+    else if(L.kind==='chg'&&L.init){ for(const [k,j] of next) if(prev.has(k)&&prev.get(k)!==j) safe(L.cb,new Snap(k,clone(kids[k]))); }
+    else if(L.kind==='rm'&&L.init){ for(const [k,j] of prev) if(!next.has(k)) safe(L.cb,new Snap(k,JSON.parse(j))); }
+    if(L.lim&&L.init) for(const [k] of prev) if(!next.has(k)&&kids[k]!==undefined) next.set(k,JSON.stringify(kids[k]));
+    L.kids=next; L.init=true;
+  }
+  function changed(p){ for(const L of [...S.ls]) if(ov(L.p,p)) evalL(L,p); }
+  /* ---- abonelik ---- */
+  function subAdd(p){ let s=S.subs.get(p); if(s){ s.n++; return s; } s={n:1,ready:false}; S.subs.set(p,s); send({t:'sub',p}); return s; }
+  function subDel(p){ const s=S.subs.get(p); if(!s) return; if(--s.n<=0){ S.subs.delete(p); send({t:'unsub',p}); } }
+  function listen(ref,kind,cb){
+    const p=ref._p;
+    if(p.startsWith('.info')){ const I={p,cb}; S.info.add(I); setTimeout(()=>{ if(S.info.has(I)) safe(cb,new Snap(keyOf(p),p.endsWith('connected')?S.shown:S.off)); },0); return ()=>S.info.delete(I); }
+    const L={p,kind,cb,lim:ref._lim||0,init:false,last:null,kids:null}; S.ls.add(L);
+    const s=subAdd(p); if(s.ready) setTimeout(()=>{ if(S.ls.has(L)) evalL(L); },0);
+    return ()=>{ if(S.ls.delete(L)) subDel(p); };
+  }
+  function infoFire(){ for(const I of [...S.info]) safe(I.cb,new Snap(keyOf(I.p),I.p.endsWith('connected')?S.shown:S.off)); }
+  /* ---- yazma ---- */
+  function write(ops){
+    const t=Date.now()+S.off; for(const [p,v] of ops){ setC(p,resolveTs(v,t)); changed(p); }
+    const id=++S.seq, m={t:'op',id,ops};
+    return new Promise(res=>{ S.unacked.set(id,{m,res}); send(m); });
+  }
+  /* ---- bağlantı ---- */
+  function setShown(v){ if(S.shown===v) return; S.shown=v; infoFire(); }
+  function onMsg(e){
+    let m; try{ m=JSON.parse(e.data); }catch(_){ return; }
+    if(m.t==='op'){ for(const [p,v] of m.ops){ setC(p,v); changed(p); } }
+    else if(m.t==='snap'){ const s=S.subs.get(m.p); if(!s) return; setC(m.p,m.v); s.ready=true; changed(m.p); }
+    else if(m.t==='ack'){ const u=S.unacked.get(m.id); if(u){ S.unacked.delete(m.id); u.res(); } }
+    else if(m.t==='got'){ const w=S.waits.get(m.id); if(w){ S.waits.delete(m.id); w(m.v); } }
+    else if(m.t==='pong'){ const n=Date.now(); S.off=m.s-(m.c+(n-m.c)/2); }
+    else if(m.t==='hi'){
+      S.up=true; S.fails=0; S.off=m.now-Date.now(); clearTimeout(S.downT); S.downT=null;
+      for(const p of S.subs.keys()) send({t:'sub',p});
+      for(const p of S.od) send({t:'od',p,on:1});
+      for(const u of [...S.unacked.values()].sort((a,b)=>a.m.id-b.m.id)) send(u.m);
+      setShown(true); infoFire();
+      if(S.hiRes){ const r=S.hiRes; S.hiRes=null; r(true); }
+    }
+  }
+  function connect(){
+    let ws; try{ ws=new WebSocket(S.url); }catch(e){ return retry(); }
+    S.ws=ws; ws.onmessage=onMsg;
+    ws.onopen=()=>{ try{ ws.send(JSON.stringify({t:'hi',sid:S.sid,v:1})); }catch(e){} };
+    ws.onclose=()=>{ if(S.ws!==ws) return; S.up=false; S.ws=null;
+      for(const s of S.subs.values()) s.ready=s.ready; // önbellek kalır; yeniden bağlanınca tazelenir
+      if(!S.downT) S.downT=setTimeout(()=>{ S.downT=null; if(!S.up) setShown(false); },3000);
+      retry(); };
+  }
+  function retry(){ S.fails++; setTimeout(connect,Math.min(5000,250*S.fails)+Math.random()*400); }
+  setInterval(()=>{ if(S.up) send({t:'ping',c:Date.now()}); },20000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.started&&!S.up&&S.ws&&S.ws.readyState>1){ connect(); } });
+  function probe(url,ms){
+    return new Promise(res=>{
+      let ws, done=false; const t0=Date.now(); const fin=(ok,why)=>{ if(done) return; done=true; (S.plog=S.plog||[]).push(url+' '+(ok?'ok':'fail:'+why)+' '+(Date.now()-t0)+'ms'); if(!ok){ try{ ws&&ws.close(); }catch(e){} } res(ok?ws:null); };
+      try{ ws=new WebSocket(url); }catch(e){ return fin(false,'ctor'); }
+      ws.onmessage=e=>{ try{ const m=JSON.parse(e.data); if(m.t==='hi'){ ws._hi=m; fin(true); } }catch(_){} };
+      ws.onopen=()=>{ try{ ws.send(JSON.stringify({t:'hi',sid:S.sid,v:1})); }catch(e){} };
+      ws.onerror=()=>fin(false,'error'); ws.onclose=e=>fin(false,'close'+(e&&e.code));
+      setTimeout(()=>fin(false,'timeout'),ms);
+    });
+  }
+  function urls(){
+    const l=[];
+    try{ const q=new URLSearchParams(location.search).get('ws'); if(q) l.push(q); }catch(e){}
+    try{ const s=localStorage.getItem('cephe_ws'); if(s) l.push(s); }catch(e){}
+    if(location.protocol==='https:'&&!/github\.io$/.test(location.hostname)) l.push('wss://'+location.host+'/api/ws');
+    if(VS_HOST) l.push('wss://'+VS_HOST+'/api/ws');
+    return [...new Set(l)];
+  }
+  async function start(){
+    if(S.started) return S.up;
+    for(const u of urls()){
+      const ws=await probe(u,12000); if(!ws) continue;
+      S.started=true; S.url=u; S.ws=ws; ws.onmessage=onMsg; ws.onerror=null;
+      ws.onclose=()=>{ if(S.ws!==ws) return; S.up=false; S.ws=null; if(!S.downT) S.downT=setTimeout(()=>{ S.downT=null; if(!S.up) setShown(false); },3000); retry(); };
+      onMsg({data:JSON.stringify(ws._hi)});
+      return true;
+    }
+    return false;
+  }
+  function pushId(){ const C='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz'; let t=Date.now()+S.off, s=''; for(let i=0;i<8;i++){ s=C[t%64]+s; t=Math.floor(t/64); } for(let i=0;i<12;i++) s+=C[(Math.random()*64)|0]; return s; }
+  const api={
+    getDatabase:()=>({vs:true}),
+    ref:(db,path)=>{ const p=norm(path); return {_p:p,key:keyOf(p)}; },
+    query:(ref,c)=>({_p:ref._p,key:ref.key,_lim:c&&c.lim||0}),
+    limitToLast:n=>({lim:n}),
+    serverTimestamp:()=>({'.sv':'timestamp'}),
+    set:(ref,v)=>write([[ref._p,v]]),
+    update:(ref,o)=>write(Object.keys(o||{}).map(k=>[norm(ref._p+'/'+k),o[k]])),
+    remove:ref=>write([[ref._p,null]]),
+    push:ref=>{ const k=pushId(); return {_p:ref._p+'/'+k,key:k}; },
+    get:ref=>new Promise((res,rej)=>{
+      const id=++S.seq; const t=setTimeout(()=>{ S.waits.delete(id); rej(new Error('Sunucu yanıt vermedi')); },9000);
+      S.waits.set(id,v=>{ clearTimeout(t); if(ref._lim&&v&&typeof v==='object'){ const o={}; for(const k of Object.keys(v).sort().slice(-ref._lim)) o[k]=v[k]; v=o; } res(new Snap(ref.key,v)); });
+      if(!send({t:'get',id,p:ref._p})){ const iv=setInterval(()=>{ if(!S.waits.has(id)) return clearInterval(iv); if(send({t:'get',id,p:ref._p})) clearInterval(iv); },300); }
+    }),
+    onValue:(ref,cb)=>listen(ref,'value',cb),
+    onChildAdded:(ref,cb)=>listen(ref,'add',cb),
+    onChildChanged:(ref,cb)=>listen(ref,'chg',cb),
+    onChildRemoved:(ref,cb)=>listen(ref,'rm',cb),
+    onDisconnect:ref=>({ remove:()=>{ S.od.add(ref._p); send({t:'od',p:ref._p,on:1}); return Promise.resolve(); }, cancel:()=>{ S.od.delete(ref._p); send({t:'od',p:ref._p,on:0}); return Promise.resolve(); } }),
+  };
+  return {start,api,S};
+})();
+
 async function fbLoad(){
   if(NET.fb) return NET.fb;
+  try{ if(await VS.start()){ NET.vs=true; NET.app={vs:true}; NET.fb=VS.api; return VS.api; } }catch(e){ console.warn('vs',e); }
   const [appM,dbM]=await Promise.all([import(FB_SDK+'firebase-app.js'),import(FB_SDK+'firebase-database.js')]);
   NET.app=appM.initializeApp(Object.assign({},FIREBASE_CFG,{databaseURL:DEFAULT_DB_URL}));
   NET.fb=dbM; return dbM;
@@ -3808,7 +3951,7 @@ async function netInit(){
   let ok=false; for(const u of list){ if(await tryDb(u,4500)){ ok=true; break; } }
   if(!ok){ setNet('bad','Sunucuya bağlanılamadı — internetini kontrol et'); NET.initDone=false; return; }
   const fb=NET.fb;
-  fb.onValue(R('.info/connected'),s=>{ NET.connected=!!s.val(); if(!NET.connected) NET.wasDown=true; else if(NET.wasDown){ NET.wasDown=false; netRestore(); } setNet(NET.connected?'ok':'wait',NET.connected?'Sunucuya bağlı':'Sunucuya bağlanılıyor...'); });
+  fb.onValue(R('.info/connected'),s=>{ NET.connected=!!s.val(); if(!NET.connected) NET.wasDown=true; else if(NET.wasDown){ NET.wasDown=false; netRestore(); } setNet(NET.connected?'ok':'wait',NET.connected?(NET.vs?'Sunucuya bağlı (Vercel)':'Sunucuya bağlı'):'Sunucuya bağlanılıyor...'); });
   fb.onValue(R('.info/serverTimeOffset'),s=>{ NET.srvOff=s.val()||0; });
   try{ admStart(); }catch(e){}
 }
@@ -4970,7 +5113,7 @@ function dynSync(dt){
 player.body.addEventListener('collide',e=>{ const d=e.body&&e.body.dynRef; if(d){ d.own=performance.now(); dynLocal(d); } });
 /* ============================== v8: boş oda temizliği ============================== */
 async function sweepRooms(){
-  if(!NET.fb||!NET.connected) return; const t=now();
+  if(!NET.fb||!NET.connected||NET.vs) return; const t=now();
   if(t-(NET.sweepT||0)<60000) return; NET.sweepT=t;
   try{
     const base=NET.dbUrl||DEFAULT_DB_URL;

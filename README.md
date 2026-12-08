@@ -30,6 +30,12 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v9 — Vercel oyun sunucusu:**
+  - Çok oyunculu artık kendi WebSocket sunucumuz üzerinden çalışır (`api/ws.js`, Vercel Functions). Firebase yalnızca yedek: sunucuya ulaşılamazsa oyun otomatik Firebase'e geçer.
+  - Sunucu odaları kendisi yönetir: oyuncusu kalmayan oda 90 sn sonra kapanır, eski olaylar ve hayalet oyuncular temizlenir.
+  - Vercel bağlantıları 5 dakikada bir yeniler; oyun bunu 6 sn'lik tolerans ile sessizce yeniden bağlanarak atlatır (oyuncu odadan düşmez).
+  - Redis (Vercel Marketplace → Upstash) bağlanırsa: odalar kalıcı olur ve birden çok sunucu örneği birbirini görür. Ortam değişkeni: `REDIS_URL` (veya `KV_URL`). Redis yoksa tek örnek, bellek içi çalışır.
+  - Durum: `/api/ws?health`
 - **v8:**
   - 3 yeni harita: **LİMAN** (gün batımı, vinçler, konteyner labirenti), **ORMAN KAMPI** (çam ormanı, kulübeler, iki kule), **ŞEHİR** (girilebilir binalar, arabalar, otobüs).
   - Her haritada fizik, online dahil: kasalar vurunca/patlamada/itince hareket eder ve odadaki herkeste aynı yere gider. Variller online'da da patlar.
@@ -64,7 +70,7 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
 - **Gerçekçi ses:** silah sesinde basınç dalgası + yankı, uzaktaki atışlar boğuk ve gecikmeli, zemine göre ayak sesi, mermi isabet / sekme / vızıltı sesleri, rüzgâr.
 - **Arazi:** duvar dışında tepeler, rüzgârda sallanan çimenler, kayalar, gürültüyle şekillenmiş dağlar, yeni çam ağaçları.
 
-Çok oyunculu mod Firebase Realtime Database üzerinden çalışır.
+Çok oyunculu mod Vercel üzerindeki WebSocket sunucusu (`api/ws.js`) ile çalışır; ulaşılamazsa Firebase Realtime Database'e düşer.
 
 Asker modeli: three.js örneklerindeki `Soldier.glb` (Mixamo).
 
