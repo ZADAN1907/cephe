@@ -4,6 +4,9 @@ Tarayıcıda çalışan 3D çok oyunculu nişancı oyunu. Kurulum gerekmez; bilg
 
 ## Oyna
 
+**Ana adres:** https://cephe-phi.vercel.app (GitHub Pages adresi de aynı sunucuya bağlanır)
+
+
 GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ekrana geçer.
 
 - **Android (Chrome, Samsung Internet, Firefox):** ilk dokunuşta tam ekran + yatay kilit.

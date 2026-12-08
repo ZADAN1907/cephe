@@ -3787,7 +3787,7 @@ const R=p=>NET.fb.ref(NET.db,p);
 const withTimeout=(p,ms,msg)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg||'Zaman aşımı')),ms))]);
 function setNet(cls,txt){ const n=$('netStat'); n.className='net '+cls; n.querySelector('span').textContent=txt; }
 /* ============================== v9: VERCEL WEBSOCKET SUNUCUSU (Firebase uyumlu istemci) ============================== */
-const VS_HOST='';   // Vercel adresi (ör. cephe.vercel.app) — GitHub Pages'tan girenler de aynı sunucuya bağlansın diye
+const VS_HOST='cephe-phi.vercel.app';   // Vercel adresi (ör. cephe.vercel.app) — GitHub Pages'tan girenler de aynı sunucuya bağlansın diye
 const VS=(()=>{
   const S={ws:null,url:null,up:false,shown:false,sid:MY_ID+'_'+Math.random().toString(36).slice(2,8),off:0,cache:{},subs:new Map(),ls:new Set(),info:new Set(),od:new Set(),unacked:new Map(),seq:0,waits:new Map(),downT:null,fails:0,started:false};
   const split=p=>String(p||'').split('/').filter(Boolean), norm=p=>split(p).join('/');
