@@ -33,6 +33,11 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v11 — araçlar ve hazır modeller:**
+  - Araçlar elle modellendi (kod içinde): sedan, hatchback, pikap, minibüs, polis arabası (tepe lambalı), otobüs; jant, cam, far, stop lambası, tampon, ayna, plaka. Hurda (paslı) versiyonları da var.
+  - Quaternius CC0 modelleri (`props/`): çam/karlı çam/palmiye ağaçları, kayalar, çalılar, yosunlu kütükler, sokak lambaları, trafik ışıkları, DUR ve park tabelaları, çadır, kamp ateşi, propan tüpleri, çöp kutuları, benzin bidonları, tank.
+  - Tüm ağaç/kaya/çalı modelleri tek seferde çizilir (instancing); araçlar malzemeye göre birleştirilir. Telefonda harita dışı dekor ağaçları seyreltilir.
+  - Askeri Üs'e ve Çöl'e siper olarak tank; Askeri Üs, Çöl, Liman ve Şehir'e araçlar; Orman Kampı'na çadırlar ve kamp ateşi; Şehir'e trafik ışıkları, tabelalar ve çöp kutuları eklendi. Hepsinin çarpışması var, botlar etrafından dolaşır.
 - **v10 — telefon düzeni:**
   - HEMEN CANLAN düğmesi telefonda çalışmıyordu (görünmez bakış katmanı dokunuşu yutuyordu): düzeltildi.
   - Ölüm ekranı kompakt: tek kart, 3 kutu (hasar / kalan can / elindeki), sayaç ve düğme yan yana. Ölüyken gereksiz tuşlar ve eşya çubuğu gizlenir.
