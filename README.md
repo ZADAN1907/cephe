@@ -33,6 +33,12 @@ GitHub Pages bağlantısını aç ve ekrana bir kez dokun/tıkla → oyun tam ek
   - Tüfekler: AK-47, M4A1, Keskin nişancı tüfeği
   - Yakın dövüş (21): savaş bıçağı, hançer, mutfak bıçağı, kunai, pala, katana, yangın baltası, 2 tomahawk, savaş baltası, kürek, mızrak, cop, levye, bijon anahtarı, çekiç, paslı boru, çivili sopa, gürz, savaş çekici, balyoz
   - Patlayıcılar: el bombası, saplı el bombası, boru bombası, molotof, flaş, sis bombası, C4, kleymor, tanksavar mayını
+- **v10 — telefon düzeni:**
+  - HEMEN CANLAN düğmesi telefonda çalışmıyordu (görünmez bakış katmanı dokunuşu yutuyordu): düzeltildi.
+  - Ölüm ekranı kompakt: tek kart, 3 kutu (hasar / kalan can / elindeki), sayaç ve düğme yan yana. Ölüyken gereksiz tuşlar ve eşya çubuğu gizlenir.
+  - Öldürme akışı telefonda skorun altında ortada (sağ üst tuşlara girmiyor), en fazla 3 satır.
+  - Sağlık/zırh/para/mermi göstergesi ekran boyutuna göre ölçekleniyor; EĞİL tuşuyla çakışmıyor.
+  - 4 farklı telefon/tablet boyutunda otomatik çakışma testi: çakışma yok.
 - **v9 — Vercel oyun sunucusu:**
   - Çok oyunculu artık kendi WebSocket sunucumuz üzerinden çalışır (`api/ws.js`, Vercel Functions). Firebase yalnızca yedek: sunucuya ulaşılamazsa oyun otomatik Firebase'e geçer.
   - Sunucu odaları kendisi yönetir: oyuncusu kalmayan oda 90 sn sonra kapanır, eski olaylar ve hayalet oyuncular temizlenir.

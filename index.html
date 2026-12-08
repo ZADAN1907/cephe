@@ -520,6 +520,33 @@ select option{background:#151a21;color:#fff}
 input[type=text]:focus,input[type=number]:focus,input:not([type]):focus,select:focus,textarea:focus{border-color:rgba(255,181,71,.8)!important;box-shadow:0 0 0 3px rgba(255,181,71,.18)}
 button:focus-visible{outline:2px solid #ffb547;outline-offset:2px}
 html,body{overscroll-behavior:none} body{height:100dvh}
+html body #deadInfo{z-index:9;pointer-events:none}
+#deadRow{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;flex-wrap:wrap}
+#deadInfo #deadRow small{margin:0;display:inline}
+html body #bRespawn{margin:0;pointer-events:auto;position:relative;z-index:10}
+#kcard{min-width:0;width:min(420px,70vw);max-width:none}
+#kcard .kt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 0 6px}
+#kcard .kt .kn{font-size:20px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kcard .kw{font-size:12px;opacity:.85;letter-spacing:1px;white-space:nowrap}
+#kcard .kg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#kcard .kg div{background:rgba(255,255,255,.06);border-radius:7px;padding:5px 7px;min-width:0}
+#kcard .kg small{display:block;font-size:10px;opacity:.6;letter-spacing:1px;margin:0}
+#kcard .kg b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kcard .kg i{display:block;font-style:normal;font-size:10px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kcard .ka{margin-top:6px;font-size:12px;color:#ffb547;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body.touch #deadInfo{top:calc(var(--st) + calc(56px*var(--u,1)))} html body.touch #deadTxt{font-size:calc(15px*var(--u,1));letter-spacing:calc(3px*var(--u,1))}
+html body.touch #kcard{width:min(calc(380px*var(--u,1)),58vw);padding:calc(6px*var(--u,1)) calc(9px*var(--u,1));margin-top:calc(4px*var(--u,1));font-size:calc(10px*var(--u,1))}
+html body.touch #kcard .kh1{font-size:calc(8px*var(--u,1))} html body.touch #kcard .kt .kn{font-size:calc(14px*var(--u,1))} html body.touch #kcard .kw{font-size:calc(9.5px*var(--u,1))}
+html body.touch #kcard .kg{gap:calc(4px*var(--u,1))} html body.touch #kcard .kg div{padding:calc(3px*var(--u,1)) calc(5px*var(--u,1))} html body.touch #kcard .kg small{font-size:calc(7.5px*var(--u,1))} html body.touch #kcard .kg b{font-size:calc(11.5px*var(--u,1))} html body.touch #kcard .kg i{font-size:calc(7.5px*var(--u,1))} html body.touch #kcard .ka{font-size:calc(9.5px*var(--u,1));margin-top:calc(4px*var(--u,1))}
+html body.touch #deadRow{margin-top:calc(7px*var(--u,1));gap:calc(10px*var(--u,1))} html body.touch #deadInfo #deadRow small{font-size:calc(10px*var(--u,1))} html body.touch #bRespawn{font-size:calc(13px*var(--u,1));padding:calc(9px*var(--u,1)) calc(20px*var(--u,1))}
+body.touch.dead #hotbar,body.touch.dead #tAds,body.touch.dead #tJump,body.touch.dead #tReload,body.touch.dead #tGren,body.touch.dead #tCrouch,body.touch.dead #tJoyBase,body.touch.dead #tFlash,body.touch.dead #tSwap{visibility:hidden}
+body.dead #hotbar{opacity:.35}
+html body.touch #killfeed{top:calc(var(--st) + 66px);left:50%;right:auto;transform:translateX(-50%);width:auto;max-width:56vw;text-align:center}
+html body.touch #killfeed div{float:none;clear:none;display:block;width:max-content;max-width:56vw;margin:calc(2px*var(--u,1)) auto 0;font-size:calc(9.5px*var(--u,1));padding:calc(1.5px*var(--u,1)) calc(6px*var(--u,1));border-right:0;border-bottom:2px solid rgba(255,255,255,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body.touch #killfeed div.me{border-bottom-color:var(--red)} html body.touch #killfeed div:nth-last-child(n+4){display:none} body.touch.dead #killfeed{display:none}
+html body.touch #bl{top:calc(var(--st) + calc(5px*var(--u,1)));left:calc(var(--sl) + calc(12px*var(--u,1)));gap:calc(10px*var(--u,1))} html body.touch #bl .big{font-size:calc(22px*var(--u,1))} html body.touch #bl .lbl{font-size:calc(8.5px*var(--u,1));letter-spacing:calc(2px*var(--u,1))} html body.touch #bl .bar{width:calc(72px*var(--u,1));height:calc(4px*var(--u,1));margin-top:calc(3px*var(--u,1))}
+html body.touch #br{top:calc(var(--st) + calc(50px*var(--u,1)));left:calc(var(--sl) + calc(12px*var(--u,1)))} html body.touch #money{font-size:calc(13px*var(--u,1));margin-bottom:0} html body.touch #wname{font-size:calc(9px*var(--u,1))} html body.touch #ammo{font-size:calc(24px*var(--u,1))} html body.touch #ammo small{font-size:calc(11px*var(--u,1))}
+html body.touch #tCrouch{top:calc(var(--st) + calc(114px*var(--u,1)))}
 </style>
 </head>
 <body>
@@ -539,7 +566,7 @@ html,body{overscroll-behavior:none} body{height:100dvh}
   <div class="hud" id="dirind"><i></i></div>
   <div class="hud" id="scope"><div class="hole"></div><div class="hl"></div><div class="vl"></div><div class="dot"></div></div>
   <div class="hud" id="spawnProt">KORUMA AKTİF</div>
-  <div class="hud" id="deadInfo"><span id="deadTxt">ÖLDÜN</span><div id="kcard"></div><small id="deadSub"></small><button id="bRespawn">HEMEN CANLAN<span class="kh"> · BOŞLUK</span></button></div>
+  <div class="hud" id="deadInfo"><span id="deadTxt">ÖLDÜN</span><div id="kcard"></div><div id="deadRow"><small id="deadSub"></small><button id="bRespawn">HEMEN CANLAN<span class="kh"> · BOŞLUK</span></button></div></div>
   <div class="hud" id="bl">
     <div><div class="lbl">SAĞLIK</div><div class="big" id="hpnum">100</div><div class="bar" id="hpbar"><i></i></div></div>
     <div><div class="lbl">ZIRH</div><div class="big" id="arnum">0</div><div class="bar" id="arbar"><i style="width:0"></i></div></div>
@@ -4477,12 +4504,12 @@ function updateHUD(dt){
     const sa=actors.get(player.spec); $('deadInfo').style.display='block';
     $('deadTxt').textContent='ÖLDÜN';
     const kc=killCard(); if(kc!==UI.kcH){ UI.kcH=kc; $('kcard').innerHTML=kc; $('kcard').style.display=kc?'block':'none'; }
-    $('bRespawn').style.display=canRespawnNow()?'inline-block':'none';
+    $('bRespawn').style.display=canRespawnNow()?'inline-block':'none'; document.body.classList.add('dead');
     let sub=''; if(sa&&sa.id!==player.killer){ sub=`İZLENEN: ${sa.name}  ·  CAN ${Math.max(0,Math.round(sa.hp))}`; }
     if(CFG.mode==='elim') sub+=(sub?'  ·  ':'')+(state.phase==='warm'?'':'TUR BİTİNCE YENİDEN DOĞARSIN');
     else if(state.phase==='live') sub+=(sub?'  ·  ':'')+`YENİDEN DOĞMA: ${Math.max(0,Math.ceil(RESP_T-player.deadT))}`;
     $('deadSub').textContent=sub;
-  } else $('deadInfo').style.display='none';
+  } else { $('deadInfo').style.display='none'; document.body.classList.remove('dead'); }
   fpsAcc+=dt; fpsN++; if(fpsAcc>.5){ fpsShow=Math.round(fpsN/fpsAcc); fpsAcc=0; fpsN=0; $('fps').textContent=fpsShow+' FPS'; }
   drawRadar();
 }
@@ -4598,19 +4625,18 @@ function botAct(a){
 }
 function killCard(){
   const id=player.killer;
-  if(!id) return player.killSelf?'<div class="kn">KENDİNİ ÖLDÜRDÜN</div>':'';
+  if(!id) return player.killSelf?'<div class="kt"><b class="kn">KENDİNİ ÖLDÜRDÜN</b></div>':'';
   const a=actors.get(id), p=P.get(id), nm=a?a.name:(p?p.name:'?');
   const L=(player.dmgLog&&player.dmgLog[id])||{n:0,d:0,hs:0};
   const wn=player.killW!==undefined&&WIDX[player.killW]&&WDEF[WIDX[player.killW]]?WDEF[WIDX[player.killW]].name:'?';
   const col=a?(a.team==='T'?'#ffb547':a.team==='CT'?'#7fb0ff':'#e6e6e6'):'#e6e6e6';
-  const r=(k,v)=>`<div class="kr"><span>${k}</span><b>${v}</b></div>`;
-  let h=`<div class="kh1">SENİ ÖLDÜREN</div><div class="kn" style="color:${col}">${esc(nm)}</div>`;
-  h+=r('Silahı',esc(wn));
-  h+=r('Sana verdiği hasar',`${Math.round(L.d)} · ${L.n} isabet${L.hs?` · ${L.hs} kafa`:''}`);
-  if(player.killDist!=null) h+=r('Mesafe',`${Math.round(player.killDist)} m`);
-  if(a){ h+=r('Kalan canı',a.alive?`${Math.max(0,Math.round(a.hp))}${a.armor?` · zırh ${Math.round(a.armor)}`:''}`:'ÖLDÜ');
-    const cw=a.alive&&a.wid&&WDEF[a.wid]?WDEF[a.wid].name:null; if(cw&&cw!==wn) h+=r('Elindeki',esc(cw));
-    const act=botAct(a); if(act) h+=`<div class="kr"><span>Şu an</span><b class="ka">${esc(act)}</b></div>`; }
+  const c=(k,v,x='')=>`<div><small>${k}</small><b>${v}</b>${x?`<i>${x}</i>`:''}</div>`;
+  let h=`<div class="kh1">SENİ ÖLDÜREN</div><div class="kt"><b class="kn" style="color:${col}">${esc(nm)}</b><span class="kw">${esc(wn)}${player.killDist!=null?' · '+Math.round(player.killDist)+' m':''}</span></div><div class="kg">`;
+  h+=c('Sana hasar',Math.round(L.d),`${L.n} isabet${L.hs?` · ${L.hs} kafa`:''}`);
+  if(a){ h+=c('Kalan canı',a.alive?Math.max(0,Math.round(a.hp)):'ÖLDÜ',a.alive&&a.armor?'zırh '+Math.round(a.armor):'');
+    const cw=a.alive&&a.wid&&WDEF[a.wid]?WDEF[a.wid].name:null; h+=c('Elindeki',esc(cw||wn)); }
+  h+='</div>';
+  if(a){ const act=botAct(a); if(act) h+=`<div class="ka">Şu an: ${esc(act)}</div>`; }
   return h;
 }
 function wantRespawn(e){ if(e){ e.preventDefault(); e.stopPropagation(); } if(!player.alive) player.wantResp=true; }
